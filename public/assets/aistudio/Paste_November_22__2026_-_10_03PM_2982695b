@@ -1,0 +1,451 @@
+21:32:29.932
+Backend
+Log
+ Server restarting... 
+21:32:29.932
+Backend
+Log
+ Server stopped. 
+21:32:29.932
+Backend
+Log
+ Server started on port 3000. 
+21:32:29.932
+Backend
+Log
+ Pre-warming 1 paths...
+  
+  > react-example@0.0.0 dev
+  > vite --port=3000 --host=0.0.0.0 --port 3000 --host 0.0.0.0
+  
+  (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+    - `__dirname` (vite.config.ts:22:40). Use `import.meta.dirname` instead
+  Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+  
+    VITE v8.3.8  ready in 593 ms
+  
+    ➜  Local:   http://localhost:3000/
+    ➜  Network: http://169.254.8.1:3000/    eth1
+    ➜  Network: http://169.254.9.1:3000/    eth2
+    ➜  Network: http://169.254.169.1:3000/  eth2 
+21:32:29.932
+Backend
+Log
+ Pre-warming completed.
+  6:02:24 PM [vite] (client) dependency optimized: lucide-react
+  6:02:24 PM [vite] (client) optimized dependencies changed. reloading 
+21:32:30.157
+Backend
+Log
+ CONNECTED 
+21:32:39.249
+System
+Build
+ Render End 
+21:32:40.158
+App
+Debug
+ [vite] connecting... 
+21:32:40.179
+App
+Debug
+ [vite] connected. 
+21:39:23.454
+App
+Log
+ [vite] server connection lost. Polling for restart... 
+21:39:30.242
+App
+Debug
+ [vite] connecting... 
+21:39:30.248
+App
+Debug
+ [vite] connected. 
+22:00:31.355
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:34.043
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:34.772
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:34.812
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:35.196
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:35.234
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:50.960
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:51.948
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:51.986
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:52.308
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:52.348
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:52.654
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:52.688
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:53.014
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:53.050
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:53.360
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:53.398
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:53.708
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:53.742
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:54.055
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:54.092
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:54.414
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:54.450
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:54.772
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:54.810
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:55.132
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:55.167
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:55.490
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:55.524
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:55.837
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:55.872
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:56.222
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:57.392
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:57.432
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:57.750
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:57.786
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:58.086
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:00:58.119
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:01:04.836
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:01:04.877
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:01:05.203
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:01:05.232
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 
+22:01:05.606
+App
+Unhandled Rejection
+ DataError: Failed to execute 'add' on 'IDBObjectStore': Evaluating the object store's key path yielded a value that is not a valid key.
+    at https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:62:37
+    at new Promise (<anonymous>)
+    at addRecord (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/services/db.ts:60:9)
+    at async handleSaveProperty (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/App.tsx:306:4)
+    at async handleSubmit (https://ais-dev-7p6bgi3lk2caug74p3u7d2-79764360167.asia-east1.run.app/src/components/modals/PropertyModal.tsx:136:4) 

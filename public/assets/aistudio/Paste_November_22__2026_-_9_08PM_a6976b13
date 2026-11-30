@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="فایلینکس">
+    <title>فایلینکس - سیستم مدیریت املاک حرفه‌ای</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/shabnam-font@v5.0.1/dist/font-face.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet">
+    <style>
+:root{--bg-light:#f4f7f9;--bg-dark:#121417;--sidebar-bg-light:#fff;--sidebar-bg-dark:#181a1e;--card-bg-light:#fff;--card-bg-dark:#1f2226;--text-light:#2c3e50;--text-dark:#e2e8f0;--border-light:#e2e8f0;--border-dark:#2d3139;--primary:#3b82f6;--accent:#10b981}
+body{font-family:'Vazirmatn',sans-serif}
+body.font-sahel{font-family:'Sahel',sans-serif}
+body.font-shabnam{font-family:'Shabnam',sans-serif}
+body.theme-space{--bg-light:#0b0f19;--bg-dark:#05070c;--sidebar-bg-light:#111827;--sidebar-bg-dark:#090d16;--card-bg-light:#1f2937;--card-bg-dark:#111827;--text-light:#f3f4f6;--text-dark:#9ca3af;--border-light:#374151;--border-dark:#1f2937;--primary:#8b5cf6;--accent:#ec4899}
+body.theme-sunset{--bg-light:#fff7ed;--bg-dark:#1c1917;--sidebar-bg-light:#fff;--sidebar-bg-dark:#292524;--card-bg-light:#ffedd5;--card-bg-dark:#44403c;--text-light:#431407;--text-dark:#f5f5f4;--border-light:#fed7aa;--border-dark:#57534e;--primary:#ea580c;--accent:#eab308}
+*{margin:0;padding:0;box-sizing:border-box;transition:background .3s,color .3s,border-color .3s}
+body{background:var(--bg-light);color:var(--text-light);display:flex;height:100vh;overflow:hidden}
+body.dark-mode{background:var(--bg-dark);color:var(--text-dark)}
+
+.auth-container{position:fixed;inset:0;background:linear-gradient(135deg,#121417,#1e293b);display:flex;align-items:center;justify-content:center;z-index:9999;padding:15px}
+.auth-card{background:#fff;padding:35px 30px;border-radius:20px;width:100%;max-width:420px;box-shadow:0 15px 35px rgba(0,0,0,.2);text-align:center;display:none;transform:translateY(20px);animation:fadeInUp .5s forwards}
+body.dark-mode .auth-card{background:#1f2226;color:#fff}
+@keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
+.auth-card.active{display:block}
+.auth-card h2{margin-bottom:12px;font-weight:800;color:#1e3a8a}
+body.dark-mode .auth-card h2{color:#3b82f6}
+.auth-card p{font-size:.9rem;color:#64748b;margin-bottom:25px}
+body.dark-mode .auth-card p{color:#94a3b8}
+.auth-group{position:relative;margin-bottom:20px;text-align:right}
+.auth-group label{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px;color:#475569}
+body.dark-mode .auth-group label{color:#cbd5e1}
+.auth-group i{position:absolute;right:15px;top:38px;color:#94a3b8}
+.auth-input{width:100%;padding:12px 45px 12px 15px;border:2px solid #e2e8f0;border-radius:12px;outline:none;font-size:1rem}
+body.dark-mode .auth-input{background:#2d3139;border-color:#3d434f;color:#fff}
+.auth-input:focus{border-color:var(--primary)}
+.auth-btn{width:100%;padding:14px;background:var(--primary);border:none;color:#fff;border-radius:12px;font-weight:700;cursor:pointer;font-size:1rem;box-shadow:0 4px 12px rgba(59,130,246,.3)}
+.auth-btn:hover{background:#2563eb}
+.recover-link{text-align:right;margin-top:-10px;margin-bottom:20px;font-size:.85rem;color:var(--primary);cursor:pointer}
+.auth-switch{text-align:center;margin-top:15px;font-size:.85rem;color:#64748b}
+.auth-switch span{color:var(--primary);cursor:pointer;font-weight:700}
+
+#sidebar{width:260px;background:var(--sidebar-bg-light);border-left:1px solid var(--border-light);display:flex;flex-direction:column;z-index:100}
+body.dark-mode #sidebar{background:var(--sidebar-bg-dark);border-color:var(--border-dark)}
+#sidebar.collapsed{width:70px}
+.sidebar-header{padding:20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-light)}
+body.dark-mode .sidebar-header{border-color:var(--border-dark)}
+.sidebar-header h3{font-weight:800;font-size:1.2rem;color:var(--primary);white-space:nowrap}
+#sidebar.collapsed .sidebar-header h3,#sidebar.collapsed .nav-btn span,#sidebar.collapsed .about-link-box{display:none}
+.sidebar-menu{list-style:none;padding:15px 0;flex:1;overflow-y:auto}
+.nav-btn{display:flex;align-items:center;padding:14px 20px;color:inherit;text-decoration:none;cursor:pointer;font-weight:700;border-right:4px solid transparent;margin-bottom:4px;font-size:.95rem}
+.nav-btn i{width:25px;font-size:1.2rem;margin-left:10px}
+.nav-btn[data-view="dashboardView"] i{color:#3b82f6}
+.nav-btn[data-view="propertiesView"] i{color:#ea580c}
+.nav-btn[data-view="requestsView"] i{color:#10b981}
+.nav-btn[data-view="bankingView"] i{color:#eab308}
+.nav-btn[data-view="archiveView"] i{color:#6b7280}
+.nav-btn[data-view="settingsView"] i{color:#8b5cf6}
+.nav-btn:hover,.nav-btn.active{background:rgba(59,130,246,.08);color:var(--primary);border-right-color:var(--primary)}
+.about-link-box{padding:12px;margin:10px;background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(16,185,129,.08));border:1px solid var(--primary);border-radius:12px;font-size:.85rem;text-align:center;cursor:pointer;color:var(--primary);font-weight:800}
+
+#mainContent{flex:1;display:flex;flex-direction:column;height:100%;overflow:hidden}
+header{height:auto;min-height:70px;background:var(--sidebar-bg-light);border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;padding:0 25px;flex-wrap:wrap}
+body.dark-mode header{background:var(--sidebar-bg-dark);border-color:var(--border-dark)}
+.header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.action-btn{background:rgba(0,0,0,.03);border:none;width:40px;height:40px;border-radius:10px;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+body.dark-mode .action-btn{background:rgba(255,255,255,.05)}
+.action-btn:hover{background:var(--primary);color:#fff}
+.user-profile{display:flex;align-items:center;gap:10px;border-right:1px solid var(--border-light);padding-right:15px;margin-right:5px}
+body.dark-mode .user-profile{border-color:var(--border-dark)}
+.user-avatar{width:40px;height:40px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;overflow:hidden}
+.brand-container{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.2}
+.brand-fa{font-size:22px;font-weight:900;color:var(--primary);letter-spacing:1px}
+body.dark-mode .brand-fa{color:#60a5fa}
+.brand-en{font-size:11px;color:#64748b;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+
+.view-section{flex:1;padding:25px;overflow-y:auto;display:none}
+.view-section.active{display:block}
+.section-title{font-weight:800;font-size:1.5rem;margin-bottom:25px;display:flex;align-items:center;gap:10px}
+.section-title span{font-size:.9rem;font-weight:400;color:#64748b;margin-right:auto}
+.license-badge{font-size:.8rem;padding:4px 10px;border-radius:20px;font-weight:bold}
+.license-pro{background:rgba(16,185,129,.15);color:#10b981}
+.license-free{background:rgba(239,68,68,.15);color:#ef4444}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:30px}
+.stat-card{background:var(--card-bg-light);padding:16px;border-radius:14px;border:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 4px rgba(0,0,0,.01)}
+body.dark-mode .stat-card{background:var(--card-bg-dark);border-color:var(--border-dark)}
+.stat-info h4{font-size:.8rem;color:#64748b;font-weight:700;margin-bottom:4px}
+body.dark-mode .stat-info h4{color:#94a3b8}
+.stat-info p{font-size:1.4rem;font-weight:900}
+.stat-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+
+.dashboard-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.dashboard-card{background:var(--card-bg-light);border:1px solid var(--border-light);border-radius:14px;padding:14px;margin-bottom:20px}
+body.dark-mode .dashboard-card{background:var(--card-bg-dark);border-color:var(--border-dark)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:800;font-size:.95rem}
+.list-container{display:flex;flex-direction:column;gap:10px}
+.item-row{background:var(--bg-light);border:1px solid var(--border-light);padding:10px;border-radius:10px;display:flex;align-items:center;justify-content:space-between}
+body.dark-mode .item-row{background:var(--sidebar-bg-dark);border-color:var(--border-dark)}
+.chart-container{position:relative;width:100%;max-width:200px;margin:0 auto;height:200px}
+
+.controls-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.search-wrapper{position:relative;flex:1;max-width:300px;min-width:180px}
+.search-wrapper i{position:absolute;right:14px;top:12px;color:#121417}
+body.dark-mode .search-wrapper i{color:#fff}
+.search-input{width:100%;padding:10px 38px 10px 12px;border:1px solid var(--border-light);background:var(--card-bg-light);border-radius:10px;outline:none;font-size:.9rem}
+body.dark-mode .search-input{background:var(--card-bg-dark);border-color:var(--border-dark);color:#fff}
+.filter-select{padding:10px 12px;border:1px solid var(--border-light);background:var(--card-bg-light);border-radius:10px;outline:none;font-size:.9rem;color:#121417;min-width:110px}
+body.dark-mode .filter-select{background:var(--card-bg-dark);border-color:var(--border-dark);color:#fff}
+.filter-number{width:100px;padding:10px 8px;border:1px solid var(--border-light);background:var(--card-bg-light);border-radius:10px;outline:none;font-size:.8rem;color:#121417}
+body.dark-mode .filter-number{background:var(--card-bg-dark);border-color:var(--border-dark);color:#fff}
+.btn-primary{background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:.9rem}
+.btn-primary:hover{opacity:.9}
+
+.data-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.data-card{border-radius:14px;overflow:visible;box-shadow:0 2px 6px rgba(0,0,0,.04);display:flex;flex-direction:column;position:relative;border:2px solid var(--border-light);background:var(--card-bg-light);color:var(--text-light)}
+body.dark-mode .data-card{border-color:var(--border-dark);background:var(--card-bg-dark);color:var(--text-dark)}
+.data-card.card-active{background:#15803d!important;color:#fff!important;border-color:#166534!important}
+.data-card.card-inactive{background:#b91c1c!important;color:#fff!important;border-color:#991b1b!important}
+.data-card.card-review{background:#eab308!important;color:#1e293b!important;border-color:#ca8a04!important}
+
+.data-card .status-dropdown{position:absolute;left:0;top:100%;background:#fff!important;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);display:none;flex-direction:column;z-index:100;min-width:140px;overflow:hidden}
+body.dark-mode .data-card .status-dropdown{background:#1e293b!important;border-color:#475569}
+.data-card .status-dropdown button{padding:9px 14px;border:none;background:#fff!important;cursor:pointer;text-align:right;font-weight:bold;font-size:.82rem;width:100%;color:#1e293b!important}
+body.dark-mode .data-card .status-dropdown button{background:#1e293b!important;color:#fff!important}
+.data-card .status-dropdown button:hover{background:#f1f5f9!important}
+body.dark-mode .data-card .status-dropdown button:hover{background:#334155!important}
+
+.card-body{padding:14px;flex:1;position:relative}
+.card-title-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px}
+.card-title-bar h4{font-weight:800;font-size:.95rem;flex:1}
+.prop-thumb-container{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.prop-thumbnail{width:42px;height:42px;object-fit:cover;border-radius:6px;border:1px solid rgba(128,128,128,.3);background:#eee;cursor:pointer}
+.card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:.72rem;font-weight:700;color:#64748b}
+.card-meta span{display:flex;align-items:center;gap:3px}
+body.dark-mode .card-meta{color:#94a3b8}
+.card-desc{font-size:.8rem;line-height:1.5;color:#475569;margin-bottom:10px}
+body.dark-mode .card-desc{color:#94a3b8}
+
+.card-footer-actions{padding:8px 12px;background:rgba(0,0,0,.02);border-top:1px solid var(--border-light);display:flex;justify-content:flex-end;gap:5px;align-items:center;flex-wrap:wrap}
+body.dark-mode .card-footer-actions{background:rgba(255,255,255,.01);border-color:var(--border-dark)}
+.btn-icon{width:32px;height:32px;border-radius:7px;border:1px solid var(--border-light);background:var(--card-bg-light);cursor:pointer;color:#374151!important;display:flex;align-items:center;justify-content:center;font-size:.85rem;position:relative}
+body.dark-mode .btn-icon{background:var(--card-bg-dark);border-color:var(--border-dark);color:#d1d5db!important}
+.btn-icon:hover{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;transform:scale(1.05)}
+.btn-icon.btn-delete:hover{background:#ef4444!important;border-color:#ef4444!important;color:#fff!important}
+
+.data-card.card-active .card-footer-actions .btn-icon,
+.data-card.card-inactive .card-footer-actions .btn-icon{background:rgba(255,255,255,.25)!important;border-color:rgba(255,255,255,.5)!important;color:#fff!important}
+.data-card.card-active .card-footer-actions .btn-icon:hover,
+.data-card.card-inactive .card-footer-actions .btn-icon:hover{background:rgba(255,255,255,.5)!important;border-color:#fff!important;transform:scale(1.1)}
+.data-card.card-review .card-footer-actions .btn-icon{background:rgba(0,0,0,.1)!important;border-color:rgba(0,0,0,.25)!important;color:#1e293b!important}
+.data-card.card-review .card-footer-actions .btn-icon:hover{background:rgba(0,0,0,.25)!important}
+
+.btn-icon.btn-search-match{background:rgba(236,72,153,.1)!important;color:#ec4899!important;border-color:rgba(236,72,153,.3)!important}
+.btn-icon.btn-search-match:hover{background:#ec4899!important;color:#fff!important}
+.btn-icon.btn-contract{background:rgba(5,150,105,.1)!important;color:#059669!important;border-color:rgba(5,150,105,.3)!important}
+.btn-icon.btn-contract:hover{background:#059669!important;color:#fff!important}
+.btn-icon.btn-info{background:rgba(59,130,246,.1)!important;color:#3b82f6!important;border-color:rgba(59,130,246,.3)!important}
+.btn-icon.btn-info:hover{background:#3b82f6!important;color:#fff!important}
+.btn-icon.btn-gallery{background:rgba(16,185,129,.1)!important;color:#059669!important;border-color:rgba(16,185,129,.3)!important}
+.btn-icon.btn-gallery:hover{background:#10b981!important;color:#fff!important}
+.btn-icon.btn-alarm{background:rgba(245,158,11,.1)!important;color:#d97706!important;border-color:rgba(245,158,11,.3)!important}
+.btn-icon.btn-alarm:hover{background:#f59e0b!important;color:#fff!important}
+.btn-icon.btn-alarm.has-alarm{animation:alarmGlow 2s infinite}
+@keyframes alarmGlow{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}50%{box-shadow:0 0 8px 3px rgba(239,68,68,.5)}}
+.img-count-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);color:#fff;font-size:.65rem;padding:2px 6px;border-radius:8px;display:flex;align-items:center;gap:3px;font-weight:700;z-index:5}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);z-index:1000;display:none;align-items:center;justify-content:center;padding:15px}
+.modal-overlay.active{display:flex}
+.modal-box{background:var(--card-bg-light);border:1px solid var(--border-light);width:100%;max-width:650px;border-radius:20px;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;max-height:90vh;transform:scale(.95) translateY(10px);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+body.dark-mode .modal-box{background:var(--card-bg-dark);border-color:var(--border-dark)}
+.modal-overlay.active .modal-box{transform:scale(1) translateY(0)}
+.modal-header{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;color:#fff}
+.modal-header.header-property{background:linear-gradient(135deg,#059669,#34d399)}
+.modal-header.header-request{background:linear-gradient(135deg,#2563eb,#60a5fa)}
+.modal-header.header-finance{background:linear-gradient(135deg,#d97706,#fbbf24)}
+.modal-header.header-settings{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+.modal-header.header-info{background:linear-gradient(135deg,#0891b2,#67e8f9)}
+.modal-header.header-alarm{background:linear-gradient(135deg,#dc2626,#f87171)}
+.modal-header.header-contract{background:linear-gradient(135deg,#059669,#0d9488)}
+.modal-header.header-search{background:linear-gradient(135deg,#ec4899,#f472b6)}
+.modal-header h3{font-weight:800;font-size:1rem;display:flex;align-items:center;gap:8px}
+.modal-header .action-btn{color:#fff;background:rgba(255,255,255,.2)}
+.modal-header .action-btn:hover{background:rgba(255,255,255,.3)}
+.modal-box form{display:flex;flex-direction:column;max-height:calc(90vh - 60px);overflow:hidden}
+.modal-body{padding:20px;overflow-y:auto;flex:1}
+.modal-footer{padding:12px 20px;background:rgba(0,0,0,.02);border-top:1px solid var(--border-light);display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap}
+body.dark-mode .modal-footer{background:rgba(255,255,255,.02);border-color:var(--border-dark)}
+.btn-secondary{background:#e2e8f0;color:#475569;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:.9rem}
+body.dark-mode .btn-secondary{background:#2d3139;color:#cbd5e1}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full-width{grid-column:span 2}
+.form-group{margin-bottom:10px;text-align:right}
+.form-group label{display:block;font-size:.8rem;font-weight:700;margin-bottom:4px;color:#1e3a8a}
+body.dark-mode .form-group label{color:#93c5fd}
+.form-control{width:100%;padding:9px 12px;border:1px solid #bfdbfe;background:rgba(255,255,255,.8);border-radius:10px;outline:none;font-size:.85rem;color:#121417}
+body.dark-mode .form-control{background:#181a1e;border-color:#2d3139;color:#fff}
+.form-control:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+.form-section-divider{background:linear-gradient(90deg,rgba(59,130,246,.06),transparent);padding:8px 12px;border-radius:8px;margin:10px 0;font-weight:800;font-size:.85rem;color:var(--primary);border-right:3px solid var(--primary)}
+
+.checkbox-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tag-check{display:none}
+.tag-label{padding:4px 10px;border:1px solid #bfdbfe;background:#fff;border-radius:20px;font-size:.75rem;font-weight:700;cursor:pointer;color:#1e40af;display:inline-flex;align-items:center;gap:3px}
+body.dark-mode .tag-label{background:#1f2226;border-color:#2d3139;color:#cbd5e1}
+.tag-check:checked+.tag-label{background:linear-gradient(90deg,#10b981,#059669);color:#fff;border-color:#059669}
+.add-feature-row{display:flex;gap:5px;margin-top:6px}
+.add-feature-row input{flex:1}
+.add-feature-row button{padding:0 12px;background:var(--accent);color:#fff;border:none;border-radius:10px;cursor:pointer;font-weight:bold}
+.dynamic-list-item{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:rgba(0,0,0,.02);border:1px solid var(--border-light);border-radius:6px;margin-bottom:5px;font-size:.8rem}
+body.dark-mode .dynamic-list-item{background:rgba(255,255,255,.02);border-color:var(--border-dark)}
+
+.detail-grid{display:grid;grid-template-columns:140px 1fr;gap:0;font-size:.85rem}
+.detail-label{background:rgba(59,130,246,.06);padding:8px 12px;font-weight:700;color:#1e3a8a;border-bottom:1px solid var(--border-light)}
+body.dark-mode .detail-label{background:rgba(59,130,246,.1);color:#93c5fd;border-color:var(--border-dark)}
+.detail-value{padding:8px 12px;border-bottom:1px solid var(--border-light)}
+body.dark-mode .detail-value{border-color:var(--border-dark)}
+.detail-tags{display:flex;flex-wrap:wrap;gap:4px}
+.detail-tag{background:linear-gradient(90deg,#10b981,#059669);color:#fff;padding:2px 8px;border-radius:12px;font-size:.7rem;font-weight:700}
+.detail-images{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.detail-img-thumb{width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid var(--border-light)}
+.detail-img-thumb:hover{border-color:var(--primary);transform:scale(1.05)}
+
+.lightbox-overlay{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:10001;display:none;align-items:center;justify-content:center;flex-direction:column}
+.lightbox-overlay.active{display:flex}
+.lightbox-close{position:absolute;top:15px;left:15px;background:rgba(255,255,255,.2);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.3rem;cursor:pointer;z-index:10}
+.lightbox-img{max-width:90vw;max-height:80vh;object-fit:contain;border-radius:8px}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;color:#fff;width:50px;height:50px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.lightbox-nav:hover{background:rgba(255,255,255,.3)}
+.lightbox-prev{right:20px}
+.lightbox-next{left:20px}
+.lightbox-counter{color:rgba(255,255,255,.7);margin-top:12px;font-size:.9rem}
+
+.commission-result-box{background:rgba(16,185,129,.08);border:1px solid #10b981;border-radius:12px;padding:14px;margin-top:12px}
+.commission-result-row{display:flex;justify-content:space-between;padding:5px 0;font-size:.85rem;border-bottom:1px dashed rgba(0,0,0,.1)}
+.commission-result-row:last-child{border-bottom:none;font-weight:900;font-size:1rem;color:#059669}
+.commission-ceiling-note{background:rgba(245,158,11,.1);border:1px solid #f59e0b;border-radius:8px;padding:8px 12px;font-size:.78rem;color:#92400e;margin-top:8px}
+body.dark-mode .commission-ceiling-note{color:#fbbf24}
+
+.vat-season-card{background:var(--card-bg-light);border:1px solid var(--border-light);border-radius:12px;padding:12px;text-align:center}
+body.dark-mode .vat-season-card{background:var(--card-bg-dark);border-color:var(--border-dark)}
+.vat-seasons-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+
+.search-result-card{background:var(--card-bg-light);border:1px solid var(--border-light);border-radius:12px;padding:12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+body.dark-mode .search-result-card{background:var(--card-bg-dark);border-color:var(--border-dark)}
+.search-result-card:hover{border-color:var(--primary);box-shadow:0 2px 8px rgba(59,130,246,.15)}
+.search-match-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(16,185,129,.15);color:#059669;padding:2px 8px;border-radius:8px;font-size:.72rem;font-weight:700}
+
+.agent-row{display:flex;align-items:center;justify-content:space-between;padding:8px;background:var(--bg-light);border:1px solid var(--border-light);border-radius:8px;margin-bottom:6px}
+body.dark-mode .agent-row{background:var(--sidebar-bg-dark);border-color:var(--border-dark)}
+.timeline-wrapper{margin-top:10px;border-right:2px solid #3b82f6;padding-right:12px;max-height:150px;overflow-y:auto}
+.timeline-item{position:relative;margin-bottom:8px;font-size:.78rem}
+.timeline-item::before{content:'';position:absolute;right:-17px;top:4px;width:7px;height:7px;border-radius:50%;background:#10b981}
+.timeline-date{font-weight:bold;color:#64748b;font-size:.68rem}
+body.dark-mode .timeline-date{color:#94a3b8}
+.reminder-row-alert{animation:pulseAlert 2s infinite;border-right:4px solid #ef4444!important}
+@keyframes pulseAlert{0%{background-color:rgba(239,68,68,.05)}50%{background-color:rgba(239,68,68,.15)}100%{background-color:rgba(239,68,68,.05)}}
+.photo-upload-container{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.photo-preview-item{position:relative;width:70px;height:70px;border-radius:6px;overflow:hidden;border:2px solid var(--border-light)}
+.photo-preview-item img{width:100%;height:100%;object-fit:cover}
+.photo-preview-item .photo-remove-btn{position:absolute;top:2px;left:2px;width:18px;height:18px;background:#ef4444;color:#fff;border:none;border-radius:50%;font-size:9px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.photo-add-btn{width:70px;height:70px;border:2px dashed var(--primary);border-radius:6px;background:transparent;cursor:pointer;color:var(--primary);font-size:1.3rem;display:flex;align-items:center;justify-content:center}
+.about-content{text-align:justify;line-height:2;font-size:.9rem}
+.about-content p{margin-bottom:10px}
+#fabContainer{position:fixed;bottom:25px;left:25px;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:10px}
+.fab-main{width:52px;height:52px;background:var(--primary);color:#fff;border:none;border-radius:50%;box-shadow:0 4px 12px rgba(59,130,246,.4);cursor:pointer;font-size:1.4rem;display:flex;align-items:center;justify-content:center}
+.fab-options{display:none;flex-direction:column;gap:8px}
+.fab-options.show{display:flex}
+.fab-sub{width:42px;height:42px;background:var(--accent);color:#fff;border:none;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.bottom-nav{display:none;position:fixed;bottom:0;right:0;left:0;height:56px;background:var(--sidebar-bg-light);border-top:1px solid var(--border-light);z-index:99;grid-template-columns:repeat(6,1fr)}
+body.dark-mode .bottom-nav{background:var(--sidebar-bg-dark);border-color:var(--border-dark)}
+.bottom-nav button{background:transparent;border:none;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;gap:3px;opacity:.6}
+.bottom-nav button.active{color:var(--primary);opacity:1}
+.app-footer{text-align:center;padding:10px;margin-top:auto;border-top:1px solid var(--border-light);font-size:11px;color:#64748b;background:var(--sidebar-bg-light)}
+body.dark-mode .app-footer{background:var(--sidebar-bg-dark);color:#94a3b8;border-color:var(--border-dark)}
+.ios-pwa-toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.9);color:#fff;padding:10px 18px;border-radius:12px;font-size:12px;direction:rtl;z-index:10001;display:none;box-shadow:0 4px 15px rgba(0,0,0,.5);align-items:center;gap:8px;max-width:90%}
+.ios-pwa-toast.show{display:flex}
+
+.print-preview{background:#fff;color:#000;padding:30px;direction:rtl;font-family:Tahoma,sans-serif;border:1px solid #ddd;border-radius:8px;max-height:70vh;overflow-y:auto}
+.print-preview .print-header{text-align:center;border-bottom:3px double #333;padding-bottom:15px;margin-bottom:20px}
+.print-preview .print-table{width:100%;border-collapse:collapse}
+.print-preview .print-table th,.print-preview .print-table td{border:1px solid #666;padding:8px;text-align:right;font-size:.8rem}
+.print-preview .print-table th{background:#f0f0f0}
+.print-preview .print-signatures{display:flex;justify-content:space-between;margin-top:40px}
+.print-preview .print-sign-box{text-align:center;width:40%;border-top:2px solid #333;padding-top:10px;font-size:.85rem}
+
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%;padding:30px;direction:rtl;font-family:Tahoma,sans-serif;color:#000;background:#fff}}
+@media(max-width:768px){
+    body{flex-direction:column}
+    #sidebar{display:none}
+    header{padding:8px 12px;gap:8px}
+    .header-actions{width:100%;justify-content:space-between}
+    .user-profile{border:none;padding-right:0;margin-right:0}
+    .user-profile .user-info-mobile{display:block!important}
+    .bottom-nav{display:grid}
+    .view-section{padding:12px;padding-bottom:70px}
+    .dashboard-layout{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .full-width{grid-column:span 1}
+    .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .data-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+    .vat-seasons-grid{grid-template-columns:repeat(2,1fr)}
+    .detail-grid{grid-template-columns:100px 1fr}
+    .brand-en{display:none}
+    #fabContainer{bottom:70px}
+    .controls-bar{gap:8px}
+}
+.user-info-mobile{display:none}
+    </style>
+</head>
+<body>
+
+<div class="auth-container" id="authOverlay">
+    <div class="auth-card" id="signupCard">
+        <h2>ایجاد حساب کاربری</h2>
+        <p>برای استفاده از سیستم، یک حساب کاربری ایجاد کنید.</p>
+        <form id="signupForm">
+            <div class="auth-group"><label>نام کاربری</label><i class="fa-solid fa-user"></i><input type="text" class="auth-input" id="signupUsername" placeholder="نام کاربری" required></div>
+            <div class="auth-group"><label>رمز عبور</label><i class="fa-solid fa-lock"></i><input type="password" class="auth-input" id="signupPass" placeholder="••••••••" required></div>
+            <div class="auth-group"><label>نام اولین مدرسه شما؟ (برای بازیابی رمز)</label><i class="fa-solid fa-question-circle"></i><input type="text" class="auth-input" id="signupAnswer" required></div>
+            <button type="submit" class="auth-btn">ثبت‌نام</button>
+            <div class="auth-switch">حساب کاربری دارید؟ <span onclick="App.showLogin()">ورود</span></div>
+        </form>
+    </div>
+
+    <div class="auth-card active" id="loginCard">
+        <div class="brand-container" style="align-items:center;margin-bottom:15px;"><div class="brand-fa" style="font-size:32px;">فایلینکس</div><div class="brand-en" style="font-size:13px;">FILELINX REAL ESTATE CRM</div></div>
+        <p>سیستم مدیریت املاک حرفه‌ای</p>
+        <form id="loginForm">
+            <div class="auth-group"><label>نام کاربری</label><i class="fa-solid fa-user-tie"></i><input type="text" class="auth-input" id="loginUser" placeholder="نام کاربری" required style="padding-right:45px"></div>
+            <div class="auth-group" style="margin-top:12px"><label>رمز عبور</label><i class="fa-solid fa-lock"></i><input type="password" class="auth-input" id="loginPass" placeholder="رمز عبور" required></div>
+            <div class="recover-link" onclick="App.showRecovery()">فراموشی رمز عبور؟</div>
+            <button type="submit" class="auth-btn">ورود به سیستم</button>
+            <div class="auth-switch">حساب کاربری ندارید؟ <span onclick="App.showSignup()">ثبت‌نام کنید</span></div>
+        </form>
+    </div>
+
+    <div class="auth-card" id="recoveryCard">
+        <h2>بازیابی رمز عبور</h2>
+        <p>برای بازیابی رمز عبور، به سوال امنیتی پاسخ دهید.</p>
+        <form id="recoveryForm">
+            <div class="auth-group"><label>نام کاربری</label><i class="fa-solid fa-user"></i><input type="text" class="auth-input" id="recoveryUser" placeholder="نام کاربری" required></div>
+            <div class="auth-group"><label>نام اولین مدرسه شما؟</label><i class="fa-solid fa-question-circle"></i><input type="text" class="auth-input" id="recoveryAnswer" required></div>
+            <div class="auth-group"><label>رمز عبور جدید</label><i class="fa-solid fa-key"></i><input type="password" class="auth-input" id="recoveryNewPass" placeholder="رمز جدید" required></div>
+            <button type="submit" class="auth-btn">تغییر رمز</button>
+            <div class="auth-switch">یادآوری رمز؟ <span onclick="App.showLogin()">ورود</span></div>
+        </form>
+    </div>
+</div>
+
+<aside id="sidebar">
+    <div class="sidebar-header"><h3><i class="fa-solid fa-building-user" style="color:#3b82f6"></i> فایلینکس</h3><button class="action-btn" onclick="App.toggleSidebar()"><i class="fa-solid fa-bars"></i></button></div>
+    <ul class="sidebar-menu">
+        <li class="nav-btn active" data-view="dashboardView"><i class="fa-solid fa-chart-pie"></i><span>داشبورد آماری</span></li>
+        <li class="nav-btn" data-view="propertiesView"><i class="fa-solid fa-house-chimney"></i><span>فایل‌های املاک</span></li>
+        <li class="nav-btn" data-view="requestsView"><i class="fa-solid fa-users"></i><span>مشتریان و متقاضیان</span></li>
+        <li class="nav-btn" data-view="bankingView"><i class="fa-solid fa-credit-card"></i><span>حساب‌ها و مالی</span></li>
+        <li class="nav-btn" data-view="archiveView"><i class="fa-solid fa-box-archive"></i><span>بایگانی املاک</span></li>
+        <li class="nav-btn" data-view="settingsView"><i class="fa-solid fa-sliders"></i><span>تنظیمات پیشرفته</span></li>
+    </ul>
+    <div class="about-link-box" onclick="App.showAbout()"><i class="fa-solid fa-circle-info"></i> درباره فایلینکس</div>
+    <div style="padding:12px;margin-top:auto"><button class="btn-primary" style="width:100%;background:#ef4444;justify-content:center" onclick="App.logout()"><i class="fa-solid fa-right-from-bracket"></i> <span>خروج</span></button></div>
+</aside>
+
+<main id="mainContent">
+    <header>
+        <div class="header-actions">
+            <div class="brand-container"><div class="brand-fa">فایلینکس</div><div class="brand-en">FILELINX</div></div>
+        </div>
+        <div class="header-actions" style="flex-wrap:wrap">
+            <button class="action-btn" onclick="App.toggleDarkMode()"><i class="fa-solid fa-moon"></i></button>
+            <button class="action-btn" onclick="App.cycleTheme()"><i class="fa-solid fa-palette"></i></button>
+            <div id="liveClock" style="font-weight:700;font-size:.9rem"></div>
+            <span id="headerLicenseBadge" class="license-badge license-free">نسخه رایگان</span>
+            <div class="user-profile">
+                <div class="user-avatar"><span id="userInitial">مد</span></div>
+                <div style="text-align:right" class="user-info-mobile">
+                    <div style="font-weight:800;font-size:.85rem" id="headerUser">مدیر سیستم</div>
+                    <div style="font-size:.7rem;color:#64748b" id="headerAgency">فایلینکس</div>
+                    <div style="font-size:.65rem;color:#94a3b8" id="headerPhone"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="dashboardView" class="view-section active">
+        <div class="section-title">داشبورد خلاصه وضعیت <span>آمار کارها</span></div>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-info"><h4>کل املاک</h4><p id="statTotalProperties">۰</p></div><div class="stat-icon" style="background:rgba(59,130,246,.1);color:#3b82f6"><i class="fa-solid fa-house"></i></div></div>
+            <div class="stat-card"><div class="stat-info"><h4>متقاضیان</h4><p id="statTotalRequests">۰</p></div><div class="stat-icon" style="background:rgba(16,185,129,.1);color:#10b981"><i class="fa-solid fa-user-tag"></i></div></div>
+            <div class="stat-card"><div class="stat-info"><h4>فایل‌های فعال فروش</h4><p id="statSaleCount">۰</p></div><div class="stat-icon" style="background:rgba(245,158,11,.1);color:#f59e0b"><i class="fa-solid fa-tags"></i></div></div>
+            <div class="stat-card"><div class="stat-info"><h4>یادآوری‌های امروز</h4><p id="statRemindersCount">۰</p></div><div class="stat-icon" style="background:rgba(139,92,246,.1);color:#8b5cf6"><i class="fa-solid fa-bell"></i></div></div>
+        </div>
+        <div class="dashboard-layout">
+            <div class="dashboard-card"><div class="card-header">📊 سهم معاملات</div><div class="chart-container"><canvas id="propChart"></canvas></div></div>
+            <div class="dashboard-card"><div class="card-header">⏰ یادآوری‌های فعال</div><div class="list-container" id="dashboardRemindersList"></div></div>
+        </div>
+    </section>
+
+    <section id="propertiesView" class="view-section">
+        <div class="controls-bar">
+            <div class="search-wrapper"><i class="fa-solid fa-magnifying-glass"></i><input type="text" class="search-input" id="propertySearch" placeholder="جستجوی ملک..."></div>
+            <select class="filter-select" id="filterType"><option value="">همه نوع ملک</option></select>
+            <select class="filter-select" id="filterDeal"><option value="">همه معاملات</option></select>
+            <input type="text" class="filter-number money-field" id="filterMinPrice" placeholder="حداقل قیمت">
+            <input type="text" class="filter-number money-field" id="filterMaxPrice" placeholder="حداکثر قیمت">
+            <button class="btn-primary" onclick="App.openModal('property')"><i class="fa-solid fa-plus"></i> ثبت فایل جدید</button>
+        </div>
+        <div class="data-grid" id="propertiesGrid"></div>
+    </section>
+
+    <section id="requestsView" class="view-section">
+        <div class="controls-bar">
+            <div class="search-wrapper"><i class="fa-solid fa-magnifying-glass"></i><input type="text" class="search-input" id="requestSearch" placeholder="جستجوی متقاضیان..."></div>
+            <button class="btn-primary" onclick="App.openModal('request')"><i class="fa-solid fa-user-plus"></i> ثبت متقاضی جدید</button>
+        </div>
+        <div class="data-grid" id="requestsGrid"></div>
+    </section>
+
+    <section id="bankingView" class="view-section">
+        <div class="section-title">مدیریت کارت‌ها، حساب‌ها و امور مالی</div>
+        <div class="controls-bar" style="justify-content:flex-start;gap:10px">
+            <button class="btn-primary" onclick="App.openModal('bankCard')"><i class="fa-solid fa-credit-card"></i> ثبت کارت جدید</button>
+            <button class="btn-primary" style="background:var(--accent)" onclick="App.openModal('transaction')"><i class="fa-solid fa-money-bill-transfer"></i> ثبت تراکنش</button>
+            <button class="btn-primary" style="background:#8b5cf6" onclick="App.openCommissionCalc()"><i class="fa-solid fa-calculator"></i> ماشین‌حساب کمیسیون</button>
+            <button class="btn-primary" style="background:#0891b2" onclick="App.showSeasonalVATReport()"><i class="fa-solid fa-chart-bar"></i> گزارش ارزش افزوده فصلی</button>
+        </div>
+        <div class="dashboard-card" style="margin-bottom:20px"><div class="card-header">💳 کارت‌ها و حساب‌های بانکی</div><div class="data-grid" id="bankCardsGrid"></div></div>
+        <div class="dashboard-card"><div class="card-header">📜 لیست تراکنش‌ها و کمیسیون‌ها</div>
+            <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:right;font-size:.85rem"><thead><tr style="border-bottom:2px solid var(--border-light);height:36px"><th style="padding:6px">نوع</th><th style="padding:6px">عنوان</th><th style="padding:6px">مبلغ</th><th style="padding:6px">ملک</th><th style="padding:6px">همکار</th><th style="padding:6px">عملیات</th></tr></thead><tbody id="transactionsList"></tbody></table></div>
+        </div>
+    </section>
+
+    <section id="archiveView" class="view-section">
+        <div class="controls-bar"><div class="search-wrapper"><i class="fa-solid fa-magnifying-glass"></i><input type="text" class="search-input" id="archiveSearch" placeholder="جستجو در بایگانی..."></div></div>
+        <div class="data-grid" id="archiveGrid"></div>
+    </section>
+
+    <section id="settingsView" class="view-section">
+        <div class="section-title">تنظیمات پیشرفته سیستم</div>
+        <div class="dashboard-card" style="max-width:600px">
+            <div class="card-header">🏢 اطلاعات آژانس املاک</div>
+            <div class="form-grid" style="margin-top:8px">
+                <div class="form-group"><label>نام آژانس</label><input type="text" class="form-control" id="cfgAgencyName"></div>
+                <div class="form-group"><label>تلفن آژانس</label><input type="text" class="form-control" id="cfgAgencyPhone"></div>
+                <div class="form-group full-width"><label>آدرس آژانس</label><input type="text" class="form-control" id="cfgAgencyAddress"></div>
+            </div>
+            <button class="btn-primary" style="margin-top:8px" onclick="App.saveAgencyInfo()"><i class="fa-solid fa-floppy-disk"></i> ذخیره</button>
+        </div>
+        <div class="dashboard-card" style="max-width:600px;margin-top:18px">
+            <div class="card-header">🛠 مدیریت امکانات و انواع</div>
+            <label style="font-weight:bold;font-size:.85rem;display:block;margin-bottom:6px">🏷 امکانات ملک:</label>
+            <div id="cfgFeaturesList" style="margin-bottom:6px"></div>
+            <div class="add-feature-row" style="margin-bottom:12px"><input type="text" class="form-control" id="cfgNewFeature" placeholder="امکانات جدید..."><button type="button" onclick="App.addConfigItem('features')"><i class="fa-solid fa-plus"></i></button></div>
+            <label style="font-weight:bold;font-size:.85rem;display:block;margin-bottom:6px">🏠 انواع ملک:</label>
+            <div id="cfgPropTypesList" style="margin-bottom:6px"></div>
+            <div class="add-feature-row" style="margin-bottom:12px"><input type="text" class="form-control" id="cfgNewPropType" placeholder="نوع ملک جدید..."><button type="button" onclick="App.addConfigItem('propertyTypes')"><i class="fa-solid fa-plus"></i></button></div>
+            <label style="font-weight:bold;font-size:.85rem;display:block;margin-bottom:6px">🤝 انواع معامله:</label>
+            <div id="cfgDealTypesList" style="margin-bottom:6px"></div>
+            <div class="add-feature-row"><input type="text" class="form-control" id="cfgNewDealType" placeholder="نوع معامله جدید..."><button type="button" onclick="App.addConfigItem('dealTypes')"><i class="fa-solid fa-plus"></i></button></div>
+        </div>
+        <div class="dashboard-card" style="max-width:600px;margin-top:18px" id="agentsManagerCard">
+            <div class="card-header">👥 مدیریت مشاورین</div>
+            <div id="agentsListContainer"></div>
+            <div class="form-grid" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-light)">
+                <div class="form-group"><label>نام مشاور</label><input type="text" class="form-control" id="newAgentName"></div>
+                <div class="form-group"><label>نام کاربری</label><input type="text" class="form-control" id="newAgentUsername"></div>
+                <div class="form-group"><label>رمز عبور</label><input type="text" class="form-control" id="newAgentPass"></div>
+                <div class="form-group"><label>سطح دسترسی</label><select class="form-control" id="newAgentRole"><option value="agent">مشاور</option><option value="admin">مدیر</option></select></div>
+            </div>
+            <button class="btn-primary" style="margin-top:8px" onclick="App.addAgent()"><i class="fa-solid fa-user-plus"></i> افزودن مشاور</button>
+        </div>
+        <div class="dashboard-card" style="max-width:600px;margin-top:18px">
+            <div class="card-header">🔑 فعال‌سازی لایسنس پرو</div>
+            <div style="display:flex;gap:8px;margin-top:8px"><input type="text" class="form-control" id="proLicenseKey" placeholder="کد لایسنس"><button class="btn-primary" onclick="App.activateProLicense()">فعال‌سازی</button></div>
+            <p style="font-size:.75rem;color:#64748b;margin-top:6px">با فعال‌سازی لایسنس پرو، محدودیت ۵ ملک رایگان برداشته می‌شود.</p>
+        </div>
+        <div class="dashboard-card" style="max-width:600px;margin-top:18px">
+            <div class="card-header">💾 پشتیبان‌گیری و بازیابی</div>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                <button class="btn-primary" style="background:#10b981" onclick="App.exportDB()"><i class="fa-solid fa-download"></i> دانلود پشتیبان</button>
+                <button class="btn-primary" style="background:#f59e0b" onclick="document.getElementById('importFileInput').click()"><i class="fa-solid fa-upload"></i> بازیابی</button>
+                <input type="file" id="importFileInput" accept=".flnx,.json,.txt" style="display:none" onchange="App.importDB(event)">
+            </div>
+            <p style="font-size:.75rem;color:#64748b;margin-top:6px">⚠️ هنگام بازیابی، تمام داده‌های فعلی جایگزین می‌شوند.</p>
+        </div>
+        <div class="dashboard-card" style="max-width:600px;margin-top:18px">
+            <div class="card-header">🛠 تنظیم فونت</div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn-secondary" onclick="App.changeFont('vazirmatn')">وزیر متن</button>
+                <button class="btn-secondary" onclick="App.changeFont('sahel')">ساحل</button>
+                <button class="btn-secondary" onclick="App.changeFont('shabnam')">شبنم</button>
+            </div>
+        </div>
+        <div class="dashboard-card" style="max-width:600px;margin-top:18px">
+            <div class="card-header">🎧 پشتیبانی سیستم</div>
+            <div style="font-size:.85rem;line-height:1.8;margin-top:8px">
+                <i class="fa-solid fa-phone" style="color:#10b981"></i> تلفن: <strong>09155304248</strong><br>
+                <i class="fa-solid fa-envelope" style="color:#3b82f6"></i> ایمیل: <strong>alavinia.sh@gmail.com</strong>
+            </div>
+        </div>
+    </section>
+    <footer class="app-footer">© ۱۴۰۵ - طراحی و توسعه اختصاصی توسط <strong>سید حسن علوی</strong> | تمامی حقوق <strong>فایلینکس</strong> محفوظ است.</footer>
+</main>
+
+<div class="modal-overlay" id="propertyModal"><div class="modal-box"><div class="modal-header header-property"><h3><i class="fa-solid fa-house"></i> ثبت / ویرایش فایل ملک</h3><button class="action-btn" onclick="App.closeModal('property')"><i class="fa-solid fa-xmark"></i></button></div>
+<form id="propertyForm"><input type="hidden" id="propertyId"><div class="modal-body">
+<div class="form-section-divider"><i class="fa-solid fa-user"></i> اطلاعات مالک</div>
+<div class="form-grid">
+<div class="form-group"><label>نام مالک</label><input type="text" class="form-control" id="propOwnerName" required></div>
+<div class="form-group"><label>تلفن مالک</label><input type="text" class="form-control" id="propOwnerPhone" required></div>
+</div>
+<div class="form-section-divider"><i class="fa-solid fa-building"></i> مشخصات ملک</div>
+<div class="form-grid">
+<div class="form-group"><label>عنوان فایل</label><input type="text" class="form-control" id="propTitle" placeholder="مثال: آپارتمان تک واحدی الهیه" required></div>
+<div class="form-group"><label>نوع ملک</label><select class="form-control" id="propTypeSelect"></select></div>
+<div class="form-group"><label>نوع معامله</label><select class="form-control" id="propDealSelect" onchange="App.toggleRentBox(this.value)"></select></div>
+<div class="form-group"><label>قیمت کل / رهن (تومان)</label><input type="text" class="form-control money-field" id="propPrice" required placeholder="5,000,000,000"></div>
+<div class="form-group" id="propRentRow" style="display:none"><label>اجاره ماهیانه (تومان)</label><input type="text" class="form-control money-field" id="propRent" value="0"></div>
+<div class="form-group"><label>متراژ (مترمربع)</label><input type="number" class="form-control" id="propArea" required></div>
+<div class="form-group"><label>وضعیت فایل</label><select class="form-control" id="propStatus"><option value="active">فعال</option><option value="inactive">غیرفعال</option><option value="review">در حال بررسی</option></select></div>
+<div class="form-group full-width"><label>آدرس ملک</label><input type="text" class="form-control" id="propAddress" required></div>
+</div>
+<div class="form-section-divider"><i class="fa-solid fa-list-check"></i> امکانات</div>
+<div class="form-group full-width"><div class="checkbox-tags" id="propFeaturesContainer"></div><div class="add-feature-row"><input type="text" class="form-control" id="propQuickFeature" placeholder="امکانات جدید..."><button type="button" onclick="App.quickAddFeature('prop')"><i class="fa-solid fa-plus"></i></button></div></div>
+<div class="form-group full-width"><label>سایر امکانات (با ویرگول)</label><input type="text" class="form-control" id="propFeaturesCustom" placeholder="کابینت ممبران, داکت اسپلیت"></div>
+<div class="form-section-divider"><i class="fa-solid fa-info-circle"></i> جزئیات</div>
+<div class="form-grid">
+<div class="form-group"><label>سال ساخت</label><input type="text" class="form-control" id="propBuildYear" placeholder="۱۴۰۲"></div>
+<div class="form-group"><label>تاریخ ثبت</label><input type="text" class="form-control" id="propDate" placeholder="خودکار"></div>
+<div class="form-group"><label>حاشیه ملک (متر)</label><input type="text" class="form-control" id="propMargin"></div>
+<div class="form-group"><label>عرض معبر (متر)</label><input type="text" class="form-control" id="propStreetWidth"></div>
+</div>
+<div class="form-section-divider"><i class="fa-solid fa-handshake"></i> مشخصات همکار معرف</div>
+<div class="form-grid">
+<div class="form-group"><label>نام همکار</label><input type="text" class="form-control" id="propColleagueName"></div>
+<div class="form-group"><label>تلفن همکار</label><input type="text" class="form-control" id="propColleaguePhone"></div>
+<div class="form-group full-width"><label>آدرس دفتر همکار</label><input type="text" class="form-control" id="propColleagueOffice"></div>
+</div>
+<div class="form-section-divider"><i class="fa-solid fa-camera"></i> تصاویر (حداکثر ۴)</div>
+<input type="file" id="propPhotoInput" accept="image/*" multiple style="display:none" onchange="App.handlePhotoUpload(event)">
+<div class="photo-upload-container" id="photoUploadContainer"><button type="button" class="photo-add-btn" onclick="document.getElementById('propPhotoInput').click()" id="photoAddBtn"><i class="fa-solid fa-plus"></i></button></div>
+<input type="hidden" id="propImages" value="">
+<div class="form-group full-width" style="margin-top:8px"><label>توضیحات تکمیلی</label><textarea class="form-control" id="propDesc" rows="2"></textarea></div>
+</div><div class="modal-footer"><button type="button" class="btn-secondary" onclick="App.closeModal('property')">انصراف</button><button type="submit" class="btn-primary">ذخیره فایل</button></div></form></div></div>
+
+<div class="modal-overlay" id="requestModal"><div class="modal-box"><div class="modal-header header-request"><h3><i class="fa-solid fa-user-tag"></i> ثبت / ویرایش متقاضی</h3><button class="action-btn" onclick="App.closeModal('request')"><i class="fa-solid fa-xmark"></i></button></div>
+<form id="requestForm"><input type="hidden" id="requestId"><div class="modal-body">
+<div class="form-section-divider"><i class="fa-solid fa-user"></i> اطلاعات مشتری</div>
+<div class="form-grid">
+<div class="form-group"><label>نام مشتری</label><input type="text" class="form-control" id="reqName" required></div>
+<div class="form-group"><label>تلفن</label><input type="text" class="form-control" id="reqPhone" required></div>
+</div>
+<div class="form-section-divider"><i class="fa-solid fa-search"></i> مشخصات درخواست</div>
+<div class="form-grid">
+<div class="form-group"><label>نوع ملک</label><select class="form-control" id="reqTypeSelect"></select></div>
+<div class="form-group"><label>نوع معامله</label><select class="form-control" id="reqDealSelect" onchange="App.toggleReqRentFields(this.value)"></select></div>
+<div class="form-group"><label>بودجه / قیمت / رهن (تومان)</label><input type="text" class="form-control money-field" id="reqBudget" required placeholder="5,000,000,000"></div>
+<div class="form-group" id="reqRentRow" style="display:none"><label>اجاره ماهیانه مدنظر (تومان)</label><input type="text" class="form-control money-field" id="reqRent" value="0"></div>
+<div class="form-group"><label>متراژ (مترمربع)</label><input type="number" class="form-control" id="reqArea" required></div>
+<div class="form-group"><label>سال ساخت مدنظر</label><input type="text" class="form-control" id="reqBuildYear"></div>
+<div class="form-group"><label>تاریخ ثبت</label><input type="text" class="form-control" id="reqDate"></div>
+<div class="form-group"><label>حاشیه مدنظر</label><input type="text" class="form-control" id="reqMargin"></div>
+<div class="form-group"><label>عرض معبر مدنظر</label><input type="text" class="form-control" id="reqStreetWidth"></div>
+</div>
+<div class="form-section-divider"><i class="fa-solid fa-list-check"></i> امکانات مورد نیاز</div>
+<div class="form-group full-width"><div class="checkbox-tags" id="reqFeaturesContainer"></div><div class="add-feature-row"><input type="text" class="form-control" id="reqQuickFeature" placeholder="امکانات جدید..."><button type="button" onclick="App.quickAddFeature('req')"><i class="fa-solid fa-plus"></i></button></div></div>
+<div class="form-group full-width"><label>سایر امکانات</label><input type="text" class="form-control" id="reqFeaturesCustom"></div>
+<div class="form-group full-width"><label>یادداشت و مناطق مدنظر</label><textarea class="form-control" id="reqDesc" rows="2"></textarea></div>
+</div><div class="modal-footer"><button type="button" class="btn-secondary" onclick="App.closeModal('request')">انصراف</button><button type="submit" class="btn-primary">ثبت متقاضی</button></div></form></div></div>
+
+<div class="modal-overlay" id="bankCardModal"><div class="modal-box" style="max-width:450px"><div class="modal-header header-finance"><h3><i class="fa-solid fa-credit-card"></i> افزودن حساب بانکی</h3><button class="action-btn" onclick="App.closeModal('bankCard')"><i class="fa-solid fa-xmark"></i></button></div>
+<form id="bankCardForm"><div class="modal-body">
+<div class="form-group"><label>عنوان حساب</label><input type="text" class="form-control" id="cardTitle" required></div>
+<div class="form-group"><label>شماره کارت</label><input type="text" class="form-control" id="cardNumber" placeholder="xxxx-xxxx-xxxx-xxxx" required></div>
+<div class="form-group"><label>نام دارنده</label><input type="text" class="form-control" id="cardOwner" required></div>
+<div class="form-group"><label>موجودی اولیه (تومان)</label><input type="text" class="form-control money-field" id="cardBalance" value="0" required></div>
+</div><div class="modal-footer"><button type="button" class="btn-secondary" onclick="App.closeModal('bankCard')">انصراف</button><button type="submit" class="btn-primary">ذخیره</button></div></form></div></div>
+
+<div class="modal-overlay" id="transactionModal"><div class="modal-box" style="max-width:500px"><div class="modal-header header-finance"><h3><i class="fa-solid fa-money-bill-transfer"></i> ثبت تراکنش مالی</h3><button class="action-btn" onclick="App.closeModal('transaction')"><i class="fa-solid fa-xmark"></i></button></div>
+<form id="transactionForm"><div class="modal-body">
+<div class="form-group"><label>حساب بانکی</label><select class="form-control" id="transCardId" required></select></div>
+<div class="form-group"><label>نوع تراکنش</label><select class="form-control" id="transType"><option value="درآمد">درآمد / کمیسیون</option><option value="هزینه">هزینه / خروجی</option></select></div>
+<div class="form-group"><label>مبلغ (تومان)</label><input type="text" class="form-control money-field" id="transAmount" required></div>
+<div class="form-group"><label>عنوان</label><input type="text" class="form-control" id="transTitle" required></div>
+<div class="form-group" style="border:1px solid var(--primary);padding:8px;border-radius:8px"><label style="font-weight:bold;color:var(--primary)"><i class="fa-solid fa-link"></i> اتصال به ملک</label>
+<input type="text" class="form-control" id="transPropertySearch" placeholder="جستجوی ملک..." oninput="App.searchPropertyForFinance()">
+<select class="form-control" id="transPropertyId" style="margin-top:4px"><option value="">-- انتخاب ملک --</option></select></div>
+<div class="form-group" id="transColleagueFinanceContainer" style="display:none;margin-top:8px;background:rgba(245,158,11,.1);padding:8px;border-radius:8px">
+<span style="font-size:.75rem;font-weight:bold;color:#d97706"><i class="fa-solid fa-circle-info"></i> این ملک دارای معرف همکار است.</span>
+<div style="margin-top:4px"><label style="font-size:.7rem">وضعیت سهم همکار:</label><select class="form-control" id="transColleagueStatus"><option value="پرداخت نشده">پرداخت نشده</option><option value="پرداخت شده">پرداخت شده</option></select></div></div>
+</div><div class="modal-footer"><button type="button" class="btn-secondary" onclick="App.closeModal('transaction')">انصراف</button><button type="submit" class="btn-primary">ثبت سند مالی</button></div></form></div></div>
+
+<div class="modal-overlay" id="commissionCalcModal"><div class="modal-box" style="max-width:580px"><div class="modal-header header-finance"><h3><i class="fa-solid fa-calculator"></i> ماشین‌حساب کمیسیون صنف املاک (اطلاعاتی)</h3><button class="action-btn" onclick="App.closeModal('commissionCalc')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body">
+<div class="form-group"><label>نوع معامله</label><select class="form-control" id="calcDealType" onchange="App.calcStandaloneCommission()"><option value="sale">خرید و فروش</option><option value="rent">رهن و اجاره</option></select></div>
+<div id="saleCalcFields"><div class="form-group"><label>مبلغ کل معامله (تومان)</label><input type="text" class="form-control money-field" id="calcSaleTotal" oninput="App.calcStandaloneCommission()" placeholder="5,000,000,000"></div></div>
+<div id="rentCalcFields" style="display:none">
+<div class="form-group"><label>اجاره ماهیانه (تومان)</label><input type="text" class="form-control money-field" id="calcRentAmount" oninput="App.calcStandaloneCommission()"></div>
+<div class="form-group"><label>رهن / قرض‌الحسنه (تومان)</label><input type="text" class="form-control money-field" id="calcDepositAmount" oninput="App.calcStandaloneCommission()"></div>
+</div>
+<div class="commission-ceiling-note"><i class="fa-solid fa-circle-info"></i> سقف نرخنامه: خرید و فروش: <strong>۲۰,۰۰۰,۰۰۰ تومان</strong> | رهن و اجاره: <strong>۱,۸۰۰,۰۰۰ تومان</strong> از هر طرف</div>
+<div class="form-group" style="margin-top:10px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="calcAgreed" onchange="App.calcStandaloneCommission()" style="width:16px;height:16px"><span><i class="fa-solid fa-handshake" style="color:#8b5cf6"></i> مبلغ توافقی</span></label></div>
+<div id="agreedAmountContainer" style="display:none" class="form-group"><label>مبلغ توافقی از هر طرف (تومان)</label><input type="text" class="form-control money-field" id="calcAgreedAmount" oninput="App.calcStandaloneCommission()"></div>
+<div class="commission-result-box" id="commissionResultBox"><div style="text-align:center;color:#64748b;font-size:.85rem">اطلاعات را وارد کنید...</div></div>
+</div>
+<div class="modal-footer"><button type="button" class="btn-secondary" onclick="App.closeModal('commissionCalc')">بستن</button></div></div></div>
+
+<div class="modal-overlay" id="contractModal"><div class="modal-box" style="max-width:580px"><div class="modal-header header-contract"><h3><i class="fa-solid fa-file-signature"></i> نهایی‌سازی قرارداد و محاسبه کمیسیون</h3><button class="action-btn" onclick="App.closeModal('contract')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body">
+<div id="contractPropertyInfo" style="margin-bottom:15px"></div>
+<div class="commission-result-box" id="contractResultBox"></div>
+<div class="form-group" style="margin-top:12px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="contractAgreed" onchange="App.calcContractCommission()" style="width:16px;height:16px"><span><i class="fa-solid fa-handshake" style="color:#8b5cf6"></i> مبلغ توافقی</span></label></div>
+<div id="contractAgreedContainer" style="display:none" class="form-group"><label>مبلغ توافقی از هر طرف (تومان)</label><input type="text" class="form-control money-field" id="contractAgreedAmount" oninput="App.calcContractCommission()"></div>
+</div>
+<div class="modal-footer">
+<button type="button" class="btn-secondary" onclick="App.closeModal('contract')">انصراف</button>
+<button type="button" class="btn-primary" style="background:#475569" onclick="App.printContractReceipt()"><i class="fa-solid fa-print"></i> پرینت رسید</button>
+<button type="button" class="btn-primary" onclick="App.registerContractTransaction()"><i class="fa-solid fa-money-bill-transfer"></i> ثبت تراکنش</button>
+</div></div></div>
+
+<div class="modal-overlay" id="searchResultsModal"><div class="modal-box" style="max-width:700px"><div class="modal-header header-search"><h3 id="searchResultsTitle"><i class="fa-solid fa-magnifying-glass"></i> نتایج جستجو</h3><button class="action-btn" onclick="App.closeModal('searchResults')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body" id="searchResultsBody"></div>
+<div class="modal-footer"><button type="button" class="btn-secondary" onclick="App.closeModal('searchResults')">بستن</button></div></div></div>
+
+<div class="modal-overlay" id="detailModal"><div class="modal-box" style="max-width:700px"><div class="modal-header" id="detailModalHeader"><h3 id="detailModalTitle"><i class="fa-solid fa-circle-info"></i> جزئیات</h3><button class="action-btn" onclick="App.closeModal('detail')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body" id="detailModalBody"></div><div class="modal-footer" id="detailModalFooter"></div></div></div>
+
+<div class="modal-overlay" id="alarmModal"><div class="modal-box" style="max-width:450px"><div class="modal-header header-alarm"><h3><i class="fa-solid fa-bell"></i> تنظیم آلارم</h3><button class="action-btn" onclick="App.closeModal('alarm')"><i class="fa-solid fa-xmark"></i></button></div>
+<form id="alarmForm"><input type="hidden" id="alarmItemType"><input type="hidden" id="alarmItemId">
+<div class="modal-body">
+<div class="form-group"><label>عنوان آلارم</label><input type="text" class="form-control" id="alarmTitle" required></div>
+<div class="form-group"><label>توضیحات</label><textarea class="form-control" id="alarmDesc" rows="2"></textarea></div>
+<div class="form-grid"><div class="form-group"><label>تاریخ شمسی</label><input type="text" class="form-control" id="alarmDate" placeholder="۱۴۰۵/۰۴/۱۵" required></div><div class="form-group"><label>ساعت</label><input type="text" class="form-control" id="alarmTime" placeholder="10:30" required></div></div>
+<div class="form-group"><label>انتخاب آهنگ آلارم</label>
+<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+<button type="button" class="btn-secondary alarm-sound-btn" data-sound="classic" onclick="App.selectAlarmSound(this,'classic')" style="flex:1;min-width:70px"><i class="fa-solid fa-bell"></i> کلاسیک</button>
+<button type="button" class="btn-secondary alarm-sound-btn" data-sound="urgent" onclick="App.selectAlarmSound(this,'urgent')" style="flex:1;min-width:70px"><i class="fa-solid fa-triangle-exclamation"></i> اضطراری</button>
+<button type="button" class="btn-secondary alarm-sound-btn" data-sound="gentle" onclick="App.selectAlarmSound(this,'gentle')" style="flex:1;min-width:70px"><i class="fa-solid fa-music"></i> ملایم</button>
+<button type="button" class="btn-secondary alarm-sound-btn" data-sound="melody" onclick="App.selectAlarmSound(this,'melody')" style="flex:1;min-width:70px"><i class="fa-solid fa-headphones"></i> ملودی</button>
+</div>
+<input type="hidden" id="alarmSoundType" value="classic">
+<button type="button" style="margin-top:6px;font-size:.75rem;color:var(--primary);background:none;border:none;cursor:pointer" onclick="App.playAlarmSound(document.getElementById('alarmSoundType').value)"><i class="fa-solid fa-play"></i> پیش‌نمایش صدا</button></div>
+<div id="alarmListContainer" style="margin-top:12px"></div>
+</div><div class="modal-footer"><button type="button" class="btn-secondary" onclick="App.closeModal('alarm')">بستن</button><button type="submit" class="btn-primary"><i class="fa-solid fa-bell"></i> ذخیره آلارم</button></div></form></div></div>
+
+<div class="modal-overlay" id="crmTimelineModal"><div class="modal-box"><div class="modal-header header-info"><h3><i class="fa-solid fa-history"></i> پرونده الکترونیک مشتری</h3><button class="action-btn" onclick="App.closeModal('crmTimeline')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body"><div style="font-weight:800;font-size:1rem;margin-bottom:12px" id="crmCustomerTitle">نام مشتری</div>
+<form id="crmLogForm" style="margin-bottom:18px"><input type="hidden" id="crmCustomerId"><div class="form-group"><label>ثبت اقدام جدید</label><textarea class="form-control" id="crmLogDesc" rows="2" placeholder="جزییات..." required></textarea></div><button type="submit" class="btn-primary" style="margin-right:auto">ثبت رویداد</button></form>
+<div class="card-header">⏳ تاریخچه رویدادها:</div><div class="timeline-wrapper" id="crmTimelineContent"></div></div></div></div>
+
+<div class="modal-overlay" id="reminderModal"><div class="modal-box" style="max-width:400px"><div class="modal-header header-alarm"><h3><i class="fa-solid fa-clock"></i> یادآوری</h3><button class="action-btn" onclick="App.closeModal('reminder')"><i class="fa-solid fa-xmark"></i></button></div>
+<form id="reminderForm"><div class="modal-body"><div class="form-group"><label>عنوان</label><input type="text" class="form-control" id="remTitle" required></div><div class="form-group"><label>زمان</label><input type="text" class="form-control" id="remTime" placeholder="فردا ساعت ۱۸:۰۰" required></div></div><div class="modal-footer"><button type="button" class="btn-secondary" onclick="App.closeModal('reminder')">انصراف</button><button type="submit" class="btn-primary">ذخیره</button></div></form></div></div>
+
+<div class="modal-overlay" id="floatingNoteModal"><div class="modal-box" style="max-width:400px"><div class="modal-header header-settings"><h3><i class="fa-solid fa-sticky-note"></i> یادداشت حساب</h3><button class="action-btn" onclick="App.closeModal('floatingNote')"><i class="fa-solid fa-xmark"></i></button></div>
+<form id="floatingNoteForm"><input type="hidden" id="noteCardId"><div class="modal-body"><div class="form-group"><label>متن یادداشت</label><textarea class="form-control" id="noteText" rows="5"></textarea></div></div><div class="modal-footer"><button type="button" class="btn-secondary" onclick="App.closeModal('floatingNote')">انصراف</button><button type="submit" class="btn-primary">ذخیره</button></div></form></div></div>
+
+<div class="modal-overlay" id="seasonalVATModal"><div class="modal-box" style="max-width:700px"><div class="modal-header header-finance"><h3><i class="fa-solid fa-chart-bar"></i> گزارش ارزش افزوده فصلی</h3><button class="action-btn" onclick="App.closeModal('seasonalVAT')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body"><div class="vat-seasons-grid" id="vatSeasonsGrid"></div>
+<div class="dashboard-card" style="margin-top:12px"><div class="card-header">📋 جزئیات</div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.8rem"><thead><tr style="border-bottom:2px solid var(--border-light)"><th style="padding:6px">فصل</th><th style="padding:6px">عنوان</th><th style="padding:6px">کمیسیون</th><th style="padding:6px">ارزش افزوده</th></tr></thead><tbody id="vatDetailsBody"></tbody></table></div></div></div>
+<div class="modal-footer"><button type="button" class="btn-secondary" onclick="App.closeModal('seasonalVAT')">بستن</button></div></div></div>
+
+<div class="modal-overlay" id="aboutModal"><div class="modal-box" style="max-width:600px"><div class="modal-header header-info"><h3><i class="fa-solid fa-circle-info"></i> درباره فایلینکس</h3><button class="action-btn" onclick="App.closeModal('about')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body about-content">
+<p>فایلینکس یک راهکار جامع، مستقل و مدرن برای مدیریت، کارشناسی و اتوماسیون فرآیندهای آژانس‌های املاک و مشاورین حرفه‌ای مسکن است.</p>
+<p><strong>گام اول ما، پایداری، سرعت و امنیت داده‌های شماست.</strong></p>
+<hr style="margin:12px 0;border:none;border-top:1px solid var(--border-light)">
+<p style="text-align:center;color:#64748b;font-size:.8rem">نسخه ۲.۰ | © ۱۴۰۵ - <strong>فایلینکس</strong><br>پشتیبانی: 09155304248 | alavinia.sh@gmail.com</p></div></div></div>
+
+<div class="lightbox-overlay" id="lightboxOverlay"><button class="lightbox-close" onclick="App.closeLightbox()"><i class="fa-solid fa-xmark"></i></button><button class="lightbox-nav lightbox-prev" onclick="App.navigateLightbox(-1)"><i class="fa-solid fa-chevron-right"></i></button><img class="lightbox-img" id="lightboxImage" src=""><button class="lightbox-nav lightbox-next" onclick="App.navigateLightbox(1)"><i class="fa-solid fa-chevron-left"></i></button><div class="lightbox-counter" id="lightboxCounter"></div></div>
+
+<div id="printArea" style="display:none"></div>
+
+<div id="fabContainer"><div class="fab-options" id="fabOptions">
+<button class="fab-sub" title="ثبت ملک" onclick="App.openModal('property')"><i class="fa-solid fa-house"></i></button>
+<button class="fab-sub" title="ثبت متقاضی" onclick="App.openModal('request')"><i class="fa-solid fa-user-plus"></i></button>
+<button class="fab-sub" title="ثبت مالی" onclick="App.openModal('transaction')"><i class="fa-solid fa-dollar-sign"></i></button>
+<button class="fab-sub" title="ماشین حساب" onclick="App.openCommissionCalc()" style="background:#8b5cf6"><i class="fa-solid fa-calculator"></i></button>
+</div><button class="fab-main" onclick="App.toggleFab()"><i class="fa-solid fa-layer-group"></i></button></div>
+
+<nav class="bottom-nav">
+<button class="active" data-view="dashboardView"><i class="fa-solid fa-chart-pie"></i> داشبورد</button>
+<button data-view="propertiesView"><i class="fa-solid fa-house-chimney"></i> فایل‌ها</button>
+<button data-view="requestsView"><i class="fa-solid fa-users"></i> متقاضیان</button>
+<button data-view="bankingView"><i class="fa-solid fa-credit-card"></i> مالی</button>
+<button data-view="archiveView"><i class="fa-solid fa-box-archive"></i> بایگانی</button>
+<button data-view="settingsView"><i class="fa-solid fa-sliders"></i> تنظیمات</button>
+</nav>
+<div class="ios-pwa-toast" id="iosPwaToast"><i class="fa-solid fa-share" style="font-size:16px"></i><span>برای نصب: Share → Add to Home Screen</span></div>
+
+<script>
+let db;
+const DB_NAME = 'FilelinxDB_v4'; // Database updated to fix previous errors
+const DB_VERSION = 1;
+
+function initDB() {
+    return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = e => {
+            const d = e.target.result;
+            const stores = ['settings', 'config', 'properties', 'requests', 'bankCards', 'transactions', 'crmLogs', 'reminders', 'agents', 'users'];
+            stores.forEach(s => {
+                if (!d.objectStoreNames.contains(s)) {
+                    d.createObjectStore(s, { keyPath: 'id', autoIncrement: true });
+                }
+            });
+        };
+        req.onsuccess = e => resolve(e.target.result);
+        req.onerror = () => reject('DB Error');
+    });
+}
+
+const dbOps = {
+    getAll: s => new Promise(r => { const tx = db.transaction(s, 'readonly'); tx.objectStore(s).getAll().onsuccess = e => r(e.target.result || []); }),
+    get: (s, id) => new Promise(r => { const tx = db.transaction(s, 'readonly'); tx.objectStore(s).get(id).onsuccess = e => r(e.target.result); }),
+    add: (s, d) => new Promise(r => { const tx = db.transaction(s, 'readwrite'); const req = tx.objectStore(s).add(d); req.onsuccess = () => r(req.result); }),
+    put: (s, d) => new Promise(r => { const tx = db.transaction(s, 'readwrite'); tx.objectStore(s).put(d).onsuccess = () => r(true); }),
+    del: (s, id) => new Promise(r => { const tx = db.transaction(s, 'readwrite'); tx.objectStore(s).delete(id).onsuccess = () => r(true); }),
+    clear: s => new Promise(r => { const tx = db.transaction(s, 'readwrite'); tx.objectStore(s).clear().onsuccess = () => r(true); })
+};
+
+const MoneyHelper = {
+    faToEn: s => { if (s == null) return ''; const fa = '۰۱۲۳۴۵۶۷۸۹', ar = '٠١٢٣٤٥٦٧٨٩'; return String(s).replace(/[۰-۹]/g, d => fa.indexOf(d)).replace(/[٠-٩]/g, d => ar.indexOf(d)); },
+    onlyDigits: s => { if (s == null) return ''; return MoneyHelper.faToEn(s).replace(/[^\d]/g, ''); },
+    format: num => { if (num == null || num === '' || isNaN(num)) return ''; return MoneyHelper.faToEn(String(num)).replace(/[^\d]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ','); },
+    toNumber: s => { const d = MoneyHelper.onlyDigits(s); return d ? parseFloat(d) : 0; },
+    onInput: e => {
+        const raw = e.target.value;
+        const digits = MoneyHelper.faToEn(raw).replace(/[^\d]/g, '');
+        if (digits === '') { e.target.value = ''; return; }
+        const f = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        const cp = e.target.selectionStart;
+        const ol = raw.length;
+        e.target.value = f;
+        try { e.target.setSelectionRange(Math.max(0, cp + f.length - ol), Math.max(0, cp + f.length - ol)); } catch (err) { }
+    },
+    attach: id => { const el = document.getElementById(id); if (!el) return; el.setAttribute('inputmode', 'numeric'); el.setAttribute('dir', 'ltr'); el.style.textAlign = 'right'; el.addEventListener('input', MoneyHelper.onInput); }
+};
+
+const App = {
+    currentUser: null, currentUsername: 'admin', isPro: false, chartInstance: null,
+    cache: { properties: [], requests: [], config: null }, lastCommissionResult: null, contractPropId: null,
+    lightboxImages: [], lightboxIndex: 0,
+    moneyFields: ['propPrice', 'propRent', 'reqBudget', 'reqRent', 'cardBalance', 'transAmount', 'calcSaleTotal', 'calcRentAmount', 'calcDepositAmount', 'calcAgreedAmount', 'contractAgreedAmount', 'filterMinPrice', 'filterMaxPrice'],
+    settings: { agencyName: "مدیر سیستم", isProVersion: false },
+
+    getSystemPersianDateTime: () => {
+        const now = new Date();
+        const pDate = new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(now).replace(/[\u0660-\u0669\u06f0-\u06f9]/g, d => d.charCodeAt(0) & 0xf);
+        const pTime = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        return { date: pDate, time: pTime };
+    },
+    getPersianMonth: () => { const parts = new Intl.DateTimeFormat('fa-IR-u-nu-latn', { year: 'numeric', month: 'numeric' }).format(new Date()).split('/'); return parseInt(parts[1]) || 1; },
+    getSeasonFromMonth: m => { if (m >= 1 && m <= 3) return { name: 'بهار', index: 0 }; if (m >= 4 && m <= 6) return { name: 'تابستان', index: 1 }; if (m >= 7 && m <= 9) return { name: 'پاییز', index: 2 }; return { name: 'زمستان', index: 3 }; },
+
+    toggleSidebar: () => { document.getElementById('sidebar').classList.toggle('collapsed'); },
+    toggleFab: () => { document.getElementById('fabOptions').classList.toggle('show'); },
+    toggleDarkMode: () => { document.body.classList.toggle('dark-mode'); localStorage.setItem('flx_dark', document.body.classList.contains('dark-mode')); },
+    cycleTheme: () => { const t = ['', 'theme-space', 'theme-sunset']; let c = t.indexOf(App._currentTheme || ''); c = (c + 1) % t.length; document.body.classList.remove('theme-space', 'theme-sunset'); if (t[c]) document.body.classList.add(t[c]); App._currentTheme = t[c]; },
+    changeFont: f => { document.body.classList.remove('font-sahel', 'font-shabnam'); if (f === 'sahel') document.body.classList.add('font-sahel'); if (f === 'shabnam') document.body.classList.add('font-shabnam'); localStorage.setItem('flx_font', f); },
+    showAbout: () => App.openModal('about'),
+    
+    showLogin: () => {
+        document.getElementById('signupCard').classList.remove('active');
+        document.getElementById('recoveryCard').classList.remove('active');
+        document.getElementById('loginCard').classList.add('active');
+    },
+    showSignup: () => {
+        document.getElementById('loginCard').classList.remove('active');
+        document.getElementById('recoveryCard').classList.remove('active');
+        document.getElementById('signupCard').classList.add('active');
+    },
+    showRecovery: () => {
+        document.getElementById('loginCard').classList.remove('active');
+        document.getElementById('signupCard').classList.remove('active');
+        document.getElementById('recoveryCard').classList.add('active');
+    },
+    logout: () => { localStorage.removeItem('flx_user'); location.reload(); },
+
+    refreshCache: async () => {
+        try {
+            App.cache.properties = await dbOps.getAll('properties');
+            App.cache.requests = await dbOps.getAll('requests');
+            App.cache.config = await dbOps.get('config', 1);
+        } catch (e) { }
+    },
+
+    toggleRentBox: dealVal => { const rr = document.getElementById('propRentRow'); if (!rr) return; if (dealVal && (dealVal.includes('رهن') || dealVal.includes('اجاره'))) { rr.style.display = ''; } else { rr.style.display = 'none'; if (document.getElementById('propRent')) document.getElementById('propRent').value = '0'; } },
+    toggleReqRentFields: dealVal => { const rr = document.getElementById('reqRentRow'); if (!rr) return; if (dealVal && (dealVal.includes('رهن') || dealVal.includes('اجاره'))) { rr.style.display = ''; } else { rr.style.display = 'none'; if (document.getElementById('reqRent')) document.getElementById('reqRent').value = '0'; } },
+
+    openLightbox: (imgs, start) => { App.lightboxImages = imgs || []; App.lightboxIndex = start || 0; if (!App.lightboxImages.length) return; App.updateLightbox(); document.getElementById('lightboxOverlay').classList.add('active'); },
+    closeLightbox: () => { document.getElementById('lightboxOverlay').classList.remove('active'); },
+    navigateLightbox: dir => { App.lightboxIndex += dir; if (App.lightboxIndex < 0) App.lightboxIndex = App.lightboxImages.length - 1; if (App.lightboxIndex >= App.lightboxImages.length) App.lightboxIndex = 0; App.updateLightbox(); },
+    updateLightbox: () => { document.getElementById('lightboxImage').src = App.lightboxImages[App.lightboxIndex]; document.getElementById('lightboxCounter').textContent = `${App.lightboxIndex + 1} / ${App.lightboxImages.length}`; },
+
+    playAlarmSound: type => {
+        let ctx;
+        try {
+            ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.connect(g); g.connect(ctx.destination);
+            switch (type) {
+                case 'urgent': o.type = 'sawtooth'; o.frequency.value = 600; g.gain.value = .12; break;
+                case 'gentle': o.type = 'sine'; o.frequency.value = 523; g.gain.value = .08; break;
+                case 'melody': o.type = 'triangle'; o.frequency.value = 659; g.gain.value = .1; break;
+                default: o.type = 'sine'; o.frequency.value = 880; g.gain.value = .15;
+            }
+            o.start();
+            g.gain.exponentialRampToValueAtTime(.00001, ctx.currentTime + .5);
+            o.stop(ctx.currentTime + .55);
+            setTimeout(() => ctx.close(), 600);
+        } catch (e) { }
+    },
+    selectAlarmSound: (btn, type) => {
+        document.querySelectorAll('.alarm-sound-btn').forEach(b => { b.style.background = ''; b.style.color = ''; });
+        btn.style.background = 'var(--primary)';
+        btn.style.color = 'white';
+        document.getElementById('alarmSoundType').value = type;
+    },
+
+    triggerLoudAlarm: (title, desc, soundType) => {
+        let ctx = null; let interval = null;
+        try {
+            ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const play = () => {
+                if (!ctx || ctx.state === 'closed') return;
+                const o = ctx.createOscillator();
+                const g = ctx.createGain();
+                o.connect(g); g.connect(ctx.destination);
+                switch (soundType || 'classic') {
+                    case 'urgent': o.type = 'sawtooth'; o.frequency.setValueAtTime(600, ctx.currentTime); g.gain.setValueAtTime(.12, ctx.currentTime); o.start(); g.gain.exponentialRampToValueAtTime(.00001, ctx.currentTime + .5); o.stop(ctx.currentTime + .55); break;
+                    case 'gentle': o.type = 'sine'; o.frequency.setValueAtTime(523, ctx.currentTime); g.gain.setValueAtTime(.08, ctx.currentTime); o.start(); g.gain.exponentialRampToValueAtTime(.00001, ctx.currentTime + .8); o.stop(ctx.currentTime + .85); break;
+                    case 'melody': o.type = 'triangle'; o.frequency.setValueAtTime(659, ctx.currentTime); g.gain.setValueAtTime(.1, ctx.currentTime); o.start(); g.gain.exponentialRampToValueAtTime(.00001, ctx.currentTime + .4); o.stop(ctx.currentTime + .45); break;
+                    default: o.type = 'sine'; o.frequency.setValueAtTime(880, ctx.currentTime); g.gain.setValueAtTime(.15, ctx.currentTime); o.start(); g.gain.exponentialRampToValueAtTime(.00001, ctx.currentTime + .3); o.stop(ctx.currentTime + .35);
+                }
+            };
+            play();
+            interval = setInterval(play, 1000);
+        } catch (e) { }
+        Swal.fire({
+            title: `🔔 ${title}`,
+            html: `<div style="text-align:right;direction:rtl;line-height:1.8"><p style="color:#ef4444;font-weight:bold;margin-bottom:8px">زمان انجام فرا رسید!</p><p>${desc || ''}</p></div>`,
+            icon: 'warning',
+            confirmButtonText: '🛑 قطع آلارم',
+            confirmButtonColor: '#d33',
+            allowOutsideClick: false
+        }).then(() => { if (interval) clearInterval(interval); if (ctx) ctx.close(); });
+    },
+
+    startReminderEngine: () => {
+        setInterval(async () => {
+            const sys = App.getSystemPersianDateTime();
+            await App.refreshCache();
+            let all = [...(App.cache.properties || []), ...(App.cache.requests || [])];
+            all.forEach(item => {
+                if (item.alarms && Array.isArray(item.alarms)) {
+                    item.alarms.forEach(a => {
+                        if (a.date === sys.date && a.time === sys.time && !a.isTriggered) {
+                            a.isTriggered = true;
+                            App.triggerLoudAlarm(a.title || "یادآور فایلینکس", a.description || "", a.soundType || 'classic');
+                            const store = item.ownerName ? 'properties' : 'requests';
+                            dbOps.put(store, item);
+                        }
+                    });
+                }
+            });
+        }, 60000);
+    },
+
+    checkSeasonalAlarm: () => {
+        const month = App.getPersianMonth();
+        const day = parseInt(App.getSystemPersianDateTime().date.split('/')[2]) || 1;
+        const seasonStarts = [1, 4, 7, 10];
+        if (seasonStarts.includes(month) && day <= 15) {
+            const season = App.getSeasonFromMonth(month);
+            const lastCheck = localStorage.getItem('flx_seasonal_alarm_' + season.index);
+            if (lastCheck !== String(month)) {
+                localStorage.setItem('flx_seasonal_alarm_' + season.index, String(month));
+                App.showSeasonalVATReport();
+            }
+        }
+    },
+
+    checkSavedLicense: () => {
+        const sl = localStorage.getItem('filelinx_license_status');
+        const sk = localStorage.getItem('filelinx_activated_key');
+        const an = App.settings.agencyName || "مدیر سیستم";
+        const ef = "FLX-" + (an.length * 7) + "-PRO";
+        const vip = ["WANNA2026-PRO", "FILELINX-VIP-MELIKA", "SUPER-REAL-ESTATE-2026"];
+        const b = document.getElementById('headerLicenseBadge');
+        if (sl === 'activated_pro' && (sk === ef || vip.includes(sk))) {
+            App.isPro = true;
+            if (b) { b.innerText = "نسخه پرو دائمی"; b.className = "license-badge license-pro"; }
+        } else {
+            App.isPro = false;
+            localStorage.removeItem('filelinx_license_status');
+            localStorage.removeItem('filelinx_activated_key');
+            if (b) { b.innerText = "نسخه رایگان"; b.className = "license-badge license-free"; }
+        }
+    },
+
+    getDefaultConfig: () => ({ id: 1, agencyName: 'املاک فایلینکس', agencyPhone: '', agencyAddress: '', propertyTypes: ['آپارتمان', 'ویلایی', 'تجاری', 'زمین'], dealTypes: ['فروش', 'رهن و اجاره', 'پیش‌فروش'], features: ['آسانسور', 'پارکینگ', 'انباری', 'بالکن', 'استخر'] }),
+    ensureConfig: async () => { let cfg = await dbOps.get('config', 1); if (!cfg) { cfg = App.getDefaultConfig(); await dbOps.put('config', cfg); } App.cache.config = cfg; return cfg; },
+
+    renderConfigPanels: () => {
+        const c = App.cache.config;
+        if (!c) return;
+        document.getElementById('cfgAgencyName').value = c.agencyName || '';
+        document.getElementById('cfgAgencyPhone').value = c.agencyPhone || '';
+        document.getElementById('cfgAgencyAddress').value = c.agencyAddress || '';
+        document.getElementById('cfgFeaturesList').innerHTML = (c.features || []).map((f, i) => `<div class="dynamic-list-item"><span>${f}</span><button class="btn-icon btn-delete" style="width:24px;height:24px" onclick="App.removeConfigItem('features',${i})"><i class="fa-solid fa-times"></i></button></div>`).join('') || '<span style="color:#94a3b8;font-size:.75rem">خالی</span>';
+        document.getElementById('cfgPropTypesList').innerHTML = (c.propertyTypes || []).map((f, i) => `<div class="dynamic-list-item"><span>${f}</span><button class="btn-icon btn-delete" style="width:24px;height:24px" onclick="App.removeConfigItem('propertyTypes',${i})"><i class="fa-solid fa-times"></i></button></div>`).join('');
+        document.getElementById('cfgDealTypesList').innerHTML = (c.dealTypes || []).map((f, i) => `<div class="dynamic-list-item"><span>${f}</span><button class="btn-icon btn-delete" style="width:24px;height:24px" onclick="App.removeConfigItem('dealTypes',${i})"><i class="fa-solid fa-times"></i></button></div>`).join('');
+
+        const ft = document.getElementById('filterType');
+        ft.innerHTML = '<option value="">همه نوع ملک</option>' + (c.propertyTypes || []).map(t => `<option value="${t}">${t}</option>`).join('');
+        const fd = document.getElementById('filterDeal');
+        fd.innerHTML = '<option value="">همه معاملات</option>' + (c.dealTypes || []).map(t => `<option value="${t}">${t}</option>`).join('');
+        ['propTypeSelect', 'reqTypeSelect'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = (c.propertyTypes || []).map(t => `<option value="${t}">${t}</option>`).join(''); });
+        ['propDealSelect', 'reqDealSelect'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = (c.dealTypes || []).map(t => `<option value="${t}">${t}</option>`).join(''); });
+        ['propFeaturesContainer', 'reqFeaturesContainer'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = (c.features || []).map(f => `<input type="checkbox" class="tag-check" id="${id}_${f}" value="${f}"><label class="tag-label" for="${id}_${f}">${f}</label>`).join(''); });
+    },
+
+    addConfigItem: async key => {
+        const c = App.cache.config;
+        const im = { features: 'cfgNewFeature', propertyTypes: 'cfgNewPropType', dealTypes: 'cfgNewDealType' };
+        const input = document.getElementById(im[key]);
+        if (!input || !input.value.trim()) return;
+        if (!c[key]) c[key] = [];
+        c[key].push(input.value.trim());
+        input.value = '';
+        await dbOps.put('config', c);
+        App.renderConfigPanels();
+    },
+    removeConfigItem: async (key, i) => {
+        const c = App.cache.config;
+        if (c[key]) { c[key].splice(i, 1); await dbOps.put('config', c); }
+        App.renderConfigPanels();
+    },
+    saveAgencyInfo: async () => {
+        const c = App.cache.config;
+        c.agencyName = document.getElementById('cfgAgencyName').value;
+        c.agencyPhone = document.getElementById('cfgAgencyPhone').value;
+        c.agencyAddress = document.getElementById('cfgAgencyAddress').value;
+        await dbOps.put('config', c);
+        document.getElementById('headerUser').textContent = c.agencyName;
+        document.getElementById('headerAgency').textContent = c.agencyName;
+        document.getElementById('headerPhone').textContent = c.agencyPhone;
+        App.settings.agencyName = c.agencyName;
+        Swal.fire({ icon: 'success', title: 'ذخیره شد', timer: 1500, showConfirmButton: false });
+    },
+
+    openModal: type => {
+        const m = { property: 'propertyModal', request: 'requestModal', bankCard: 'bankCardModal', transaction: 'transactionModal', commissionCalc: 'commissionCalcModal', crmTimeline: 'crmTimelineModal', reminder: 'reminderModal', floatingNote: 'floatingNoteModal', about: 'aboutModal', detail: 'detailModal', alarm: 'alarmModal', seasonalVAT: 'seasonalVATModal', contract: 'contractModal', searchResults: 'searchResultsModal' };
+        const el = document.getElementById(m[type]);
+        if (el) el.classList.add('active');
+        if (type === 'transaction') App.loadBankCardsForTransaction();
+    },
+    closeModal: type => {
+        const m = { property: 'propertyModal', request: 'requestModal', bankCard: 'bankCardModal', transaction: 'transactionModal', commissionCalc: 'commissionCalcModal', crmTimeline: 'crmTimelineModal', reminder: 'reminderModal', floatingNote: 'floatingNoteModal', about: 'aboutModal', detail: 'detailModal', alarm: 'alarmModal', seasonalVAT: 'seasonalVATModal', contract: 'contractModal', searchResults: 'searchResultsModal' };
+        const el = document.getElementById(m[type]);
+        if (el) el.classList.remove('active');
+    },
+
+    quickAddFeature: ctx => {
+        const iid = ctx === 'prop' ? 'propQuickFeature' : 'reqQuickFeature';
+        const cid = ctx === 'prop' ? 'propFeaturesContainer' : 'reqFeaturesContainer';
+        const input = document.getElementById(iid);
+        if (!input || !input.value.trim()) return;
+        const container = document.getElementById(cid);
+        const f = input.value.trim();
+        const ci = cid + '_' + f;
+        if (document.getElementById(ci)) { input.value = ''; return; }
+        const cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.className = 'tag-check'; cb.id = ci; cb.value = f; cb.checked = true;
+        const lb = document.createElement('label');
+        lb.className = 'tag-label'; lb.htmlFor = ci; lb.textContent = f;
+        container.appendChild(cb); container.appendChild(lb);
+        input.value = '';
+    },
+
+    handlePhotoUpload: event => {
+        const files = event.target.files;
+        let imgs = [];
+        try { imgs = JSON.parse(document.getElementById('propImages').value || '[]'); } catch (e) { }
+        Array.from(files).forEach(file => {
+            if (imgs.length >= 4) return;
+            const reader = new FileReader();
+            reader.onload = e => { imgs.push(e.target.result); document.getElementById('propImages').value = JSON.stringify(imgs); App.renderPhotoPreview(); };
+            reader.readAsDataURL(file);
+        });
+    },
+    renderPhotoPreview: () => {
+        const container = document.getElementById('photoUploadContainer');
+        let imgs = [];
+        try { imgs = JSON.parse(document.getElementById('propImages').value || '[]'); } catch (e) { }
+        container.innerHTML = '';
+        imgs.forEach((img, i) => {
+            container.innerHTML += `<div class="photo-preview-item"><img src="${img}"><button type="button" class="photo-remove-btn" onclick="App.removePhoto(${i})"><i class="fa-solid fa-times"></i></button></div>`;
+        });
+        if (imgs.length < 4) container.innerHTML += `<button type="button" class="photo-add-btn" onclick="document.getElementById('propPhotoInput').click()"><i class="fa-solid fa-plus"></i></button>`;
+    },
+    removePhoto: i => {
+        let imgs = [];
+        try { imgs = JSON.parse(document.getElementById('propImages').value || '[]'); } catch (e) { }
+        imgs.splice(i, 1);
+        document.getElementById('propImages').value = JSON.stringify(imgs);
+        App.renderPhotoPreview();
+    },
+
+    toggleStatusMenu: btn => {
+        const dd = btn.nextElementSibling;
+        const isOpen = dd.style.display === 'flex';
+        document.querySelectorAll('.status-dropdown').forEach(d => d.style.display = 'none');
+        if (!isOpen) dd.style.display = 'flex';
+    },
+    setStatus: async (store, id, status) => {
+        const item = await dbOps.get(store, id);
+        if (item) { item.status = status; await dbOps.put(store, item); App.renderProperties(); }
+    },
+
+    searchMatchingRequests: async (propId) => {
+        const prop = await dbOps.get('properties', propId);
+        if (!prop) return;
+        const reqs = App.cache.requests;
+        const results = [];
+        reqs.forEach(r => {
+            if (prop.type && r.type && prop.type !== r.type) return;
+            if (prop.deal && r.deal && prop.deal !== r.deal) return;
+            const pa = parseFloat(prop.area) || 0; const ra = parseFloat(r.area) || 0;
+            if (ra > 0 && pa > 0 && Math.abs(pa - ra) / Math.max(ra, 1) > .25) return;
+            if (prop.deal && (prop.deal.includes('رهن') || prop.deal.includes('اجاره'))) {
+                const propRent = prop.rent || 0; const reqRent = r.rent || 999999999999;
+                const propPrice = prop.price || 0; const reqBudget = r.budget || 999999999999;
+                if (propRent > reqRent && propPrice > reqBudget) return;
+            } else {
+                if (prop.price > (r.budget || 0)) return;
+            }
+            results.push(r);
+        });
+        App.displaySearchResults('property', prop, results);
+    },
+
+    searchMatchingProperties: async (reqId) => {
+        const req = await dbOps.get('requests', reqId);
+        if (!req) return;
+        const props = App.cache.properties.filter(p => !p.isArchived);
+        const results = [];
+        props.forEach(p => {
+            if (p.status === 'inactive') return;
+            if (req.type && p.type && req.type !== p.type) return;
+            if (req.deal && p.deal && req.deal !== p.deal) return;
+            const pa = parseFloat(p.area) || 0; const ra = parseFloat(req.area) || 0;
+            if (ra > 0 && pa > 0 && Math.abs(pa - ra) / Math.max(ra, 1) > .25) return;
+            if (req.deal && (req.deal.includes('رهن') || req.deal.includes('اجاره'))) {
+                const propRent = p.rent || 0; const reqRent = req.rent || 999999999999;
+                const propPrice = p.price || 0; const reqBudget = req.budget || 999999999999;
+                if (propRent > reqRent && propPrice > reqBudget) return;
+            } else {
+                if (p.price > (req.budget || 0)) return;
+            }
+            results.push(p);
+        });
+        App.displaySearchResults('request', req, results);
+    },
+
+    displaySearchResults: (type, source, results) => {
+        const titleEl = document.getElementById('searchResultsTitle');
+        const bodyEl = document.getElementById('searchResultsBody');
+        if (type === 'property') {
+            titleEl.innerHTML = `<i class="fa-solid fa-users"></i> متقاضیان تطبیق‌یافته با «${source.title || 'ملک'}»`;
+            if (results.length === 0) { bodyEl.innerHTML = '<div style="text-align:center;padding:30px;color:#94a3b8"><i class="fa-solid fa-search" style="font-size:2rem;margin-bottom:10px;display:block"></i>متقاضی تطبیق‌یافته‌ای یافت نشد</div>'; App.openModal('searchResults'); return; }
+            bodyEl.innerHTML = `<div style="margin-bottom:12px;font-size:.85rem;color:#64748b">${results.length} متقاضی تطبیق‌یافته</div>` + results.map(r => `
+            <div class="search-result-card">
+            <div style="flex:1"><strong style="font-size:.9rem">${r.name || ''}</strong><br>
+            <span style="font-size:.75rem;color:#64748b"><i class="fa-solid fa-phone"></i> ${r.phone || ''} | <i class="fa-solid fa-building"></i> ${r.type || ''} | <i class="fa-solid fa-handshake"></i> ${r.deal || ''}</span><br>
+            <span style="font-size:.75rem"><i class="fa-solid fa-money-bill" style="color:#10b981"></i> بودجه: ${MoneyHelper.format(r.budget)} ${r.rent ? '| اجاره: ' + MoneyHelper.format(r.rent) : ''}</span><br>
+            <span style="font-size:.75rem"><i class="fa-solid fa-ruler-combined" style="color:#8b5cf6"></i> متراژ: ${r.area || 0}m²</span>
+            </div>
+            <div style="display:flex;gap:4px"><span class="search-match-badge"><i class="fa-solid fa-check"></i> تطبیق</span></div>
+            </div>`).join('');
+        } else {
+            titleEl.innerHTML = `<i class="fa-solid fa-building"></i> املاک تطبیق‌یافته با «${source.name || 'متقاضی'}»`;
+            if (results.length === 0) { bodyEl.innerHTML = '<div style="text-align:center;padding:30px;color:#94a3b8"><i class="fa-solid fa-search" style="font-size:2rem;margin-bottom:10px;display:block"></i>ملک تطبیق‌یافته‌ای یافت نشد</div>'; App.openModal('searchResults'); return; }
+            bodyEl.innerHTML = `<div style="margin-bottom:12px;font-size:.85rem;color:#64748b">${results.length} ملک تطبیق‌یافته</div>` + results.map(p => {
+                const imgs = p.images || [];
+                const thumb = imgs.length > 0 ? `<img src="${imgs[0]}" style="width:50px;height:50px;object-fit:cover;border-radius:8px;cursor:pointer" onclick="App.openLightbox(${JSON.stringify(imgs).replace(/"/g, '&quot;')},0)">` : '';
+                return `<div class="search-result-card">
+                ${thumb}
+                <div style="flex:1"><strong style="font-size:.9rem">${p.title || ''}</strong><br>
+                <span style="font-size:.75rem;color:#64748b"><i class="fa-solid fa-building"></i> ${p.type || ''} | <i class="fa-solid fa-handshake"></i> ${p.deal || ''}</span><br>
+                <span style="font-size:.75rem"><i class="fa-solid fa-money-bill" style="color:#10b981"></i> ${MoneyHelper.format(p.price)} ${p.rent ? '| اجاره: ' + MoneyHelper.format(p.rent) : ''}</span><br>
+                <span style="font-size:.75rem"><i class="fa-solid fa-location-dot" style="color:#ef4444"></i> ${p.address || ''}</span>
+                </div>
+                <div style="display:flex;gap:4px;flex-direction:column"><span class="search-match-badge"><i class="fa-solid fa-check"></i> تطبیق</span></div>
+                </div>`;
+            }).join('');
+        }
+        App.openModal('searchResults');
+    },
+
+    openContractModal: async (propId) => {
+        const p = await dbOps.get('properties', propId);
+        if (!p) return;
+        App.contractPropId = propId;
+        document.getElementById('contractAgreed').checked = false;
+        document.getElementById('contractAgreedAmount').value = '';
+        document.getElementById('contractAgreedContainer').style.display = 'none';
+        const info = document.getElementById('contractPropertyInfo');
+        info.innerHTML = `<div style="background:rgba(59,130,246,.06);padding:12px;border-radius:10px;margin-bottom:10px">
+        <strong style="font-size:1rem">${p.title || ''}</strong><br>
+        <span style="font-size:.85rem"><i class="fa-solid fa-user"></i> ${p.ownerName || ''} | <i class="fa-solid fa-phone"></i> ${p.ownerPhone || ''}</span><br>
+        <span style="font-size:.85rem"><i class="fa-solid fa-handshake"></i> ${p.deal || ''} | <i class="fa-solid fa-ruler-combined"></i> ${p.area || 0}m²</span><br>
+        <span style="font-size:.85rem"><i class="fa-solid fa-money-bill" style="color:#059669"></i> ${MoneyHelper.format(p.price)} تومان ${p.rent ? '| اجاره: ' + MoneyHelper.format(p.rent) + ' تومان' : ''}</span>
+        </div>`;
+        App.calcContractCommission();
+        App.openModal('contract');
+    },
+
+    calcContractCommission: () => {
+        const p = App.cache.properties.find(pr => pr.id === App.contractPropId);
+        if (!p) return;
+        const isAgreed = document.getElementById('contractAgreed').checked;
+        document.getElementById('contractAgreedContainer').style.display = isAgreed ? '' : 'none';
+        const resultBox = document.getElementById('contractResultBox');
+        const SALE_CEILING = 20000000; const RENT_CEILING = 1800000;
+        let html = '';
+
+        if (isAgreed) {
+            const agreed = MoneyHelper.toNumber(document.getElementById('contractAgreedAmount').value);
+            html = `<div class="commission-result-row"><span>نوع:</span><span>توافقی</span></div>
+            <div class="commission-result-row"><span>مبلغ توافقی هر طرف:</span><span>${MoneyHelper.format(agreed)} تومان</span></div>
+            <div class="commission-result-row"><span>جمع کل:</span><span>${MoneyHelper.format(agreed * 2)} تومان</span></div>`;
+        } else if (p.deal && (p.deal.includes('رهن') || p.deal.includes('اجاره'))) {
+            const rent = p.rent || 0; const deposit = p.price || 0;
+            const ownerRentComm = Math.round(rent / 30 * 8);
+            const tenantRentComm = Math.round(rent / 30 * 5);
+            const depositComm = Math.round(deposit / 100000000 * 6000);
+            let ownerTotal = ownerRentComm + depositComm;
+            let tenantTotal = tenantRentComm + depositComm;
+            const ownerCeiling = ownerTotal > RENT_CEILING; const tenantCeiling = tenantTotal > RENT_CEILING;
+            if (ownerTotal > RENT_CEILING) ownerTotal = RENT_CEILING;
+            if (tenantTotal > RENT_CEILING) tenantTotal = RENT_CEILING;
+            html = `<div class="commission-result-row"><span>نوع معامله:</span><span>رهن و اجاره</span></div>
+            <div class="commission-result-row"><span>اجاره ماهیانه:</span><span>${MoneyHelper.format(rent)} تومان</span></div>
+            <div class="commission-result-row"><span>مبلغ رهن:</span><span>${MoneyHelper.format(deposit)} تومان</span></div>
+            <hr style="margin:6px 0;border:none;border-top:1px dashed rgba(0,0,0,.1)">
+            <div class="commission-result-row"><span>سهم مالک (اجاره ۸ روز):</span><span>${MoneyHelper.format(ownerRentComm)} تومان</span></div>
+            <div class="commission-result-row"><span>سهم مالک (رهن):</span><span>${MoneyHelper.format(depositComm)} تومان</span></div>
+            <div class="commission-result-row"><span>جمع سهم مالک:</span><span>${MoneyHelper.format(ownerTotal)} تومان${ownerCeiling ? ' ⚠️ سقف' : ''}</span></div>
+            <hr style="margin:6px 0;border:none;border-top:1px dashed rgba(0,0,0,.1)">
+            <div class="commission-result-row"><span>سهم مستاجر (اجاره ۵ روز):</span><span>${MoneyHelper.format(tenantRentComm)} تومان</span></div>
+            <div class="commission-result-row"><span>سهم مستاجر (رهن):</span><span>${MoneyHelper.format(depositComm)} تومان</span></div>
+            <div class="commission-result-row"><span>جمع سهم مستاجر:</span><span>${MoneyHelper.format(tenantTotal)} تومان${tenantCeiling ? ' ⚠️ سقف' : ''}</span></div>
+            <hr style="margin:6px 0;border:none;border-top:1px dashed rgba(0,0,0,.1)">
+            <div class="commission-result-row"><span>جمع کل کمیسیون:</span><span>${MoneyHelper.format(ownerTotal + tenantTotal)} تومان</span></div>`;
+        } else {
+            const price = p.price || 0;
+            const commPerParty = Math.round(price * 0.0015);
+            const vatPerParty = Math.round(commPerParty * 0.10);
+            let totalPerParty = commPerParty + vatPerParty;
+            const ceiling = totalPerParty > SALE_CEILING + Math.round(SALE_CEILING * 0.1);
+            const commCapped = commPerParty > SALE_CEILING ? SALE_CEILING : commPerParty;
+            const vatCapped = Math.round(commCapped * 0.10);
+            const finalPerParty = commCapped + vatCapped;
+            html = `<div class="commission-result-row"><span>نوع معامله:</span><span>خرید و فروش</span></div>
+            <div class="commission-result-row"><span>ثمن معامله:</span><span>${MoneyHelper.format(price)} تومان</span></div>
+            <div class="commission-result-row"><span>کمیسیون هر طرف (۰.۱۵٪):</span><span>${MoneyHelper.format(commCapped)} تومان</span></div>
+            ${commPerParty > SALE_CEILING ? `<div style="background:rgba(239,68,68,.08);border:1px solid #ef4444;border-radius:6px;padding:4px 8px;font-size:.72rem;color:#ef4444;margin:4px 0"><i class="fa-solid fa-triangle-exclamation"></i> سقف نرخنامه اعمال شد (حداکثر ۲۰ میلیون)</div>` : ''}
+            <div class="commission-result-row"><span>ارزش افزوده ۱۰٪ (هر طرف):</span><span style="color:#d97706">${MoneyHelper.format(vatCapped)} تومان</span></div>
+            <div class="commission-result-row"><span>جمع نهایی از هر طرف:</span><span>${MoneyHelper.format(finalPerParty)} تومان</span></div>
+            <hr style="margin:6px 0;border:none;border-top:1px dashed rgba(0,0,0,.1)">
+            <div class="commission-result-row"><span>جمع کل (هر دو طرف):</span><span>${MoneyHelper.format(finalPerParty * 2)} تومان</span></div>`;
+        }
+        resultBox.innerHTML = html;
+    },
+
+    registerContractTransaction: async () => {
+        App.closeModal('contract');
+        App.openModal('transaction');
+        const p = App.cache.properties.find(pr => pr.id === App.contractPropId);
+        if (p) {
+            document.getElementById('transType').value = 'درآمد';
+            document.getElementById('transTitle').value = 'کمیسیون قرارداد ' + p.title;
+            const select = document.getElementById('transPropertyId');
+            select.innerHTML = `<option value="${p.id}">${p.title} (${p.ownerName || ''})</option>`;
+            if (p.colleagueName) document.getElementById('transColleagueFinanceContainer').style.display = '';
+        }
+        const rows = document.querySelectorAll('#contractResultBox .commission-result-row');
+        if (rows.length > 0) {
+            const lastRow = rows[rows.length - 1];
+            const amountText = lastRow.querySelector('span:last-child').textContent;
+            document.getElementById('transAmount').value = amountText.replace(/[^\d,]/g, '');
+        }
+    },
+
+    printContractReceipt: () => {
+        const p = App.cache.properties.find(pr => pr.id === App.contractPropId);
+        if (!p) return;
+        const cfg = App.cache.config || {};
+        const resultHTML = document.getElementById('contractResultBox').innerHTML;
+        const printArea = document.getElementById('printArea');
+        printArea.style.display = 'block';
+        printArea.innerHTML = `<div style="font-family:Tahoma,sans-serif;direction:rtl;color:#000;padding:20px">
+        <div style="text-align:center;border-bottom:3px double #000;padding-bottom:15px;margin-bottom:20px">
+        <h2 style="margin:0">${cfg.agencyName || 'املاک فایلینکس'}</h2>
+        <p style="margin:4px 0;font-size:.85rem">تلفن: ${cfg.agencyPhone || '-'} | آدرس: ${cfg.agencyAddress || '-'}</p>
+        <h3 style="margin:8px 0">صورتحساب کمیسیون مشاور املاک</h3></div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:15px">
+        <tr><td style="border:1px solid #666;padding:8px;font-weight:bold;width:35%">عنوان ملک</td><td style="border:1px solid #666;padding:8px">${p.title || '-'}</td></tr>
+        <tr><td style="border:1px solid #666;padding:8px;font-weight:bold">مالک</td><td style="border:1px solid #666;padding:8px">${p.ownerName || '-'} (${p.ownerPhone || '-'})</td></tr>
+        <tr><td style="border:1px solid #666;padding:8px;font-weight:bold">نوع معامله</td><td style="border:1px solid #666;padding:8px">${p.deal || '-'}</td></tr>
+        <tr><td style="border:1px solid #666;padding:8px;font-weight:bold">آدرس</td><td style="border:1px solid #666;padding:8px">${p.address || '-'}</td></tr>
+        </table>
+        <div style="border:1px solid #666;padding:12px;border-radius:8px;margin-bottom:15px">${resultHTML}</div>
+        <div style="display:flex;justify-content:space-between;margin-top:40px">
+        <div style="text-align:center;width:40%;border-top:2px solid #000;padding-top:10px"><strong>امضای املاک</strong><br><br><br></div>
+        <div style="text-align:center;width:40%;border-top:2px solid #000;padding-top:10px"><strong>امضای مشتری</strong><br><br><br></div>
+        </div></div>`;
+        window.print();
+        setTimeout(() => { printArea.style.display = 'none'; }, 1000);
+    },
+
+    openCommissionCalc: () => {
+        document.getElementById('calcDealType').value = 'sale';
+        document.getElementById('calcSaleTotal').value = '';
+        document.getElementById('calcRentAmount').value = '';
+        document.getElementById('calcDepositAmount').value = '';
+        document.getElementById('calcAgreed').checked = false;
+        document.getElementById('calcAgreedAmount').value = '';
+        document.getElementById('saleCalcFields').style.display = '';
+        document.getElementById('rentCalcFields').style.display = 'none';
+        document.getElementById('agreedAmountContainer').style.display = 'none';
+        document.getElementById('commissionResultBox').innerHTML = '<div style="text-align:center;color:#64748b;font-size:.85rem">اطلاعات را وارد کنید...</div>';
+        App.openModal('commissionCalc');
+    },
+
+    calcStandaloneCommission: () => {
+        const deal = document.getElementById('calcDealType').value;
+        const agreed = document.getElementById('calcAgreed').checked;
+        document.getElementById('saleCalcFields').style.display = deal === 'sale' ? '' : 'none';
+        document.getElementById('rentCalcFields').style.display = deal === 'rent' ? '' : 'none';
+        document.getElementById('agreedAmountContainer').style.display = agreed ? '' : 'none';
+        const SC = 20000000, RC = 1800000;
+        let html = '';
+
+        if (agreed) {
+            const a = MoneyHelper.toNumber(document.getElementById('calcAgreedAmount').value);
+            html = `<div class="commission-result-row"><span>توافقی از هر طرف:</span><span>${MoneyHelper.format(a)} تومان</span></div><div class="commission-result-row"><span>جمع کل:</span><span>${MoneyHelper.format(a * 2)} تومان</span></div>`;
+        } else if (deal === 'sale') {
+            const price = MoneyHelper.toNumber(document.getElementById('calcSaleTotal').value);
+            let comm = Math.round(price * 0.0015);
+            const capped = comm > SC;
+            if (capped) comm = SC;
+            const vat = Math.round(comm * 0.10);
+            const total = comm + vat;
+            html = `<div class="commission-result-row"><span>ثمن معامله:</span><span>${MoneyHelper.format(price)} تومان</span></div><div class="commission-result-row"><span>کمیسیون هر طرف (۰.۱۵٪):</span><span>${MoneyHelper.format(comm)} تومان</span></div>${capped ? '<div style="background:rgba(239,68,68,.08);border:1px solid #ef4444;border-radius:6px;padding:4px 8px;font-size:.72rem;color:#ef4444;margin:4px 0"><i class="fa-solid fa-triangle-exclamation"></i> سقف نرخنامه اعمال شد (حداکثر ۲۰ میلیون)</div>' : ''}<div class="commission-result-row"><span>ارزش افزوده ۱۰٪:</span><span style="color:#d97706">${MoneyHelper.format(vat)} تومان</span></div><div class="commission-result-row"><span>جمع هر طرف:</span><span>${MoneyHelper.format(total)} تومان</span></div><div class="commission-result-row"><span>جمع کل:</span><span>${MoneyHelper.format(total * 2)} تومان</span></div>`;
+        } else {
+            const rent = MoneyHelper.toNumber(document.getElementById('calcRentAmount').value);
+            const deposit = MoneyHelper.toNumber(document.getElementById('calcDepositAmount').value);
+            const oR = Math.round(rent / 30 * 8); const tR = Math.round(rent / 30 * 5);
+            const dC = Math.round(deposit / 100000000 * 6000);
+            let oT = oR + dC, tT = tR + dC;
+            const oC = oT > RC, tC = tT > RC;
+            if (oT > RC) oT = RC;
+            if (tT > RC) tT = RC;
+            html = `<div class="commission-result-row"><span>اجاره ماهیانه:</span><span>${MoneyHelper.format(rent)} تومان</span></div><div class="commission-result-row"><span>رهن:</span><span>${MoneyHelper.format(deposit)} تومان</span></div><hr style="margin:6px 0;border:none;border-top:1px dashed rgba(0,0,0,.1)"><div class="commission-result-row"><span>سهم مالک:</span><span>${MoneyHelper.format(oT)} تومان${oC ? ' ⚠️ سقف' : ''}</span></div><div class="commission-result-row"><span>سهم مستاجر:</span><span>${MoneyHelper.format(tT)} تومان${tC ? ' ⚠️ سقف' : ''}</span></div><div class="commission-result-row"><span>جمع کل:</span><span>${MoneyHelper.format(oT + tT)} تومان</span></div>`;
+        }
+        document.getElementById('commissionResultBox').innerHTML = html;
+    },
+
+    showSeasonalVATReport: async () => {
+        const transactions = await dbOps.getAll('transactions');
+        const seasons = [{ name: 'بهار', months: [1, 2, 3], total: 0, items: [] }, { name: 'تابستان', months: [4, 5, 6], total: 0, items: [] }, { name: 'پاییز', months: [7, 8, 9], total: 0, items: [] }, { name: 'زمستان', months: [10, 11, 12], total: 0, items: [] }];
+        transactions.filter(t => t.type === 'درآمد' && t.vatAmount > 0).forEach(t => {
+            if (t.date) {
+                const parts = t.date.split('/');
+                if (parts.length >= 2) {
+                    const m = parseInt(parts[1]);
+                    const s = seasons.find(ss => ss.months.includes(m));
+                    if (s) { s.total += t.vatAmount || 0; s.items.push(t); }
+                }
+            }
+        });
+        const colors = ['#10b981', '#f59e0b', '#ea580c', '#3b82f6'];
+        document.getElementById('vatSeasonsGrid').innerHTML = seasons.map((s, i) => `<div class="vat-season-card"><h4 style="color:${colors[i]}">${s.name}</h4><div style="font-size:1.2rem;font-weight:900;color:var(--accent)">${MoneyHelper.format(s.total)}</div><div style="font-size:.7rem;color:#64748b">تومان</div></div>`).join('');
+        let rows = '';
+        seasons.forEach((s, i) => {
+            s.items.forEach(t => {
+                rows += `<tr style="border-bottom:1px solid var(--border-light)"><td style="padding:6px"><span style="color:${colors[i]};font-weight:700">${s.name}</span></td><td style="padding:6px">${t.title || ''}</td><td style="padding:6px">${MoneyHelper.format(t.amount)}</td><td style="padding:6px;font-weight:700;color:#d97706">${MoneyHelper.format(t.vatAmount)}</td></tr>`;
+            });
+        });
+        document.getElementById('vatDetailsBody').innerHTML = rows || '<tr><td colspan="4" style="text-align:center;padding:12px;color:#94a3b8">تراکنش با ارزش افزوده ثبت نشده</td></tr>';
+        App.openModal('seasonalVAT');
+    },
+
+    searchPropertyForFinance: async () => {
+        const s = document.getElementById('transPropertySearch').value;
+        if (!s || s.length < 2) return;
+        const props = App.cache.properties.filter(p => (p.title || '').includes(s) || (p.ownerName || '').includes(s) || (p.address || '').includes(s));
+        const sel = document.getElementById('transPropertyId');
+        sel.innerHTML = '<option value="">-- انتخاب --</option>' + props.map(p => `<option value="${p.id}">${p.title} (${p.ownerName || ''})</option>`).join('');
+        sel.onchange = () => {
+            const pid = parseInt(sel.value);
+            const prop = App.cache.properties.find(p => p.id === pid);
+            document.getElementById('transColleagueFinanceContainer').style.display = (prop && prop.colleagueName) ? '' : 'none';
+        };
+    },
+    loadBankCardsForTransaction: async () => {
+        const cards = await dbOps.getAll('bankCards');
+        document.getElementById('transCardId').innerHTML = cards.map(c => `<option value="${c.id}">${c.title} (${c.number})</option>`).join('') || '<option>کارتی ثبت نشده</option>';
+    },
+
+    renderDashboard: async () => {
+        await App.refreshCache();
+        const props = App.cache.properties.filter(p => !p.isArchived);
+        const reqs = App.cache.requests;
+        document.getElementById('statTotalProperties').textContent = props.length;
+        document.getElementById('statTotalRequests').textContent = reqs.length;
+        document.getElementById('statSaleCount').textContent = props.filter(p => p.deal && p.deal.includes('فروش') && p.status !== 'inactive').length;
+        let ac = 0;
+        const today = App.getSystemPersianDateTime().date;
+        [...props, ...reqs].forEach(item => { if (item.alarms) item.alarms.forEach(a => { if (a.date === today && !a.isTriggered) ac++; }); });
+        document.getElementById('statRemindersCount').textContent = ac;
+
+        if (App.chartInstance) App.chartInstance.destroy();
+        const ctx = document.getElementById('propChart');
+        if (ctx) {
+            App.chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: { labels: ['فروش', 'رهن و اجاره', 'پیش‌فروش'], datasets: [{ data: [props.filter(p => p.deal && p.deal.includes('فروش')).length, props.filter(p => p.deal && (p.deal.includes('رهن') || p.deal.includes('اجاره'))).length, props.filter(p => p.deal && p.deal.includes('پیش')).length], backgroundColor: ['#3b82f6', '#10b981', '#f59e0b'] }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { family: 'Vazirmatn', size: 11 } } } } }
+            });
+        }
+
+        const rl = document.getElementById('dashboardRemindersList');
+        let rh = '';
+        props.forEach(p => {
+            if (p.alarms) p.alarms.forEach(a => {
+                if (!a.isTriggered) rh += `<div class="item-row reminder-row-alert"><div><strong>${a.title}</strong><br><span style="font-size:.75rem;color:#64748b">${a.date} ساعت ${a.time}</span></div><span style="font-size:.7rem;color:#ef4444">🔔</span></div>`;
+            });
+        });
+        rl.innerHTML = rh || '<div style="text-align:center;color:#94a3b8;font-size:.8rem;padding:15px">یادآوری فعالی ندارید</div>';
+    },
+
+    renderProperties: async () => {
+        await App.refreshCache();
+        const grid = document.getElementById('propertiesGrid');
+        let props = App.cache.properties.filter(p => !p.isArchived);
+        const search = (document.getElementById('propertySearch').value || '').toLowerCase();
+        if (search) props = props.filter(p => (p.title || '').toLowerCase().includes(search) || (p.address || '').toLowerCase().includes(search) || (p.ownerName || '').toLowerCase().includes(search));
+        const fT = document.getElementById('filterType').value;
+        const fD = document.getElementById('filterDeal').value;
+        const fMin = MoneyHelper.toNumber(document.getElementById('filterMinPrice').value);
+        const fMax = MoneyHelper.toNumber(document.getElementById('filterMaxPrice').value);
+        if (fT) props = props.filter(p => p.type === fT);
+        if (fD) props = props.filter(p => p.deal === fD);
+        if (fMin) props = props.filter(p => p.price >= fMin);
+        if (fMax) props = props.filter(p => p.price <= fMax);
+        if (App.currentUser && App.currentUser.role === 'agent') props = props.filter(p => p.createdBy === App.currentUsername);
+
+        grid.innerHTML = props.map(p => {
+            let sc = '';
+            if (p.status === 'active') sc = 'card-active';
+            else if (p.status === 'inactive') sc = 'card-inactive';
+            else if (p.status === 'review') sc = 'card-review';
+            const imgs = p.images || [];
+            const thumb = imgs.length > 0 ? `<img class="prop-thumbnail" src="${imgs[0]}" onclick='App.openLightbox(${JSON.stringify(imgs)},0)'>` : '';
+            const imgBadge = imgs.length > 0 ? `<div class="img-count-badge"><i class="fa-solid fa-camera"></i> ${imgs.length}</div>` : '';
+            const ac = (p.alarms || []).filter(a => !a.isTriggered).length;
+            const rentInfo = (p.deal && (p.deal.includes('رهن') || p.deal.includes('اجاره'))) && p.rent ? `<span><i class="fa-solid fa-money-bill"></i> اجاره: ${MoneyHelper.format(p.rent)}</span>` : '';
+            const statusText = p.status === 'active' ? 'فعال' : p.status === 'inactive' ? 'غیرفعال' : 'بررسی';
+            return `<div class="data-card ${sc}" data-id="${p.id}">${imgBadge}
+            <div class="card-body"><div class="card-title-bar"><h4>${p.title || 'بدون عنوان'}</h4>
+            <div class="status-menu-container" style="position:relative"><button class="btn-icon" onclick="App.toggleStatusMenu(this)" style="font-size:.7rem"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+            <div class="status-dropdown"><button onclick="App.setStatus('properties',${p.id},'active')"><i class="fa-solid fa-check-circle" style="color:#10b981"></i> فعال</button><button onclick="App.setStatus('properties',${p.id},'inactive')"><i class="fa-solid fa-times-circle" style="color:#ef4444"></i> غیرفعال</button><button onclick="App.setStatus('properties',${p.id},'review')"><i class="fa-solid fa-clock" style="color:#eab308"></i> بررسی</button></div>
+            </div></div>
+            <div class="prop-thumb-container">${thumb}</div>
+            <div class="card-meta">
+            <span><i class="fa-solid fa-building"></i> ${p.type || ''}</span>
+            <span><i class="fa-solid fa-handshake"></i> ${p.deal || ''}</span>
+            <span><i class="fa-solid fa-money-bill"></i> ${MoneyHelper.format(p.price)}</span>
+            ${rentInfo}
+            <span><i class="fa-solid fa-ruler-combined"></i> ${p.area || 0}m²</span>
+            </div><div class="card-desc">${p.address || ''}</div></div>
+            <div class="card-footer-actions">
+            <button class="btn-icon btn-info" title="جزئیات کامل" onclick="App.showPropertyDetail(${p.id})"><i class="fa-solid fa-circle-info"></i></button>
+            <button class="btn-icon btn-gallery" title="گالری" onclick='App.openLightbox(${JSON.stringify(imgs)},0)' ${imgs.length === 0 ? 'disabled style="opacity:.4"' : ''}><i class="fa-solid fa-images"></i></button>
+            <button class="btn-icon btn-search-match" title="جستجوی متقاضیان تطبیق" onclick="App.searchMatchingRequests(${p.id})"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button class="btn-icon btn-alarm ${ac > 0 ? 'has-alarm' : ''}" title="آلارم (${ac})" onclick="App.openAlarmModal('property',${p.id})"><i class="fa-solid fa-bell"></i></button>
+            <button class="btn-icon btn-contract" title="قرارداد شد" onclick="App.openContractModal(${p.id})"><i class="fa-solid fa-file-signature"></i></button>
+            <button class="btn-icon" title="ویرایش" onclick="App.editProperty(${p.id})"><i class="fa-solid fa-pen-to-square"></i></button>
+            <button class="btn-icon" title="CRM" onclick="App.openCRM('property',${p.id},'${(p.ownerName || '').replace(/'/g, "\\'")}')"><i class="fa-solid fa-clock-rotate-left"></i></button>
+            <button class="btn-icon btn-delete" title="حذف" onclick="App.deleteProperty(${p.id})"><i class="fa-solid fa-trash"></i></button>
+            </div></div>`;
+        }).join('') || '<div style="text-align:center;padding:40px;color:#94a3b8">ملکی ثبت نشده</div>';
+    },
+
+    renderRequests: async () => {
+        await App.refreshCache();
+        const grid = document.getElementById('requestsGrid');
+        let reqs = App.cache.requests;
+        const search = (document.getElementById('requestSearch').value || '').toLowerCase();
+        if (search) reqs = reqs.filter(r => (r.name || '').toLowerCase().includes(search) || (r.phone || '').toLowerCase().includes(search));
+        if (App.currentUser && App.currentUser.role === 'agent') reqs = reqs.filter(r => r.createdBy === App.currentUsername);
+
+        grid.innerHTML = reqs.map(r => {
+            const ac = (r.alarms || []).filter(a => !a.isTriggered).length;
+            const rentInfo = (r.deal && (r.deal.includes('رهن') || r.deal.includes('اجاره'))) && r.rent ? `<span><i class="fa-solid fa-money-bill"></i> اجاره مدنظر: ${MoneyHelper.format(r.rent)}</span>` : '';
+            return `<div class="data-card" data-id="${r.id}"><div class="card-body">
+            <div class="card-title-bar"><h4><i class="fa-solid fa-user" style="color:var(--accent);margin-left:4px"></i> ${r.name || 'بدون نام'}</h4></div>
+            <div class="card-meta">
+            <span><i class="fa-solid fa-phone"></i> ${r.phone || ''}</span>
+            <span><i class="fa-solid fa-building"></i> ${r.type || ''}</span>
+            <span><i class="fa-solid fa-handshake"></i> ${r.deal || ''}</span>
+            <span><i class="fa-solid fa-money-bill"></i> ${MoneyHelper.format(r.budget)}</span>
+            ${rentInfo}
+            <span><i class="fa-solid fa-ruler-combined"></i> ${r.area || 0}m²</span>
+            </div><div class="card-desc">${r.desc || ''}</div></div>
+            <div class="card-footer-actions">
+            <button class="btn-icon btn-info" title="جزئیات" onclick="App.showRequestDetail(${r.id})"><i class="fa-solid fa-circle-info"></i></button>
+            <button class="btn-icon btn-search-match" title="جستجوی املاک تطبیق" onclick="App.searchMatchingProperties(${r.id})"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button class="btn-icon btn-alarm ${ac > 0 ? 'has-alarm' : ''}" title="آلارم (${ac})" onclick="App.openAlarmModal('request',${r.id})"><i class="fa-solid fa-bell"></i></button>
+            <button class="btn-icon" title="ویرایش" onclick="App.editRequest(${r.id})"><i class="fa-solid fa-pen-to-square"></i></button>
+            <button class="btn-icon" title="CRM" onclick="App.openCRM('request',${r.id},'${(r.name || '').replace(/'/g, "\\'")}')"><i class="fa-solid fa-clock-rotate-left"></i></button>
+            <button class="btn-icon btn-delete" title="حذف" onclick="App.deleteRequest(${r.id})"><i class="fa-solid fa-trash"></i></button>
+            </div></div>`;
+        }).join('') || '<div style="text-align:center;padding:40px;color:#94a3b8">متقاضی ثبت نشده</div>';
+    },
+
+    renderArchive: async () => {
+        await App.refreshCache();
+        const grid = document.getElementById('archiveGrid');
+        let props = App.cache.properties.filter(p => p.isArchived);
+        const search = (document.getElementById('archiveSearch').value || '').toLowerCase();
+        if (search) props = props.filter(p => (p.title || '').toLowerCase().includes(search));
+        
+        const html = props.map(p => `<div class="data-card" style="opacity:.7"><div class="card-body"><div class="card-title-bar"><h4>${p.title || ''}</h4></div><div class="card-meta"><span>${p.type || ''}</span><span>${MoneyHelper.format(p.price)}</span></div></div><div class="card-footer-actions"><button class="btn-icon" title="بازگردانی" onclick="App.unarchiveProperty(${p.id})"><i class="fa-solid fa-rotate-left"></i></button><button class="btn-icon btn-delete" title="حذف دائم" onclick="App.deleteProperty(${p.id})"><i class="fa-solid fa-trash"></i></button></div></div>`).join('');
+        grid.innerHTML = html || '<div style="text-align:center;padding:40px;color:#94a3b8">بایگانی خالی است</div>';
+    },
+
+    renderBanking: async () => {
+        const cards = await dbOps.getAll('bankCards');
+        const trans = await dbOps.getAll('transactions');
+        
+        const cardsHtml = cards.map(c => `<div class="data-card"><div class="card-body"><div class="card-title-bar"><h4><i class="fa-solid fa-credit-card" style="color:#eab308"></i> ${c.title}</h4></div><div class="card-meta"><span><i class="fa-solid fa-hashtag"></i> ${c.number}</span><span><i class="fa-solid fa-user"></i> ${c.owner}</span></div><div style="font-size:1.1rem;font-weight:900;color:var(--accent);margin-top:6px">${MoneyHelper.format(c.balance)} تومان</div></div><div class="card-footer-actions"><button class="btn-icon" title="یادداشت" onclick="App.openFloatingNote(${c.id})"><i class="fa-solid fa-sticky-note"></i></button><button class="btn-icon btn-delete" title="حذف" onclick="App.deleteBankCard(${c.id})"><i class="fa-solid fa-trash"></i></button></div></div>`).join('');
+        document.getElementById('bankCardsGrid').innerHTML = cardsHtml || '<div style="text-align:center;padding:20px;color:#94a3b8">کارتی ثبت نشده</div>';
+
+        const transHtml = trans.map(t => `<tr style="border-bottom:1px solid var(--border-light)"><td style="padding:6px"><span style="background:${t.type === 'درآمد' ? 'rgba(16,185,129,.15)' : 'rgba(239,68,68,.15)'};color:${t.type === 'درآمد' ? '#059669' : '#ef4444'};padding:2px 8px;border-radius:6px;font-size:.75rem;font-weight:700">${t.type}</span></td><td style="padding:6px">${t.title || ''}</td><td style="padding:6px;font-weight:700">${MoneyHelper.format(t.amount)}</td><td style="padding:6px">${t.propertyName || '-'}</td><td style="padding:6px">${t.colleagueStatus || '-'}</td><td style="padding:6px"><button class="btn-icon btn-delete" style="width:28px;height:28px" title="حذف" onclick="App.deleteTransaction(${t.id})"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');
+        document.getElementById('transactionsList').innerHTML = transHtml || '<tr><td colspan="6" style="text-align:center;padding:15px;color:#94a3b8">تراکنشی ثبت نشده</td></tr>';
+    },
+
+    renderAgents: async () => {
+        const agents = await dbOps.getAll('agents');
+        const html = agents.map(a => `<div class="agent-row"><span><i class="fa-solid fa-user-tie" style="color:var(--primary);margin-left:4px"></i> ${a.name} (${a.username}) - <strong>${a.role === 'admin' ? 'مدیر' : 'مشاور'}</strong></span><button class="btn-icon btn-delete" style="width:28px;height:28px" onclick="App.removeAgent(${a.id})"><i class="fa-solid fa-trash"></i></button></div>`).join('');
+        document.getElementById('agentsListContainer').innerHTML = html || '<span style="color:#94a3b8;font-size:.8rem">مشاوری ثبت نشده</span>';
+    },
+
+    editProperty: async id => {
+        const p = await dbOps.get('properties', id);
+        if (!p) return;
+        document.getElementById('propertyId').value = p.id;
+        document.getElementById('propOwnerName').value = p.ownerName || '';
+        document.getElementById('propOwnerPhone').value = p.ownerPhone || '';
+        document.getElementById('propTitle').value = p.title || '';
+        document.getElementById('propTypeSelect').value = p.type || '';
+        document.getElementById('propDealSelect').value = p.deal || '';
+        document.getElementById('propPrice').value = MoneyHelper.format(p.price);
+        document.getElementById('propRent').value = MoneyHelper.format(p.rent);
+        document.getElementById('propArea').value = p.area || '';
+        document.getElementById('propStatus').value = p.status || 'active';
+        document.getElementById('propAddress').value = p.address || '';
+        document.getElementById('propFeaturesCustom').value = p.featuresCustom || '';
+        document.getElementById('propBuildYear').value = p.buildYear || '';
+        document.getElementById('propDate').value = p.date || '';
+        document.getElementById('propMargin').value = p.margin || '';
+        document.getElementById('propStreetWidth').value = p.streetWidth || '';
+        document.getElementById('propColleagueName').value = p.colleagueName || '';
+        document.getElementById('propColleaguePhone').value = p.colleaguePhone || '';
+        document.getElementById('propColleagueOffice').value = p.colleagueOffice || '';
+        document.getElementById('propDesc').value = p.desc || '';
+        document.getElementById('propImages').value = JSON.stringify(p.images || []);
+        App.renderPhotoPreview();
+        const sf = p.features || [];
+        document.querySelectorAll('#propFeaturesContainer .tag-check').forEach(cb => { cb.checked = sf.includes(cb.value); });
+        App.toggleRentBox(p.deal || '');
+        App.openModal('property');
+    },
+
+    deleteProperty: async id => { const r = await Swal.fire({ title: 'حذف ملک؟', icon: 'warning', showCancelButton: true, confirmButtonText: 'حذف' }); if (r.isConfirmed) { await dbOps.del('properties', id); App.renderProperties(); App.renderDashboard(); } },
+    archiveProperty: async id => { const p = await dbOps.get('properties', id); if (p) { p.isArchived = true; await dbOps.put('properties', p); App.renderProperties(); App.renderArchive(); } },
+    unarchiveProperty: async id => { const p = await dbOps.get('properties', id); if (p) { p.isArchived = false; await dbOps.put('properties', p); App.renderArchive(); App.renderProperties(); } },
+
+    editRequest: async id => {
+        const r = await dbOps.get('requests', id);
+        if (!r) return;
+        document.getElementById('requestId').value = r.id;
+        document.getElementById('reqName').value = r.name || '';
+        document.getElementById('reqPhone').value = r.phone || '';
+        document.getElementById('reqTypeSelect').value = r.type || '';
+        document.getElementById('reqDealSelect').value = r.deal || '';
+        document.getElementById('reqBudget').value = MoneyHelper.format(r.budget);
+        document.getElementById('reqRent').value = MoneyHelper.format(r.rent);
+        document.getElementById('reqArea').value = r.area || '';
+        document.getElementById('reqBuildYear').value = r.buildYear || '';
+        document.getElementById('reqDate').value = r.date || '';
+        document.getElementById('reqMargin').value = r.margin || '';
+        document.getElementById('reqStreetWidth').value = r.streetWidth || '';
+        document.getElementById('reqFeaturesCustom').value = r.featuresCustom || '';
+        document.getElementById('reqDesc').value = r.desc || '';
+        const sf = r.features || [];
+        document.querySelectorAll('#reqFeaturesContainer .tag-check').forEach(cb => { cb.checked = sf.includes(cb.value); });
+        App.toggleReqRentFields(r.deal || '');
+        App.openModal('request');
+    },
+    deleteRequest: async id => { const r = await Swal.fire({ title: 'حذف متقاضی؟', icon: 'warning', showCancelButton: true, confirmButtonText: 'حذف' }); if (r.isConfirmed) { await dbOps.del('requests', id); App.renderRequests(); App.renderDashboard(); } },
+
+    showPropertyDetail: async id => {
+        const p = await dbOps.get('properties', id);
+        if (!p) return;
+        document.getElementById('detailModalHeader').className = 'modal-header header-property';
+        document.getElementById('detailModalTitle').innerHTML = '<i class="fa-solid fa-building"></i> جزئیات کامل ملک';
+        const features = (p.features || []).map(f => `<span class="detail-tag">${f}</span>`).join(' ');
+        const imgs = p.images || [];
+        const imgHTML = imgs.map((img, i) => `<img class="detail-img-thumb" src="${img}" onclick='App.openLightbox(${JSON.stringify(imgs).replace(/"/g, "&quot;")},${i})'>`).join('');
+        const alarms = (p.alarms || []).map(a => `<div style="font-size:.78rem;padding:4px 0;border-bottom:1px dashed var(--border-light)"><i class="fa-solid fa-bell" style="color:#d97706"></i> <strong>${a.title}</strong> - ${a.date} ${a.time} ${a.isTriggered ? '(اجرا شده)' : ''}</div>`).join('');
+
+        document.getElementById('detailModalBody').innerHTML = `<div class="detail-grid">
+        <div class="detail-label">عنوان</div><div class="detail-value">${p.title || '-'}</div>
+        <div class="detail-label">مالک</div><div class="detail-value">${p.ownerName || '-'} ${p.ownerPhone ? '(' + p.ownerPhone + ')' : ''}</div>
+        <div class="detail-label">نوع ملک</div><div class="detail-value">${p.type || '-'}</div>
+        <div class="detail-label">نوع معامله</div><div class="detail-value">${p.deal || '-'}</div>
+        <div class="detail-label">قیمت / رهن</div><div class="detail-value" style="font-weight:800;color:var(--accent)">${MoneyHelper.format(p.price)} تومان</div>
+        ${p.rent ? `<div class="detail-label">اجاره ماهیانه</div><div class="detail-value" style="font-weight:800;color:#d97706">${MoneyHelper.format(p.rent)} تومان</div>` : ''}
+        <div class="detail-label">متراژ</div><div class="detail-value">${p.area || 0} مترمربع</div>
+        <div class="detail-label">آدرس</div><div class="detail-value">${p.address || '-'}</div>
+        <div class="detail-label">سال ساخت</div><div class="detail-value">${p.buildYear || '-'}</div>
+        <div class="detail-label">تاریخ ثبت</div><div class="detail-value">${p.date || '-'}</div>
+        <div class="detail-label">حاشیه</div><div class="detail-value">${p.margin || '-'} متر</div>
+        <div class="detail-label">عرض معبر</div><div class="detail-value">${p.streetWidth || '-'} متر</div>
+        <div class="detail-label">وضعیت</div><div class="detail-value">${p.status === 'active' ? '✅ فعال' : p.status === 'inactive' ? '❌ غیرفعال' : '⏳ بررسی'}</div>
+        <div class="detail-label">امکانات</div><div class="detail-value"><div class="detail-tags">${features || '-'}</div></div>
+        <div class="detail-label">توضیحات</div><div class="detail-value">${p.desc || '-'}</div>
+        ${p.colleagueName ? `<div class="detail-label">همکار معرف</div><div class="detail-value">${p.colleagueName} ${p.colleaguePhone ? '(' + p.colleaguePhone + ')' : ''} ${p.colleagueOffice || ''}</div>` : ''}
+        </div>${imgHTML ? `<div style="margin-top:12px"><strong style="font-size:.85rem">📸 تصاویر:</strong><div class="detail-images">${imgHTML}</div></div>` : ''}${alarms ? `<div style="margin-top:12px"><strong style="font-size:.85rem">🔔 آلارم‌ها:</strong>${alarms}</div>` : ''}`;
+        document.getElementById('detailModalFooter').innerHTML = `<button class="btn-secondary" onclick="App.closeModal('detail')">بستن</button><button class="btn-primary" onclick="App.closeModal('detail');App.editProperty(${p.id})"><i class="fa-solid fa-pen"></i> ویرایش</button>`;
+        App.openModal('detail');
+    },
+
+    showRequestDetail: async id => {
+        const r = await dbOps.get('requests', id);
+        if (!r) return;
+        document.getElementById('detailModalHeader').className = 'modal-header header-request';
+        document.getElementById('detailModalTitle').innerHTML = '<i class="fa-solid fa-user-tag"></i> جزئیات متقاضی';
+        const features = (r.features || []).map(f => `<span class="detail-tag">${f}</span>`).join(' ');
+        document.getElementById('detailModalBody').innerHTML = `<div class="detail-grid">
+        <div class="detail-label">نام</div><div class="detail-value">${r.name || '-'}</div>
+        <div class="detail-label">تلفن</div><div class="detail-value">${r.phone || '-'}</div>
+        <div class="detail-label">نوع ملک</div><div class="detail-value">${r.type || '-'}</div>
+        <div class="detail-label">نوع معامله</div><div class="detail-value">${r.deal || '-'}</div>
+        <div class="detail-label">بودجه/رهن</div><div class="detail-value" style="font-weight:800;color:var(--accent)">${MoneyHelper.format(r.budget)} تومان</div>
+        ${r.rent ? `<div class="detail-label">اجاره مدنظر</div><div class="detail-value" style="font-weight:800;color:#d97706">${MoneyHelper.format(r.rent)} تومان</div>` : ''}
+        <div class="detail-label">متراژ</div><div class="detail-value">${r.area || 0} مترمربع</div>
+        <div class="detail-label">سال ساخت</div><div class="detail-value">${r.buildYear || '-'}</div>
+        <div class="detail-label">تاریخ ثبت</div><div class="detail-value">${r.date || '-'}</div>
+        <div class="detail-label">امکانات</div><div class="detail-value"><div class="detail-tags">${features || '-'}</div></div>
+        <div class="detail-label">یادداشت</div><div class="detail-value">${r.desc || '-'}</div>
+        </div>`;
+        document.getElementById('detailModalFooter').innerHTML = `<button class="btn-secondary" onclick="App.closeModal('detail')">بستن</button><button class="btn-primary" onclick="App.closeModal('detail');App.editRequest(${r.id})"><i class="fa-solid fa-pen"></i> ویرایش</button>`;
+        App.openModal('detail');
+    },
+
+    openAlarmModal: async (type, id) => {
+        document.getElementById('alarmItemType').value = type;
+        document.getElementById('alarmItemId').value = id;
+        document.getElementById('alarmTitle').value = '';
+        document.getElementById('alarmDesc').value = '';
+        document.getElementById('alarmDate').value = App.getSystemPersianDateTime().date;
+        document.getElementById('alarmTime').value = '';
+        document.getElementById('alarmSoundType').value = 'classic';
+        document.querySelectorAll('.alarm-sound-btn').forEach(b => { b.style.background = ''; b.style.color = ''; });
+        const classicBtn = document.querySelector('.alarm-sound-btn[data-sound="classic"]');
+        if (classicBtn) { classicBtn.style.background = 'var(--primary)'; classicBtn.style.color = 'white'; }
+        const storeName = type === 'property' ? 'properties' : 'requests';
+        const item = await dbOps.get(storeName, parseInt(id));
+        const container = document.getElementById('alarmListContainer');
+        if (item && item.alarms && item.alarms.length > 0) {
+            container.innerHTML = '<strong style="font-size:.8rem">آلارم‌های موجود:</strong>' + item.alarms.map((a, i) => `<div class="dynamic-list-item" style="margin-top:4px"><span>${a.title} | ${a.date} ${a.time}</span><button class="btn-icon btn-delete" style="width:24px;height:24px" onclick="App.deleteAlarm('${type}',${id},${i})"><i class="fa-solid fa-times"></i></button></div>`).join('');
+        } else {
+            container.innerHTML = '<span style="font-size:.75rem;color:#94a3b8">آلارمی ثبت نشده</span>';
+        }
+        App.openModal('alarm');
+    },
+    deleteAlarm: async (type, id, ai) => {
+        const sn = type === 'property' ? 'properties' : 'requests';
+        const item = await dbOps.get(sn, parseInt(id));
+        if (item && item.alarms) { item.alarms.splice(ai, 1); await dbOps.put(sn, item); App.openAlarmModal(type, id); }
+    },
+
+    openCRM: async (type, id, name) => {
+        document.getElementById('crmCustomerTitle').textContent = name;
+        document.getElementById('crmCustomerId').value = type + '_' + id;
+        const logs = (await dbOps.getAll('crmLogs')).filter(l => l.entityId === type + '_' + id);
+        const html = logs.sort((a, b) => b.id - a.id).map(l => `<div class="timeline-item"><div class="timeline-date">${l.date || ''}</div><div>${l.desc || ''}</div></div>`).join('');
+        document.getElementById('crmTimelineContent').innerHTML = html || '<div style="color:#94a3b8;font-size:.78rem">رویدادی ثبت نشده</div>';
+        App.openModal('crmTimeline');
+    },
+    openFloatingNote: async cardId => {
+        const c = await dbOps.get('bankCards', cardId);
+        document.getElementById('noteCardId').value = cardId;
+        document.getElementById('noteText').value = (c && c.note) || '';
+        App.openModal('floatingNote');
+    },
+
+    deleteBankCard: async id => { const r = await Swal.fire({ title: 'حذف کارت؟', icon: 'warning', showCancelButton: true, confirmButtonText: 'حذف' }); if (r.isConfirmed) { await dbOps.del('bankCards', id); App.renderBanking(); } },
+    deleteTransaction: async id => { const r = await Swal.fire({ title: 'حذف تراکنش؟', icon: 'warning', showCancelButton: true, confirmButtonText: 'حذف' }); if (r.isConfirmed) { await dbOps.del('transactions', id); App.renderBanking(); } },
+
+    addAgent: async () => {
+        const n = document.getElementById('newAgentName').value.trim();
+        const u = document.getElementById('newAgentUsername').value.trim();
+        const p = document.getElementById('newAgentPass').value;
+        const r = document.getElementById('newAgentRole').value;
+        if (!n || !u || !p) { Swal.fire('خطا', 'همه فیلدها الزامی است', 'warning'); return; }
+        await dbOps.add('agents', { name: n, username: u, password: p, role: r });
+        document.getElementById('newAgentName').value = '';
+        document.getElementById('newAgentUsername').value = '';
+        document.getElementById('newAgentPass').value = '';
+        App.renderAgents();
+        Swal.fire({ icon: 'success', title: 'مشاور اضافه شد', timer: 1500, showConfirmButton: false });
+    },
+    removeAgent: async id => { const r = await Swal.fire({ title: 'حذف مشاور؟', icon: 'warning', showCancelButton: true, confirmButtonText: 'حذف' }); if (r.isConfirmed) { await dbOps.del('agents', id); App.renderAgents(); } },
+
+    activateProLicense: () => {
+        const k = document.getElementById('proLicenseKey').value.trim();
+        if (!k) return;
+        const an = App.settings.agencyName || "مدیر سیستم";
+        const ef = "FLX-" + (an.length * 7) + "-PRO";
+        const vip = ["WANNA2026-PRO", "FILELINX-VIP-MELIKA", "SUPER-REAL-ESTATE-2026"];
+        if (k === ef || vip.includes(k)) {
+            localStorage.setItem('filelinx_license_status', 'activated_pro');
+            localStorage.setItem('filelinx_activated_key', k);
+            App.isPro = true;
+            document.getElementById('headerLicenseBadge').innerText = "نسخه پرو دائمی";
+            document.getElementById('headerLicenseBadge').className = "license-badge license-pro";
+            Swal.fire({ icon: 'success', title: 'لایسنس پرو فعال شد!', timer: 2000, showConfirmButton: false });
+        } else {
+            Swal.fire('خطا', 'کد لایسنس نامعتبر', 'error');
+        }
+    },
+
+    exportDB: async () => {
+        const data = {};
+        for (const s of ['settings', 'config', 'properties', 'requests', 'bankCards', 'transactions', 'crmLogs', 'reminders', 'agents', 'users']) {
+            data[s] = await dbOps.getAll(s);
+        }
+        const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'filelinx_backup_' + Date.now() + '.flnx';
+        a.click();
+    },
+    importDB: async event => {
+        const f = event.target.files[0];
+        if (!f) return;
+        const r = await Swal.fire({ title: 'بازیابی پشتیبان؟', text: 'داده‌های فعلی جایگزین می‌شوند', icon: 'warning', showCancelButton: true, confirmButtonText: 'بازیابی' });
+        if (!r.isConfirmed) return;
+        try {
+            const data = JSON.parse(await f.text());
+            for (const s of ['settings', 'config', 'properties', 'requests', 'bankCards', 'transactions', 'crmLogs', 'reminders', 'agents', 'users']) {
+                if (data[s]) {
+                    await dbOps.clear(s);
+                    for (const item of data[s]) await dbOps.add(s, item);
+                }
+            }
+            Swal.fire({ icon: 'success', title: 'بازیابی موفق', timer: 2000, showConfirmButton: false });
+            setTimeout(() => location.reload(), 1500);
+        } catch (e) {
+            Swal.fire('خطا', 'فایل نامعتبر', 'error');
+        }
+    },
+
+    init: async () => {
+        try {
+            db = await initDB();
+            await App.ensureConfig();
+            await App.refreshCache();
+            const sf = localStorage.getItem('flx_font');
+            if (sf) App.changeFont(sf);
+            if (localStorage.getItem('flx_dark') === 'true') document.body.classList.add('dark-mode');
+
+            // Signup Logic
+            document.getElementById('signupForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const username = document.getElementById('signupUsername').value.trim();
+                const pass = document.getElementById('signupPass').value;
+                const ans = document.getElementById('signupAnswer').value.trim();
+                
+                const users = await dbOps.getAll('users');
+                if (users.find(u => u.username === username)) {
+                    Swal.fire('خطا', 'این نام کاربری قبلا ثبت شده است', 'error');
+                    return;
+                }
+                
+                const newUserId = await dbOps.add('users', { username: username, password: pass, answer: ans });
+                
+                // Auto-login after signup
+                App.currentUser = { id: newUserId, username: username, password: pass, answer: ans };
+                App.currentUsername = username;
+                document.getElementById('authOverlay').style.display = 'none';
+                document.getElementById('headerUser').textContent = username;
+                document.getElementById('userInitial').textContent = username.substring(0, 2);
+                
+                const cfg = await dbOps.get('config', 1);
+                if (cfg) {
+                    App.settings.agencyName = cfg.agencyName;
+                    document.getElementById('headerAgency').textContent = cfg.agencyName;
+                }
+                
+                App.checkSavedLicense();
+                App.renderConfigPanels();
+                App.renderDashboard();
+                App.renderProperties();
+                App.renderRequests();
+                App.renderArchive();
+                App.renderBanking();
+                App.renderAgents();
+                App.startReminderEngine();
+
+                Swal.fire({ icon: 'success', title: 'ثبت‌نام با موفقیت انجام شد!', text: 'شما اکنون وارد سیستم شده‌اید.', timer: 2000, showConfirmButton: false });
+            });
+
+            // Login Logic
+            document.getElementById('loginForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const username = document.getElementById('loginUser').value;
+                const password = document.getElementById('loginPass').value;
+                
+                const users = await dbOps.getAll('users');
+                let logged = users.find(u => u.username === username && u.password === password);
+                
+                // Support legacy settings store if exists
+                if (!logged) {
+                    const s = await dbOps.get('settings', 1);
+                    if (s && username === s.username && password === s.password) {
+                        if (!users.find(u => u.username === s.username)) {
+                            await dbOps.add('users', { username: s.username, password: s.password, answer: s.securityAnswer });
+                        }
+                        logged = { username: s.username, password: s.password, answer: s.securityAnswer };
+                    }
+                }
+
+                const agents = await dbOps.getAll('agents');
+                if (!logged) {
+                    const ag = agents.find(a => a.username === username && a.password === password);
+                    if (ag) logged = { username: ag.username, password: ag.password, name: ag.name, role: ag.role };
+                }
+
+                if (logged) {
+                    App.currentUser = logged;
+                    App.currentUsername = logged.username;
+                    document.getElementById('authOverlay').style.display = 'none';
+                    document.getElementById('headerUser').textContent = logged.name || logged.username || 'مدیر سیستم';
+                    document.getElementById('userInitial').textContent = (logged.name || logged.username || 'مد').substring(0, 2);
+                    const cfg = await dbOps.get('config', 1);
+                    if (cfg) {
+                        App.settings.agencyName = cfg.agencyName;
+                        document.getElementById('headerAgency').textContent = cfg.agencyName;
+                        document.getElementById('headerPhone').textContent = cfg.agencyPhone || '';
+                    }
+                    App.checkSavedLicense();
+                    App.renderConfigPanels();
+                    App.renderDashboard();
+                    App.renderProperties();
+                    App.renderRequests();
+                    App.renderArchive();
+                    App.renderBanking();
+                    App.renderAgents();
+                    App.startReminderEngine();
+                    setTimeout(() => App.checkSeasonalAlarm(), 5000);
+                    Swal.fire({ icon: 'success', title: 'ورود با موفقیت انجام شد!', timer: 1500, showConfirmButton: false });
+                } else {
+                    Swal.fire('خطا', 'نام کاربری یا رمز عبور اشتباه است', 'error');
+                }
+            });
+
+            // Recovery Logic
+            document.getElementById('recoveryForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const username = document.getElementById('recoveryUser').value.trim();
+                const answer = document.getElementById('recoveryAnswer').value.trim();
+                const newPass = document.getElementById('recoveryNewPass').value;
+                
+                const users = await dbOps.getAll('users');
+                const user = users.find(u => u.username === username);
+                
+                if (user && user.answer === answer) {
+                    user.password = newPass;
+                    await dbOps.put('users', user);
+                    Swal.fire({ icon: 'success', title: 'رمز عبور با موفقیت تغییر کرد', text: 'اکنون می‌توانید با رمز جدید وارد شوید', timer: 2000, showConfirmButton: false });
+                    App.showLogin();
+                } else {
+                    Swal.fire('خطا', 'نام کاربری یا پاسخ امنیتی اشتباه است', 'error');
+                }
+            });
+
+            document.getElementById('propertyForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const id = document.getElementById('propertyId').value;
+                const features = [];
+                document.querySelectorAll('#propFeaturesContainer .tag-check:checked').forEach(cb => features.push(cb.value));
+                const deal = document.getElementById('propDealSelect').value;
+                const data = {
+                    ownerName: document.getElementById('propOwnerName').value,
+                    ownerPhone: document.getElementById('propOwnerPhone').value,
+                    title: document.getElementById('propTitle').value,
+                    type: document.getElementById('propTypeSelect').value,
+                    deal: deal,
+                    price: MoneyHelper.toNumber(document.getElementById('propPrice').value),
+                    rent: (deal && (deal.includes('رهن') || deal.includes('اجاره'))) ? MoneyHelper.toNumber(document.getElementById('propRent').value) : 0,
+                    area: document.getElementById('propArea').value,
+                    address: document.getElementById('propAddress').value,
+                    features: features,
+                    featuresCustom: document.getElementById('propFeaturesCustom').value,
+                    buildYear: document.getElementById('propBuildYear').value,
+                    date: document.getElementById('propDate').value || App.getSystemPersianDateTime().date,
+                    margin: document.getElementById('propMargin').value,
+                    streetWidth: document.getElementById('propStreetWidth').value,
+                    colleagueName: document.getElementById('propColleagueName').value,
+                    colleaguePhone: document.getElementById('propColleaguePhone').value,
+                    colleagueOffice: document.getElementById('propColleagueOffice').value,
+                    desc: document.getElementById('propDesc').value,
+                    images: JSON.parse(document.getElementById('propImages').value || '[]'),
+                    status: document.getElementById('propStatus').value,
+                    isArchived: false,
+                    createdBy: App.currentUsername
+                };
+                if (id) {
+                    const existing = await dbOps.get('properties', parseInt(id));
+                    if (existing) {
+                        data.alarms = existing.alarms || [];
+                        data.id = parseInt(id);
+                    }
+                    await dbOps.put('properties', data);
+                } else {
+                    await dbOps.add('properties', data);
+                }
+                document.getElementById('propertyForm').reset();
+                document.getElementById('propertyId').value = '';
+                document.getElementById('propImages').value = '';
+                App.renderPhotoPreview();
+                App.closeModal('property');
+                App.renderProperties();
+                App.renderDashboard();
+                Swal.fire({ icon: 'success', title: 'ملک ذخیره شد', timer: 1500, showConfirmButton: false });
+            });
+
+            document.getElementById('requestForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const id = document.getElementById('requestId').value;
+                const features = [];
+                document.querySelectorAll('#reqFeaturesContainer .tag-check:checked').forEach(cb => features.push(cb.value));
+                const deal = document.getElementById('reqDealSelect').value;
+                const data = {
+                    name: document.getElementById('reqName').value,
+                    phone: document.getElementById('reqPhone').value,
+                    type: document.getElementById('reqTypeSelect').value,
+                    deal: deal,
+                    budget: MoneyHelper.toNumber(document.getElementById('reqBudget').value),
+                    rent: (deal && (deal.includes('رهن') || deal.includes('اجاره'))) ? MoneyHelper.toNumber(document.getElementById('reqRent').value) : 0,
+                    area: document.getElementById('reqArea').value,
+                    buildYear: document.getElementById('reqBuildYear').value,
+                    date: document.getElementById('reqDate').value || App.getSystemPersianDateTime().date,
+                    margin: document.getElementById('reqMargin').value,
+                    streetWidth: document.getElementById('reqStreetWidth').value,
+                    features: features,
+                    featuresCustom: document.getElementById('reqFeaturesCustom').value,
+                    desc: document.getElementById('reqDesc').value,
+                    createdBy: App.currentUsername
+                };
+                if (id) {
+                    const existing = await dbOps.get('requests', parseInt(id));
+                    if (existing) {
+                        data.alarms = existing.alarms || [];
+                        data.id = parseInt(id);
+                    }
+                    await dbOps.put('requests', data);
+                } else {
+                    await dbOps.add('requests', data);
+                }
+                document.getElementById('requestForm').reset();
+                document.getElementById('requestId').value = '';
+                App.closeModal('request');
+                App.renderRequests();
+                App.renderDashboard();
+                Swal.fire({ icon: 'success', title: 'متقاضی ذخیره شد', timer: 1500, showConfirmButton: false });
+            });
+
+            document.getElementById('bankCardForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                await dbOps.add('bankCards', {
+                    title: document.getElementById('cardTitle').value,
+                    number: document.getElementById('cardNumber').value,
+                    owner: document.getElementById('cardOwner').value,
+                    balance: MoneyHelper.toNumber(document.getElementById('cardBalance').value),
+                    note: ''
+                });
+                document.getElementById('bankCardForm').reset();
+                App.closeModal('bankCard');
+                App.renderBanking();
+            });
+
+            document.getElementById('transactionForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const propId = document.getElementById('transPropertyId').value;
+                let propertyName = '', colleagueStatus = '';
+                if (propId) {
+                    const prop = await dbOps.get('properties', parseInt(propId));
+                    if (prop) {
+                        propertyName = prop.title;
+                        if (prop.colleagueName) colleagueStatus = document.getElementById('transColleagueStatus').value;
+                    }
+                }
+                const amount = MoneyHelper.toNumber(document.getElementById('transAmount').value);
+                const vatAmount = document.getElementById('transType').value === 'درآمد' ? Math.round(amount * .10) : 0;
+                await dbOps.add('transactions', {
+                    cardId: document.getElementById('transCardId').value,
+                    type: document.getElementById('transType').value,
+                    amount: amount,
+                    title: document.getElementById('transTitle').value,
+                    propertyId: propId,
+                    propertyName: propertyName,
+                    colleagueStatus: colleagueStatus,
+                    vatAmount: vatAmount,
+                    date: App.getSystemPersianDateTime().date
+                });
+                const card = await dbOps.get('bankCards', parseInt(document.getElementById('transCardId').value));
+                if (card) {
+                    card.balance = document.getElementById('transType').value === 'درآمد' ? card.balance + amount : card.balance - amount;
+                    await dbOps.put('bankCards', card);
+                }
+                document.getElementById('transactionForm').reset();
+                App.closeModal('transaction');
+                App.renderBanking();
+                Swal.fire({ icon: 'success', title: 'تراکنش ثبت شد', timer: 1500, showConfirmButton: false });
+            });
+
+            document.getElementById('alarmForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const type = document.getElementById('alarmItemType').value;
+                const id = parseInt(document.getElementById('alarmItemId').value);
+                const sn = type === 'property' ? 'properties' : 'requests';
+                const item = await dbOps.get(sn, id);
+                if (!item) return;
+                if (!item.alarms) item.alarms = [];
+                item.alarms.push({
+                    title: document.getElementById('alarmTitle').value,
+                    description: document.getElementById('alarmDesc').value,
+                    date: document.getElementById('alarmDate').value,
+                    time: document.getElementById('alarmTime').value,
+                    soundType: document.getElementById('alarmSoundType').value,
+                    isTriggered: false
+                });
+                await dbOps.put(sn, item);
+                App.closeModal('alarm');
+                App.renderProperties();
+                App.renderRequests();
+                App.renderDashboard();
+                Swal.fire({ icon: 'success', title: 'آلارم ذخیره شد', timer: 1500, showConfirmButton: false });
+            });
+
+            document.getElementById('crmLogForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                await dbOps.add('crmLogs', {
+                    entityId: document.getElementById('crmCustomerId').value,
+                    desc: document.getElementById('crmLogDesc').value,
+                    date: App.getSystemPersianDateTime().date + ' ' + App.getSystemPersianDateTime().time
+                });
+                document.getElementById('crmLogDesc').value = '';
+                const eid = document.getElementById('crmCustomerId').value;
+                const logs = (await dbOps.getAll('crmLogs')).filter(l => l.entityId === eid);
+                const html = logs.sort((a, b) => b.id - a.id).map(l => `<div class="timeline-item"><div class="timeline-date">${l.date || ''}</div><div>${l.desc || ''}</div></div>`).join('');
+                document.getElementById('crmTimelineContent').innerHTML = html;
+            });
+
+            document.getElementById('reminderForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                await dbOps.add('reminders', { title: document.getElementById('remTitle').value, time: document.getElementById('remTime').value });
+                document.getElementById('reminderForm').reset();
+                App.closeModal('reminder');
+                Swal.fire({ icon: 'success', title: 'یادآوری ذخیره شد', timer: 1500, showConfirmButton: false });
+            });
+
+            document.getElementById('floatingNoteForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const cid = parseInt(document.getElementById('noteCardId').value);
+                const c = await dbOps.get('bankCards', cid);
+                if (c) {
+                    c.note = document.getElementById('noteText').value;
+                    await dbOps.put('bankCards', c);
+                }
+                App.closeModal('floatingNote');
+            });
+
+            document.querySelectorAll('.nav-btn,.bottom-nav button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const v = btn.getAttribute('data-view');
+                    document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+                    document.getElementById(v).classList.add('active');
+                    document.querySelectorAll('.nav-btn').forEach(n => n.classList.remove('active'));
+                    document.querySelectorAll('.bottom-nav button').forEach(n => n.classList.remove('active'));
+                    const navBtn = document.querySelector(`.nav-btn[data-view="${v}"]`);
+                    if (navBtn) navBtn.classList.add('active');
+                    btn.classList.add('active');
+                });
+            });
+
+            document.getElementById('propertySearch').addEventListener('input', App.renderProperties);
+            document.getElementById('requestSearch').addEventListener('input', App.renderRequests);
+            document.getElementById('archiveSearch').addEventListener('input', App.renderArchive);
+            document.getElementById('filterType').addEventListener('change', App.renderProperties);
+            document.getElementById('filterDeal').addEventListener('change', App.renderProperties);
+            document.getElementById('filterMinPrice').addEventListener('input', App.renderProperties);
+            document.getElementById('filterMaxPrice').addEventListener('input', App.renderProperties);
+
+            App.moneyFields.forEach(id => MoneyHelper.attach(id));
+
+            document.addEventListener('click', e => {
+                if (!e.target.closest('.status-menu-container')) document.querySelectorAll('.status-dropdown').forEach(d => d.style.display = 'none');
+            });
+
+            document.querySelectorAll('.modal-overlay').forEach(o => {
+                o.addEventListener('click', e => { if (e.target === o) o.classList.remove('active'); });
+            });
+
+            setInterval(() => {
+                const n = new Date();
+                document.getElementById('liveClock').textContent = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+            }, 1000);
+
+            document.addEventListener('keydown', e => {
+                if (document.getElementById('lightboxOverlay').classList.contains('active')) {
+                    if (e.key === 'Escape') App.closeLightbox();
+                    if (e.key === 'ArrowLeft') App.navigateLightbox(-1);
+                    if (e.key === 'ArrowRight') App.navigateLightbox(1);
+                }
+            });
+
+            if (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream && !window.navigator.standalone) {
+                setTimeout(() => document.getElementById('iosPwaToast').classList.add('show'), 3000);
+                setTimeout(() => document.getElementById('iosPwaToast').classList.remove('show'), 15000);
+            }
+
+            console.log('✅ Filelinx v2.0 initialized successfully');
+        } catch (e) {
+            console.error('Initialization error:', e);
+            Swal.fire('خطای سیستمی', 'خطا در بارگذاری دیتابیس. لطفاً کش مرورگر را پاک کنید.', 'error');
+        }
+    }
+};
+
+document.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+</body>
+</html>
