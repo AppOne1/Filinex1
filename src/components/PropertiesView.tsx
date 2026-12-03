@@ -10,6 +10,7 @@ import {
   History,
   Image as ImageIcon,
   MapPin,
+  Mic,
   MoreVertical,
   Pencil,
   Phone,
@@ -29,12 +30,14 @@ import {
   toEnDigits,
   toFaDigits,
 } from '../utils/format';
+import { VoiceNotePlayer } from './VoiceNotePlayer';
 
 interface PropertiesViewProps {
   properties: Property[];
   config: AppConfig;
   isPro: boolean;
   onAddProperty: () => void;
+  onVoiceAddProperty: () => void;
   onEditProperty: (prop: Property) => void;
   onDeleteProperty: (id: number) => void;
   onArchiveProperty: (id: number) => void;
@@ -76,6 +79,7 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
   config,
   isPro,
   onAddProperty,
+  onVoiceAddProperty,
   onEditProperty,
   onDeleteProperty,
   onArchiveProperty,
@@ -142,21 +146,35 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onAddProperty}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg accent-bg text-white text-xs font-bold whitespace-nowrap"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          <span>ثبت فایل جدید</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onVoiceAddProperty}
+            data-tooltip="ثبت هوشمند ملک با دیکته صوتی فارسی"
+            aria-label="ثبت صوتی ملک"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-b from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white text-xs font-extrabold whitespace-nowrap shadow-sm"
+          >
+            <Mic className="w-3.5 h-3.5 text-amber-200" />
+            <span>ثبت صوتی ملک</span>
+          </button>
+          <button
+            type="button"
+            onClick={onAddProperty}
+            data-tooltip="باز کردن فرم ثبت فایل ملک جدید"
+            aria-label="ثبت فایل جدید"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg accent-bg text-white text-xs font-bold whitespace-nowrap"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>ثبت فایل جدید</span>
+          </button>
+        </div>
       </div>
 
       {/* Compact Filter Toolbar */}
       <div className="surface-3d border border-slate-200/80 dark:border-slate-800 rounded-xl p-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2">
           <div className="relative lg:col-span-2">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400 absolute right-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
@@ -270,19 +288,29 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
       {/* Compact Properties Grid */}
       {filtered.length === 0 ? (
         <div className="surface-3d border border-slate-200/80 dark:border-slate-800 rounded-xl py-10 text-center px-4">
-          <Building2 className="w-8 h-8 text-slate-300 dark:text-slate-700 mx-auto mb-2" />
+          <Building2 className="w-8 h-8 text-blue-500 dark:text-blue-400 mx-auto mb-2" />
           <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
             {hasFilters ? 'فایلی با فیلترهای انتخابی یافت نشد.' : 'هنوز فایل ملکی ثبت نشده است.'}
           </p>
           {!hasFilters && (
-            <button
-              type="button"
-              onClick={onAddProperty}
-              className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg accent-bg text-white text-xs font-bold"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>ثبت اولین فایل ملک</span>
-            </button>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={onVoiceAddProperty}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-rose-500 to-rose-600 text-white text-xs font-extrabold"
+              >
+                <Mic className="w-3.5 h-3.5" />
+                <span>ثبت صوتی اولین ملک</span>
+              </button>
+              <button
+                type="button"
+                onClick={onAddProperty}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg accent-bg text-white text-xs font-bold"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>ثبت دستی اولین ملک</span>
+              </button>
+            </div>
           )}
         </div>
       ) : (
@@ -318,6 +346,7 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
                       </div>
                       <h3
                         onClick={() => onViewDetail(p)}
+                        data-tooltip={`مشاهده جزئیات کامل فایل: ${p.title || 'بدون عنوان'}`}
                         className="text-xs font-black text-slate-900 dark:text-white truncate cursor-pointer hover:underline"
                       >
                         {p.title || 'بدون عنوان'}
@@ -328,9 +357,10 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
                     <div className="relative shrink-0" onClick={(e) => e.stopPropagation()}>
                       <button
                         type="button"
-                        title="تغییر وضعیت / بایگانی"
+                        data-tooltip="منوی تغییر وضعیت و انتقال به بایگانی"
+                        aria-label="تغییر وضعیت یا بایگانی"
                         onClick={() => setOpenMenuId(openMenuId === p.id ? null : (p.id ?? null))}
-                        className="p-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        className="p-1 rounded-lg text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40"
                       >
                         <MoreVertical className="w-3.5 h-3.5" />
                       </button>
@@ -340,6 +370,7 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
                             <button
                               key={st}
                               type="button"
+                              data-tooltip={`تغییر وضعیت ملک به «${STATUS_META[st].label}»`}
                               onClick={() => {
                                 onChangeStatus(p.id!, st);
                                 setOpenMenuId(null);
@@ -353,13 +384,14 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
                           <div className="my-1 border-t border-slate-100 dark:border-slate-700" />
                           <button
                             type="button"
+                            data-tooltip="انتقال این فایل ملک به بخش بایگانی"
                             onClick={() => {
                               onArchiveProperty(p.id!);
                               setOpenMenuId(null);
                             }}
-                            className="w-full px-2.5 py-1.5 rounded-lg text-right text-[11px] font-bold flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                            className="w-full px-2.5 py-1.5 rounded-lg text-right text-[11px] font-bold flex items-center gap-1.5 text-orange-600 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/40"
                           >
-                            <Archive className="w-3 h-3" />
+                            <Archive className="w-3 h-3 text-orange-500" />
                             <span>انتقال به بایگانی</span>
                           </button>
                         </div>
@@ -386,7 +418,8 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenGallery(imgs, 0)}
-                        title="مشاهده تمام تصاویر"
+                        data-tooltip="مشاهده گالری تمام تصاویر ملک"
+                        aria-label="مشاهده تمام تصاویر"
                         className="relative w-11 h-11 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 group"
                       >
                         <img
@@ -440,6 +473,9 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
                       </p>
                     </div>
                   </div>
+
+                  {/* Playable Voice Note inside card if attached */}
+                  {p.voiceNote && <VoiceNotePlayer voiceNote={p.voiceNote} compact />}
                 </div>
 
                 {/* Compact 3D Action Footer */}
@@ -447,7 +483,8 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
-                      title="جزئیات کامل"
+                      data-tooltip="مشاهده جزئیات کامل و چاپ برگه ملک"
+                      aria-label="جزئیات کامل"
                       onClick={() => onViewDetail(p)}
                       className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50"
                     >
@@ -455,7 +492,8 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
                     </button>
                     <button
                       type="button"
-                      title="گالری تصاویر"
+                      data-tooltip={imgs.length > 0 ? 'گالری تصاویر ملک' : 'تصویری ثبت نشده است'}
+                      aria-label="گالری تصاویر"
                       disabled={imgs.length === 0}
                       onClick={() => onOpenGallery(imgs, 0)}
                       className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 disabled:opacity-35"
@@ -464,7 +502,8 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
                     </button>
                     <button
                       type="button"
-                      title="تطبیق هوشمند با متقاضیان"
+                      data-tooltip="تطبیق هوشمند این ملک با متقاضیان"
+                      aria-label="تطبیق هوشمند"
                       onClick={() => onOpenMatch(p)}
                       className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-pink-600 dark:text-pink-400 hover:bg-pink-50 dark:hover:bg-pink-950/50"
                     >
@@ -472,13 +511,10 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
                     </button>
                     <button
                       type="button"
-                      title={`آلارم (${activeAlarms})`}
+                      data-tooltip={`تنظیم و مشاهده آلارم و یادآور (${toFaDigits(activeAlarms)})`}
+                      aria-label="آلارم و یادآور"
                       onClick={() => onOpenAlarm(p)}
-                      className={`relative p-1.5 rounded-lg bg-white dark:bg-slate-900 ${
-                        activeAlarms > 0
-                          ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
-                      }`}
+                      className="relative p-1.5 rounded-lg bg-white dark:bg-slate-900 text-amber-500 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40"
                     >
                       <Bell className="w-3.5 h-3.5" />
                       {activeAlarms > 0 && (
@@ -489,7 +525,8 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
                     </button>
                     <button
                       type="button"
-                      title="نهایی‌سازی قرارداد و کمیسیون"
+                      data-tooltip="نهایی‌سازی قرارداد و ثبت کمیسیون"
+                      aria-label="قرارداد و کمیسیون"
                       onClick={() => onOpenContract(p)}
                       className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/50"
                     >
@@ -500,25 +537,28 @@ export const PropertiesView: React.FC<PropertiesViewProps> = ({
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
-                      title="پرونده پیگیری (CRM)"
+                      data-tooltip="پرونده پیگیری و تماس‌ها (CRM)"
+                      aria-label="پرونده پیگیری"
                       onClick={() => onOpenCrm(p)}
-                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700"
+                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50"
                     >
                       <History className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
-                      title="ویرایش"
+                      data-tooltip="ویرایش مشخصات ملک"
+                      aria-label="ویرایش"
                       onClick={() => onEditProperty(p)}
-                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700"
+                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-orange-500 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/50"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
-                      title="حذف"
+                      data-tooltip="حذف فایل ملک"
+                      aria-label="حذف"
                       onClick={() => p.id && onDeleteProperty(p.id)}
-                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

@@ -273,7 +273,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notify }) =
     <div className="min-h-screen w-full flex items-center justify-center bg-slate-100 dark:bg-slate-950 p-4">
       <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-8">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl accent-soft-bg accent-text mb-4">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-500/30 text-blue-600 dark:text-blue-400 mb-4">
             <Building2 className="w-7 h-7" />
           </div>
           <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -291,7 +291,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notify }) =
                 نام کاربری
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-blue-500 dark:text-blue-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   required
@@ -308,7 +308,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notify }) =
                 رمز عبور
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-amber-500 dark:text-amber-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="password"
                   required
@@ -363,7 +363,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notify }) =
                 نام کاربری
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-blue-500 dark:text-blue-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   required
@@ -409,7 +409,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated, notify }) =
                 نام اولین مدرسه شما؟ (سوال امنیتی بازیابی رمز)
               </label>
               <div className="relative">
-                <ShieldQuestion className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+                <ShieldQuestion className="w-4 h-4 text-emerald-500 dark:text-emerald-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   required

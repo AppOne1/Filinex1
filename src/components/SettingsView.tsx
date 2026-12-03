@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Building2,
+  Check,
+  Copy,
   Database,
   Download,
   KeyRound,
@@ -11,6 +13,7 @@ import {
   Plus,
   Save,
   ShieldCheck,
+  Smartphone,
   Trash2,
   Type,
   Upload,
@@ -23,6 +26,7 @@ import { toFaDigits } from '../utils/format';
 
 interface SettingsViewProps {
   config: AppConfig;
+  deviceId: string;
   agents: Agent[];
   currentUser: SessionUser;
   isPro: boolean;
@@ -40,12 +44,15 @@ interface SettingsViewProps {
   onChangeFont: (font: AppFont) => void;
   onChangeTheme: (theme: AppTheme) => void;
   onToggleDarkMode: () => void;
+  onShowPrivacyNotice?: () => void;
+  notify?: (type: 'success' | 'error' | 'warning' | 'info', title: string, message?: string) => void;
 }
 
 type CategoryTab = 'features' | 'propertyTypes' | 'dealTypes';
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
   config,
+  deviceId,
   agents,
   currentUser,
   isPro,
@@ -63,6 +70,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onChangeFont,
   onChangeTheme,
   onToggleDarkMode,
+  onShowPrivacyNotice,
+  notify,
 }) => {
   const [agencyName, setAgencyName] = useState(config.agencyName);
   const [agencyPhone, setAgencyPhone] = useState(config.agencyPhone);
@@ -77,6 +86,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [agentRole, setAgentRole] = useState<UserRole>('agent');
 
   const [licenseKey, setLicenseKey] = useState('');
+  const [copiedDeviceId, setCopiedDeviceId] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -86,6 +96,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   }, [config]);
 
   const isAdmin = currentUser.role === 'admin';
+
+  const handleCopyDeviceId = async () => {
+    try {
+      await navigator.clipboard.writeText(deviceId);
+      setCopiedDeviceId(true);
+      notify?.('success', 'شناسه اختصاصی دستگاه کپی شد', 'این شناسه را جهت دریافت کد فعال‌سازی نسخه پرو ارسال نمایید.');
+      window.setTimeout(() => setCopiedDeviceId(false), 2200);
+    } catch {
+      notify?.('info', 'شناسه دستگاه شما', deviceId);
+    }
+  };
 
   const handleAgentSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -136,17 +157,28 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             تنظیمات پیشرفته سیستم
           </h2>
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            مدیریت آژانس، دسته‌بندی‌ها، مشاورین، ظاهر، اشتراک و پشتیبان‌گیری
+            مدیریت آژانس، دسته‌بندی‌ها، مشاورین، ظاهر، شناسه دستگاه، اشتراک پرو و پشتیبان‌گیری
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 dark:text-slate-300">
+          {onShowPrivacyNotice && (
+            <button
+              type="button"
+              onClick={onShowPrivacyNotice}
+              data-tooltip="مشاهده مجدد اطلاعیه دسترسی‌ها و حریم خصوصی"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-bold"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>حریم خصوصی و دسترسی‌ها</span>
+            </button>
+          )}
           <span className="inline-flex items-center gap-1 num-3d">
-            <Phone className="w-3 h-3 text-emerald-600" />
+            <Phone className="w-3.5 h-3.5 text-emerald-600" />
             <strong>۰۹۱۵۵۳۰۴۲۴۸</strong>
           </span>
           <span className="inline-flex items-center gap-1">
-            <Mail className="w-3 h-3 text-blue-600" />
+            <Mail className="w-3.5 h-3.5 text-blue-600" />
             <strong>alavinia.sh@gmail.com</strong>
           </span>
         </div>
@@ -154,16 +186,108 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
       {/* Main Compact 2-Column Responsive Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
-        {/* 1. Agency Info */}
+        {/* 1. Pro License + Unique Device ID (Prominent First Card) */}
+        <div className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl p-3.5 space-y-3">
+          <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-center gap-1.5 text-xs font-black text-slate-900 dark:text-white">
+              <span className="w-6 h-6 rounded-lg bg-amber-500/15 flex items-center justify-center">
+                <KeyRound className="w-3.5 h-3.5 text-amber-500" />
+              </span>
+              <span>شناسه اختصاصی دستگاه و اشتراک پرو</span>
+            </div>
+            <span
+              className={`text-[11px] font-extrabold ${
+                isPro
+                  ? 'text-emerald-600 dark:text-emerald-400'
+                  : 'text-rose-600 dark:text-rose-400'
+              }`}
+            >
+              {isPro ? 'نسخه پرو فعال' : 'رایگان (سقف ۵ ملک و ۵ متقاضی)'}
+            </span>
+          </div>
+
+          {/* Dedicated Device ID Box */}
+          <div className="p-2.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/35 border border-indigo-200/80 dark:border-indigo-800/80 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-indigo-900 dark:text-indigo-200">
+                <Smartphone className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                <span>شناسه اختصاصی این دستگاه:</span>
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyDeviceId}
+                data-tooltip="کپی شناسه اختصاصی دستگاه برای ارسال به پشتیبانی"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shrink-0"
+              >
+                {copiedDeviceId ? (
+                  <>
+                    <Check className="w-3 h-3" />
+                    <span>کپی شد</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3 h-3" />
+                    <span>کپی شناسه</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div
+              dir="ltr"
+              className="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-700 font-mono text-sm font-black tracking-widest text-center text-indigo-700 dark:text-indigo-300 select-all"
+            >
+              {deviceId}
+            </div>
+
+            <p className="text-[10px] text-indigo-800/85 dark:text-indigo-300/85 leading-relaxed">
+              هر دستگاه شناسه منحصربه‌فرد خود را دارد. برای دریافت کد فعال‌سازی دائمی نسخه پرو، این شناسه را به پشتیبانی (۰۹۱۵۵۳۰۴۲۴۸) ارسال نمایید.
+            </p>
+          </div>
+
+          {isPro ? (
+            <div className="flex items-center gap-2 text-[11px] text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800 p-2.5 rounded-xl font-bold">
+              <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-600" />
+              <span>نسخه پرو برای این دستگاه به‌صورت دائمی و بدون محدودیت فعال است.</span>
+            </div>
+          ) : (
+            <div className="flex gap-1.5">
+              <input
+                type="text"
+                dir="ltr"
+                value={licenseKey}
+                onChange={(e) => setLicenseKey(e.target.value)}
+                placeholder="PRO-XXXX-XXXX"
+                className="flex-1 px-2.5 py-1.5 text-xs font-mono text-left rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
+              />
+              <button
+                type="button"
+                data-tooltip="ثبت کد لایسنس اختصاصی و بازکردن نسخه پرو"
+                onClick={() => {
+                  onActivatePro(licenseKey);
+                  setLicenseKey('');
+                }}
+                className="px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-xs font-extrabold whitespace-nowrap"
+              >
+                فعال‌سازی پرو
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* 2. Agency Info */}
         <div className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl p-3.5 space-y-2.5">
           <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-1.5 text-xs font-black text-slate-900 dark:text-white">
-              <Building2 className="w-3.5 h-3.5 accent-text" />
+              <span className="w-6 h-6 rounded-lg bg-blue-500/15 flex items-center justify-center">
+                <Building2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+              </span>
               <span>اطلاعات آژانس املاک</span>
             </div>
             {isAdmin && (
               <button
                 type="button"
+                data-tooltip="ذخیره تغییرات مشخصات آژانس"
                 onClick={() => onSaveAgencyInfo(agencyName, agencyPhone, agencyAddress)}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg accent-bg text-white text-[11px] font-bold"
               >
@@ -213,15 +337,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
         </div>
 
-        {/* 2. Appearance: Font & Theme */}
+        {/* 3. Appearance: Font & Theme */}
         <div className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl p-3.5 space-y-2.5">
           <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-1.5 text-xs font-black text-slate-900 dark:text-white">
-              <Palette className="w-3.5 h-3.5 accent-text" />
+              <span className="w-6 h-6 rounded-lg bg-fuchsia-500/15 flex items-center justify-center">
+                <Palette className="w-3.5 h-3.5 text-fuchsia-600 dark:text-fuchsia-400" />
+              </span>
               <span>ظاهر، رنگ و تایپوگرافی</span>
             </div>
             <button
               type="button"
+              data-tooltip="تغییر حالت روشنایی و تاریکی محیط نرم‌افزار"
               onClick={onToggleDarkMode}
               className="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
             >
@@ -232,7 +359,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div className="space-y-2">
             <div>
               <div className="flex items-center gap-1 text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1.5">
-                <Type className="w-3 h-3" />
+                <Type className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
                 <span>فونت برنامه</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -246,6 +373,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <button
                     key={f.id}
                     type="button"
+                    data-tooltip={`انتخاب فونت ${f.label}`}
                     onClick={() => onChangeFont(f.id)}
                     className={`px-3 py-1 rounded-lg text-[11px] font-bold border ${
                       font === f.id
@@ -274,6 +402,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <button
                     key={t.id}
                     type="button"
+                    data-tooltip={`انتخاب پوسته رنگی ${t.label}`}
                     onClick={() => onChangeTheme(t.id)}
                     className={`px-3 py-1 rounded-lg text-[11px] font-bold border ${
                       theme === t.id
@@ -289,136 +418,97 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
         </div>
 
-        {/* 3. Dynamic Categories (Compact Tabbed Card) */}
-        <div className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl p-3.5 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-slate-100 dark:border-slate-800">
-            <div className="flex items-center gap-1.5 text-xs font-black text-slate-900 dark:text-white">
-              <Layers className="w-3.5 h-3.5 accent-text" />
-              <span>امکانات، انواع ملک و معاملات</span>
+        {/* 4. Dynamic Categories + Backup */}
+        <div className="space-y-3">
+          {/* Dynamic Categories */}
+          <div className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl p-3.5 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-1.5 text-xs font-black text-slate-900 dark:text-white">
+                <span className="w-6 h-6 rounded-lg bg-cyan-500/15 flex items-center justify-center">
+                  <Layers className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
+                </span>
+                <span>امکانات، انواع ملک و معاملات</span>
+              </div>
+              <div className="flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg">
+                {(['features', 'propertyTypes', 'dealTypes'] as CategoryTab[]).map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    data-tooltip={`مدیریت لیست ${categoryMeta[tab].label}`}
+                    onClick={() => {
+                      setActiveCatTab(tab);
+                      setNewCatValue('');
+                    }}
+                    className={`px-2 py-1 rounded-md text-[10px] font-bold whitespace-nowrap ${
+                      activeCatTab === tab
+                        ? 'accent-bg text-white'
+                        : 'text-slate-600 dark:text-slate-400'
+                    }`}
+                  >
+                    {categoryMeta[tab].label} ({toFaDigits(categoryMeta[tab].items.length)})
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg">
-              {(['features', 'propertyTypes', 'dealTypes'] as CategoryTab[]).map((tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => {
-                    setActiveCatTab(tab);
-                    setNewCatValue('');
-                  }}
-                  className={`px-2 py-1 rounded-md text-[10px] font-bold whitespace-nowrap ${
-                    activeCatTab === tab
-                      ? 'accent-bg text-white'
-                      : 'text-slate-600 dark:text-slate-400'
-                  }`}
+
+            <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto py-0.5">
+              {currentCat.items.map((item, idx) => (
+                <div
+                  key={`${activeCatTab}-${item}-${idx}`}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-bold text-slate-800 dark:text-slate-200"
                 >
-                  {categoryMeta[tab].label} ({toFaDigits(categoryMeta[tab].items.length)})
-                </button>
+                  <span>{item}</span>
+                  <button
+                    type="button"
+                    data-tooltip={`حذف «${item}»`}
+                    onClick={() => onRemoveConfigItem(activeCatTab, idx)}
+                    className="text-rose-500 hover:text-rose-700 p-0.5 rounded"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
               ))}
             </div>
-          </div>
 
-          <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto py-0.5">
-            {currentCat.items.map((item, idx) => (
-              <div
-                key={`${activeCatTab}-${item}-${idx}`}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-bold text-slate-800 dark:text-slate-200"
+            <div className="flex gap-1.5">
+              <input
+                type="text"
+                value={newCatValue}
+                onChange={(e) => setNewCatValue(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && newCatValue.trim()) {
+                    e.preventDefault();
+                    handleAddCategoryItem();
+                  }
+                }}
+                placeholder={currentCat.placeholder}
+                className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
+              />
+              <button
+                type="button"
+                data-tooltip="افزودن مورد جدید به لیست"
+                onClick={handleAddCategoryItem}
+                className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1 shrink-0"
               >
-                <span>{item}</span>
-                <button
-                  type="button"
-                  onClick={() => onRemoveConfigItem(activeCatTab, idx)}
-                  className="text-slate-400 hover:text-rose-600 p-0.5 rounded"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex gap-1.5">
-            <input
-              type="text"
-              value={newCatValue}
-              onChange={(e) => setNewCatValue(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && newCatValue.trim()) {
-                  e.preventDefault();
-                  handleAddCategoryItem();
-                }
-              }}
-              placeholder={currentCat.placeholder}
-              className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
-            />
-            <button
-              type="button"
-              onClick={handleAddCategoryItem}
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1 shrink-0"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>افزودن</span>
-            </button>
-          </div>
-        </div>
-
-        {/* 4. License + Backup Stacked Compactly */}
-        <div className="space-y-3">
-          {/* Pro License */}
-          <div className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl p-3.5 space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-black text-slate-900 dark:text-white">
-                <KeyRound className="w-3.5 h-3.5 text-amber-500" />
-                <span>وضعیت اشتراک</span>
-              </div>
-              <span
-                className={`text-[11px] font-extrabold ${
-                  isPro
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-rose-600 dark:text-rose-400'
-                }`}
-              >
-                {isPro ? 'نسخه پرو فعال' : 'نسخه رایگان (سقف ۵ ملک)'}
-              </span>
+                <Plus className="w-3.5 h-3.5" />
+                <span>افزودن</span>
+              </button>
             </div>
-
-            {isPro ? (
-              <div className="flex items-center gap-2 text-[11px] text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 p-2 rounded-lg">
-                <ShieldCheck className="w-4 h-4 shrink-0" />
-                <span>تمامی امکانات فایلینکس بدون محدودیت برای آژانس شما فعال است.</span>
-              </div>
-            ) : (
-              <div className="flex gap-1.5">
-                <input
-                  type="text"
-                  dir="ltr"
-                  value={licenseKey}
-                  onChange={(e) => setLicenseKey(e.target.value)}
-                  placeholder="FLX-..."
-                  className="flex-1 px-2.5 py-1.5 text-xs text-left rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    onActivatePro(licenseKey);
-                    setLicenseKey('');
-                  }}
-                  className="px-3.5 py-1.5 rounded-lg accent-bg text-white text-xs font-bold whitespace-nowrap"
-                >
-                  فعال‌سازی پرو
-                </button>
-              </div>
-            )}
           </div>
 
           {/* Backup & Restore */}
           <div className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl p-3.5 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 text-xs font-black text-slate-900 dark:text-white">
-                <Database className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="w-6 h-6 rounded-lg bg-emerald-500/15 flex items-center justify-center">
+                  <Database className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                </span>
                 <span>پشتیبان‌گیری و بازیابی</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
+                  data-tooltip="دانلود فایل پشتیبان کامل از تمامی اطلاعات"
                   onClick={onExportBackup}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold"
                 >
@@ -429,6 +519,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <>
                     <button
                       type="button"
+                      data-tooltip="بازیابی اطلاعات از فایل پشتیبان .flnx"
                       onClick={() => fileInputRef.current?.click()}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold"
                     >
@@ -461,7 +552,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div className="lg:col-span-2 surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-1.5 text-xs font-black text-slate-900 dark:text-white">
-                <Users className="w-3.5 h-3.5 accent-text" />
+                <span className="w-6 h-6 rounded-lg bg-violet-500/15 flex items-center justify-center">
+                  <Users className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
+                </span>
                 <span>مدیریت مشاورین و سطوح دسترسی ({toFaDigits(agents.length)})</span>
               </div>
             </div>
@@ -475,13 +568,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   >
                     <span className="font-extrabold text-slate-900 dark:text-white">{a.name}</span>
                     <span className="text-slate-400">({a.username})</span>
-                    <span className="font-bold accent-text">
+                    <span className="font-bold text-violet-600 dark:text-violet-400">
                       {a.role === 'admin' ? 'مدیر' : 'مشاور'}
                     </span>
                     <button
                       type="button"
+                      data-tooltip={`حذف مشاور ${a.name}`}
                       onClick={() => a.id && onRemoveAgent(a.id)}
-                      className="p-0.5 rounded text-slate-400 hover:text-rose-600"
+                      className="p-0.5 rounded text-rose-500 hover:text-rose-700"
                     >
                       <Trash2 className="w-3 h-3" />
                     </button>
@@ -548,6 +642,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </div>
               <button
                 type="submit"
+                data-tooltip="ایجاد حساب مشاور جدید"
                 className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg accent-bg text-white text-xs font-bold h-[32px]"
               >
                 <UserPlus className="w-3.5 h-3.5" />

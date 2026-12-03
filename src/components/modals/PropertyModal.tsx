@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Building2, Camera, Plus, X } from 'lucide-react';
-import { AppConfig, Property, PropertyStatus } from '../../types';
+import { Building2, Camera, Mic, Plus, Sparkles, X } from 'lucide-react';
+import { AppConfig, Property, PropertyStatus, VoiceDraftPayload, VoiceNote } from '../../types';
 import {
   compressImageFile,
   formatMoney,
@@ -9,28 +9,34 @@ import {
   isRentDeal,
   parseMoney,
   toEnDigits,
+  toFaDigits,
 } from '../../utils/format';
+import { VoiceNotePlayer } from '../VoiceNotePlayer';
 import { ModalShell } from './ModalShell';
 
 interface PropertyModalProps {
   open: boolean;
   editingProperty: Property | null;
+  initialDraft?: VoiceDraftPayload<Property> | null;
   config: AppConfig;
   currentUsername: string;
   onClose: () => void;
   onSave: (data: Omit<Property, 'id'> & { id?: number }) => Promise<void>;
   onQuickAddFeature: (feature: string) => void;
+  onSwitchToVoice?: () => void;
   notify: (type: 'success' | 'error' | 'warning' | 'info', title: string, message?: string) => void;
 }
 
 export const PropertyModal: React.FC<PropertyModalProps> = ({
   open,
   editingProperty,
+  initialDraft,
   config,
   currentUsername,
   onClose,
   onSave,
   onQuickAddFeature,
+  onSwitchToVoice,
   notify,
 }) => {
   const [ownerName, setOwnerName] = useState('');
@@ -55,12 +61,13 @@ export const PropertyModal: React.FC<PropertyModalProps> = ({
   const [colleagueOffice, setColleagueOffice] = useState('');
   const [desc, setDesc] = useState('');
   const [images, setImages] = useState<string[]>([]);
+  const [voiceNote, setVoiceNote] = useState<VoiceNote | undefined>(undefined);
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Reset form cleanly whenever modal opens or target property changes (fixes edit leakage bug!)
+  // Reset form cleanly whenever modal opens or target property / voice draft changes
   useEffect(() => {
     if (!open) return;
     if (editingProperty) {
@@ -85,6 +92,31 @@ export const PropertyModal: React.FC<PropertyModalProps> = ({
       setColleagueOffice(editingProperty.colleagueOffice || '');
       setDesc(editingProperty.desc || '');
       setImages(editingProperty.images || []);
+      setVoiceNote(editingProperty.voiceNote);
+    } else if (initialDraft) {
+      const f = initialDraft.fields;
+      setOwnerName(f.ownerName || '');
+      setOwnerPhone(f.ownerPhone || '');
+      setTitle(f.title || '');
+      setType(f.type || config.propertyTypes[0] || '');
+      setDeal(f.deal || config.dealTypes[0] || '');
+      setPriceStr(f.price ? formatMoney(f.price) : '');
+      setRentStr(f.rent ? formatMoney(f.rent) : '');
+      setArea(f.area ? String(f.area) : '');
+      setStatus('active');
+      setAddress(f.address || '');
+      setSelectedFeatures(f.features || []);
+      setFeaturesCustom(f.featuresCustom || '');
+      setBuildYear(f.buildYear || '');
+      setDate(getPersianDateTime().date);
+      setMargin(f.margin || '');
+      setStreetWidth(f.streetWidth || '');
+      setColleagueName(f.colleagueName || '');
+      setColleaguePhone(f.colleaguePhone || '');
+      setColleagueOffice(f.colleagueOffice || '');
+      setDesc(f.desc || '');
+      setImages([]);
+      setVoiceNote(initialDraft.voiceNote);
     } else {
       setOwnerName('');
       setOwnerPhone('');
@@ -107,9 +139,10 @@ export const PropertyModal: React.FC<PropertyModalProps> = ({
       setColleagueOffice('');
       setDesc('');
       setImages([]);
+      setVoiceNote(undefined);
     }
     setQuickFeature('');
-  }, [open, editingProperty, config.propertyTypes, config.dealTypes]);
+  }, [open, editingProperty, initialDraft, config.propertyTypes, config.dealTypes]);
 
   const showRent = isRentDeal(deal);
 
@@ -195,6 +228,7 @@ export const PropertyModal: React.FC<PropertyModalProps> = ({
         isArchived: editingProperty?.isArchived ?? false,
         createdBy: editingProperty?.createdBy ?? currentUsername,
         alarms: editingProperty?.alarms ?? [],
+        ...(voiceNote ? { voiceNote } : {}),
       });
       onClose();
     } catch (err) {
@@ -239,6 +273,55 @@ export const PropertyModal: React.FC<PropertyModalProps> = ({
       }
     >
       <form id="filelinx-property-form" onSubmit={handleSubmit} className="space-y-5">
+        {/* Voice Draft Summary Banner & Quick Switch */}
+        {!editingProperty && initialDraft ? (
+          <div className="p-3 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/30 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
+                <Sparkles className="w-4 h-4 shrink-0" />
+                <span>
+                  {toFaDigits(initialDraft.extractedCount)} فیلد از صوت استخراج شد (
+                  {initialDraft.engine === 'cloud-ai' ? 'هوش مصنوعی ابری' : 'موتور آفلاین'}) — بررسی و ذخیره تک‌لمسی
+                </span>
+              </div>
+              {onSwitchToVoice && (
+                <button
+                  type="button"
+                  onClick={onSwitchToVoice}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 text-[11px] font-bold text-emerald-700 dark:text-emerald-300"
+                >
+                  <Mic className="w-3 h-3" />
+                  <span>ضبط مجدد</span>
+                </button>
+              )}
+            </div>
+            {voiceNote && (
+              <VoiceNotePlayer voiceNote={voiceNote} onRemove={() => setVoiceNote(undefined)} />
+            )}
+          </div>
+        ) : (
+          <>
+            {!editingProperty && onSwitchToVoice && (
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/60 dark:bg-blue-950/25">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+                  <Mic className="w-4 h-4 accent-text shrink-0" />
+                  <span>فرصت تایپ ندارید؟ مشخصات ملک را صوتی بگویید تا فرم خودکار پر شود.</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={onSwitchToVoice}
+                  className="px-3 py-1.5 rounded-lg accent-bg text-white text-[11px] font-extrabold whitespace-nowrap shrink-0"
+                >
+                  تکمیل صوتی
+                </button>
+              </div>
+            )}
+            {voiceNote && (
+              <VoiceNotePlayer voiceNote={voiceNote} onRemove={() => setVoiceNote(undefined)} />
+            )}
+          </>
+        )}
+
         {/* Owner */}
         <div className="space-y-3">
           <h4 className="text-xs font-extrabold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-1.5">

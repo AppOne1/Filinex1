@@ -149,6 +149,7 @@ export const BankingView: React.FC<BankingViewProps> = ({
           <button
             type="button"
             onClick={onAddCard}
+            data-tooltip="افزودن کارت یا حساب بانکی جدید"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg accent-bg text-white text-xs font-bold whitespace-nowrap"
           >
             <CreditCard className="w-3.5 h-3.5" />
@@ -157,6 +158,7 @@ export const BankingView: React.FC<BankingViewProps> = ({
           <button
             type="button"
             onClick={onAddTransaction}
+            data-tooltip="ثبت تراکنش درآمد، کمیسیون یا هزینه جدید"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap"
           >
             <ArrowDownLeft className="w-3.5 h-3.5" />
@@ -165,6 +167,7 @@ export const BankingView: React.FC<BankingViewProps> = ({
           <button
             type="button"
             onClick={onOpenCommissionCalc}
+            data-tooltip="محاسبه سریع کمیسیون خرید، فروش و اجاره"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold whitespace-nowrap"
           >
             <Calculator className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
@@ -173,6 +176,7 @@ export const BankingView: React.FC<BankingViewProps> = ({
           <button
             type="button"
             onClick={onOpenVatReport}
+            data-tooltip="مشاهده و چاپ گزارش مالیات بر ارزش افزوده"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold whitespace-nowrap"
           >
             <BarChart3 className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
@@ -183,7 +187,10 @@ export const BankingView: React.FC<BankingViewProps> = ({
 
       {/* Compact 3D Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <div className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div
+          data-tooltip="مجموع موجودی فعلی تمام کارت‌ها و حساب‌های بانکی"
+          className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2"
+        >
           <div>
             <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
               مجموع موجودی حساب‌ها
@@ -198,7 +205,10 @@ export const BankingView: React.FC<BankingViewProps> = ({
           </div>
         </div>
 
-        <div className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div
+          data-tooltip="مجموع کل درآمدها و کمیسیون‌های ثبت‌شده"
+          className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2"
+        >
           <div>
             <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
               کل درآمدها و کمیسیون‌ها
@@ -213,7 +223,10 @@ export const BankingView: React.FC<BankingViewProps> = ({
           </div>
         </div>
 
-        <div className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div
+          data-tooltip="مجموع هزینه‌های ثبت‌شده دفتر املاک"
+          className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2"
+        >
           <div>
             <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
               کل هزینه‌ها
@@ -304,26 +317,29 @@ export const BankingView: React.FC<BankingViewProps> = ({
                       {onChangeCardColor && (
                         <button
                           type="button"
-                          title="تغییر رنگ کارت"
+                          data-tooltip="تغییر رنگ کارت بانکی"
+                          aria-label="تغییر رنگ کارت"
                           onClick={handleCycleColor}
-                          className="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white"
+                          className="p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-amber-200"
                         >
                           <Palette className="w-3.5 h-3.5" />
                         </button>
                       )}
                       <button
                         type="button"
-                        title="یادداشت حساب"
+                        data-tooltip="ثبت یا ویرایش یادداشت این حساب"
+                        aria-label="یادداشت حساب"
                         onClick={() => onOpenCardNote(c)}
-                        className="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white"
+                        className="p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-sky-200"
                       >
                         <StickyNote className="w-3.5 h-3.5" />
                       </button>
                       <button
                         type="button"
-                        title="حذف حساب"
+                        data-tooltip="حذف این حساب بانکی"
+                        aria-label="حذف حساب"
                         onClick={() => c.id && onDeleteCard(c.id)}
-                        className="p-1.5 rounded-lg bg-rose-500/40 hover:bg-rose-500/70 text-white"
+                        className="p-1.5 rounded-lg bg-rose-500/50 hover:bg-rose-500/80 text-white"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -344,7 +360,7 @@ export const BankingView: React.FC<BankingViewProps> = ({
           </h3>
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400 absolute right-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
@@ -434,9 +450,10 @@ export const BankingView: React.FC<BankingViewProps> = ({
                     <td className="py-2 px-3 text-left">
                       <button
                         type="button"
-                        title="حذف تراکنش (با اصلاح خودکار موجودی حساب)"
+                        data-tooltip="حذف تراکنش (با اصلاح خودکار موجودی حساب)"
+                        aria-label="حذف تراکنش"
                         onClick={() => onDeleteTransaction(t)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                        className="p-1.5 rounded-lg text-rose-500 dark:text-rose-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>

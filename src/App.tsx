@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Mic,
   Moon,
   Palette,
   Plus,
@@ -42,6 +43,7 @@ import {
   TriggeredAlarmAlert,
   UserAccount,
   UserRole,
+  VoiceDraftPayload,
 } from './types';
 import {
   addRecord,
@@ -56,6 +58,12 @@ import {
 } from './services/db';
 import { startLoopingAlarm } from './services/audio';
 import { hashSecret } from './utils/crypto';
+import {
+  getOrCreateDeviceId,
+  isStoredProLicenseValid,
+  saveActivatedProLicense,
+  verifyProLicenseKey,
+} from './utils/deviceLicense';
 import { CommissionResult } from './utils/commission';
 import {
   getPersianDateTime,
@@ -65,14 +73,21 @@ import {
 } from './utils/format';
 import { findMatchingProperties, findMatchingRequests, MatchResult } from './utils/matching';
 import { AuthView } from './components/AuthView';
+import {
+  BAZAAR_PRIVACY_STORAGE_KEY,
+  BazaarPrivacyGate,
+} from './components/BazaarPrivacyGate';
+import { GlobalTooltipLayer } from './components/GlobalTooltipLayer';
 import { DashboardView } from './components/DashboardView';
 import { PropertiesView } from './components/PropertiesView';
 import { RequestsView } from './components/RequestsView';
 import { BankingView } from './components/BankingView';
 import { ArchiveView } from './components/ArchiveView';
 import { SettingsView } from './components/SettingsView';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { PropertyModal } from './components/modals/PropertyModal';
 import { RequestModal } from './components/modals/RequestModal';
+import { VoiceCaptureModal } from './components/modals/VoiceCaptureModal';
 import {
   BankCardModal,
   CommissionCalcModal,
@@ -99,14 +114,65 @@ const NAV_ITEMS: Array<{
   id: ActiveView;
   label: string;
   shortLabel: string;
+  tooltip: string;
   icon: React.ComponentType<{ className?: string }>;
+  iconColorClass: string;
+  iconBgClass: string;
 }> = [
-  { id: 'dashboard', label: 'داشبورد آماری', shortLabel: 'داشبورد', icon: LayoutDashboard },
-  { id: 'properties', label: 'فایل‌های املاک', shortLabel: 'فایل‌ها', icon: Building2 },
-  { id: 'requests', label: 'مشتریان و متقاضیان', shortLabel: 'متقاضیان', icon: Users },
-  { id: 'banking', label: 'حساب‌ها و مالی', shortLabel: 'مالی', icon: CreditCard },
-  { id: 'archive', label: 'بایگانی املاک', shortLabel: 'بایگانی', icon: Archive },
-  { id: 'settings', label: 'تنظیمات پیشرفته', shortLabel: 'تنظیمات', icon: Sliders },
+  {
+    id: 'dashboard',
+    label: 'داشبورد آماری',
+    shortLabel: 'داشبورد',
+    tooltip: 'داشبورد آماری — نمای کلی املاک، متقاضیان و یادآوری‌ها',
+    icon: LayoutDashboard,
+    iconColorClass: 'text-blue-600 dark:text-blue-400',
+    iconBgClass: 'bg-blue-500/12',
+  },
+  {
+    id: 'properties',
+    label: 'فایل‌های املاک',
+    shortLabel: 'فایل‌ها',
+    tooltip: 'فایل‌های املاک — ثبت، جستجو، تطبیق و مدیریت ملک‌ها',
+    icon: Building2,
+    iconColorClass: 'text-emerald-600 dark:text-emerald-400',
+    iconBgClass: 'bg-emerald-500/12',
+  },
+  {
+    id: 'requests',
+    label: 'مشتریان و متقاضیان',
+    shortLabel: 'متقاضیان',
+    tooltip: 'مشتریان و متقاضیان — مدیریت تقاضاها و تطبیق هوشمند',
+    icon: Users,
+    iconColorClass: 'text-violet-600 dark:text-violet-400',
+    iconBgClass: 'bg-violet-500/12',
+  },
+  {
+    id: 'banking',
+    label: 'حساب‌ها و مالی',
+    shortLabel: 'مالی',
+    tooltip: 'حساب‌ها و امور مالی — کارت‌های بانکی، تراکنش‌ها و کمیسیون',
+    icon: CreditCard,
+    iconColorClass: 'text-amber-600 dark:text-amber-400',
+    iconBgClass: 'bg-amber-500/12',
+  },
+  {
+    id: 'archive',
+    label: 'بایگانی املاک',
+    shortLabel: 'بایگانی',
+    tooltip: 'بایگانی املاک — مشاهده و بازگردانی فایل‌های بایگانی‌شده',
+    icon: Archive,
+    iconColorClass: 'text-orange-600 dark:text-orange-400',
+    iconBgClass: 'bg-orange-500/12',
+  },
+  {
+    id: 'settings',
+    label: 'تنظیمات پیشرفته',
+    shortLabel: 'تنظیمات',
+    tooltip: 'تنظیمات پیشرفته — شناسه دستگاه، نسخه پرو، پشتیبان و مشاورین',
+    icon: Sliders,
+    iconColorClass: 'text-cyan-600 dark:text-cyan-400',
+    iconBgClass: 'bg-cyan-500/12',
+  },
 ];
 
 export default function App() {
@@ -118,6 +184,18 @@ export default function App() {
   const [theme, setTheme] = useState<AppTheme>(
     () => (localStorage.getItem('flx_theme') as AppTheme) || 'default'
   );
+
+  // Cafe Bazaar pre-launch permissions & privacy disclosure gate
+  const [privacyAccepted, setPrivacyAccepted] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(BAZAAR_PRIVACY_STORAGE_KEY) === 'accepted';
+    } catch {
+      return false;
+    }
+  });
+
+  // Persistent unique Device ID for offline Pro activation
+  const [deviceId, setDeviceId] = useState<string>(() => getOrCreateDeviceId());
 
   // Auth & navigation
   const [currentUser, setCurrentUser] = useState<SessionUser | null>(null);
@@ -174,9 +252,17 @@ export default function App() {
   // Modals state
   const [propertyModalOpen, setPropertyModalOpen] = useState(false);
   const [editingProperty, setEditingProperty] = useState<Property | null>(null);
+  const [propertyVoiceDraft, setPropertyVoiceDraft] = useState<VoiceDraftPayload<Property> | null>(
+    null
+  );
 
   const [requestModalOpen, setRequestModalOpen] = useState(false);
   const [editingRequest, setEditingRequest] = useState<ClientRequest | null>(null);
+  const [requestVoiceDraft, setRequestVoiceDraft] =
+    useState<VoiceDraftPayload<ClientRequest> | null>(null);
+
+  const [voiceModalOpen, setVoiceModalOpen] = useState(false);
+  const [voiceModalMode, setVoiceModalMode] = useState<'property' | 'request'>('property');
 
   const [bankCardModalOpen, setBankCardModalOpen] = useState(false);
   const [transactionModalOpen, setTransactionModalOpen] = useState(false);
@@ -303,7 +389,7 @@ export default function App() {
     return () => window.removeEventListener('resize', clampFab);
   }, []);
 
-  // Load all data from IndexedDB
+  // Load all data from IndexedDB & synchronize permanent Device ID
   const reloadAllData = useCallback(async () => {
     try {
       const [cfg, props, reqs, cards, txs, logs, rems, ags] = await Promise.all([
@@ -316,7 +402,14 @@ export default function App() {
         getAll<GeneralReminder>('reminders'),
         getAll<Agent>('agents'),
       ]);
-      setConfig(cfg);
+      const syncedDeviceId = getOrCreateDeviceId(cfg.deviceId);
+      setDeviceId(syncedDeviceId);
+      let finalCfg = cfg;
+      if (cfg.deviceId !== syncedDeviceId) {
+        finalCfg = { ...cfg, deviceId: syncedDeviceId };
+        await putRecord('config', finalCfg);
+      }
+      setConfig(finalCfg);
       setProperties(props);
       setRequests(reqs);
       setBankCards(cards);
@@ -335,17 +428,15 @@ export default function App() {
     }
   }, [currentUser, reloadAllData]);
 
-  // Pro license check (supports agency-based offline key + persisted config flag)
+  // Pro license check bound to this device's unique Device ID (+ backward-compatible persisted flag)
   const isPro = useMemo(() => {
     if (config.proUnlocked) return true;
-    const savedKey = localStorage.getItem('filelinx_activated_key');
     const agencyName = config.agencyName || 'مدیر سیستم';
-    const expectedKey = `FLX-${agencyName.length * 7}-PRO`;
-    return (
-      localStorage.getItem('filelinx_license_status') === 'activated_pro' &&
-      savedKey === expectedKey
-    );
-  }, [config]);
+    if (config.proLicenseKey && verifyProLicenseKey(config.proLicenseKey, deviceId, agencyName)) {
+      return true;
+    }
+    return isStoredProLicenseValid(deviceId, agencyName);
+  }, [config, deviceId]);
 
   // Role-filtered views (agents only see their own files/requests)
   const visibleProperties = useMemo(() => {
@@ -465,7 +556,46 @@ export default function App() {
       return;
     }
     setEditingProperty(null);
+    setPropertyVoiceDraft(null);
     setPropertyModalOpen(true);
+    setFabOpen(false);
+  };
+
+  const handleOpenNewRequest = () => {
+    if (!isPro && requests.length >= 5) {
+      notify(
+        'warning',
+        'محدودیت نسخه رایگان (۵ متقاضی)',
+        'برای ثبت نامحدود مشتریان و متقاضیان، نسخه پرو را در بخش تنظیمات فعال کنید.'
+      );
+      return;
+    }
+    setEditingRequest(null);
+    setRequestVoiceDraft(null);
+    setRequestModalOpen(true);
+    setFabOpen(false);
+  };
+
+  const handleOpenVoiceCapture = (mode: 'property' | 'request') => {
+    const activePropCount = properties.filter((p) => !p.isArchived).length;
+    if (mode === 'property' && !isPro && activePropCount >= 5) {
+      notify(
+        'warning',
+        'محدودیت نسخه رایگان (۵ فایل)',
+        'برای ثبت فایل‌های نامحدود، نسخه پرو را در بخش تنظیمات فعال کنید.'
+      );
+      return;
+    }
+    if (mode === 'request' && !isPro && requests.length >= 5) {
+      notify(
+        'warning',
+        'محدودیت نسخه رایگان (۵ متقاضی)',
+        'برای ثبت نامحدود مشتریان و متقاضیان، نسخه پرو را در بخش تنظیمات فعال کنید.'
+      );
+      return;
+    }
+    setVoiceModalMode(mode);
+    setVoiceModalOpen(true);
     setFabOpen(false);
   };
 
@@ -474,6 +604,15 @@ export default function App() {
       await putRecord('properties', data);
       notify('success', 'فایل ملک با موفقیت به‌روزرسانی شد');
     } else {
+      const activeCount = properties.filter((p) => !p.isArchived).length;
+      if (!isPro && activeCount >= 5) {
+        notify(
+          'warning',
+          'محدودیت نسخه رایگان (۵ فایل)',
+          'برای ثبت فایل‌های نامحدود، نسخه پرو را در بخش تنظیمات فعال کنید.'
+        );
+        return;
+      }
       await addRecord('properties', data);
       notify('success', 'فایل ملک جدید ثبت شد');
     }
@@ -514,6 +653,14 @@ export default function App() {
       await putRecord('requests', data);
       notify('success', 'مشخصات متقاضی به‌روزرسانی شد');
     } else {
+      if (!isPro && requests.length >= 5) {
+        notify(
+          'warning',
+          'محدودیت نسخه رایگان (۵ متقاضی)',
+          'برای ثبت نامحدود مشتریان و متقاضیان، نسخه پرو را در بخش تنظیمات فعال کنید.'
+        );
+        return;
+      }
       await addRecord('requests', data);
       notify('success', 'متقاضی جدید ثبت شد');
     }
@@ -811,22 +958,32 @@ export default function App() {
 
   const handleActivatePro = async (key: string) => {
     const clean = key.trim().toUpperCase();
-    if (!clean) return;
+    if (!clean) {
+      notify('warning', 'کد فعال‌سازی وارد نشده است', 'لطفاً کد دریافتی از پشتیبانی را وارد نمایید.');
+      return;
+    }
     const agencyName = config.agencyName || 'مدیر سیستم';
-    const expectedFormula = `FLX-${agencyName.length * 7}-PRO`;
 
-    if (clean === expectedFormula) {
-      localStorage.setItem('filelinx_license_status', 'activated_pro');
-      localStorage.setItem('filelinx_activated_key', clean);
-      const next = { ...config, proUnlocked: true };
+    if (verifyProLicenseKey(clean, deviceId, agencyName)) {
+      saveActivatedProLicense(clean, deviceId);
+      const next: AppConfig = {
+        ...config,
+        deviceId,
+        proUnlocked: true,
+        proLicenseKey: clean,
+      };
       await putRecord('config', next);
       setConfig(next);
-      notify('success', 'نسخه پرو با موفقیت فعال شد', 'محدودیت ثبت ملک برداشته شد.');
+      notify(
+        'success',
+        'نسخه پرو با موفقیت فعال شد',
+        'تمامی محدودیت‌ها برای این دستگاه به‌صورت دائمی برداشته شد.'
+      );
     } else {
       notify(
         'error',
-        'کد لایسنس نامعتبر است',
-        `فرمت کد آژانس شما: FLX-${agencyName.length * 7}-PRO`
+        'کد فعال‌سازی نامعتبر است',
+        'این کد با شناسه اختصاصی دستگاه شما مطابقت ندارد. لطفاً شناسه دستگاه را به پشتیبانی ارسال نمایید.'
       );
     }
   };
@@ -933,10 +1090,29 @@ export default function App() {
     </div>
   );
 
+  if (!privacyAccepted) {
+    return (
+      <>
+        <BazaarPrivacyGate
+          onAccept={() => {
+            try {
+              localStorage.setItem(BAZAAR_PRIVACY_STORAGE_KEY, 'accepted');
+            } catch {
+              // ignore
+            }
+            setPrivacyAccepted(true);
+          }}
+        />
+        {toastOverlay}
+      </>
+    );
+  }
+
   if (!currentUser) {
     return (
       <>
         <AuthView onAuthenticated={(u) => setCurrentUser(u)} notify={notify} />
+        <GlobalTooltipLayer />
         {toastOverlay}
       </>
     );
@@ -1018,8 +1194,9 @@ export default function App() {
           <button
             type="button"
             onClick={() => setSidebarCollapsed((c) => !c)}
-            title="جمع / باز کردن منو"
-            className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mx-auto md:mx-0"
+            data-tooltip={sidebarCollapsed ? 'باز کردن منوی کناری' : 'جمع کردن منوی کناری'}
+            aria-label="جمع / باز کردن منو"
+            className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 mx-auto md:mx-0"
           >
             <Menu className="w-4 h-4" />
           </button>
@@ -1034,14 +1211,21 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveView(item.id)}
-                title={sidebarCollapsed ? item.label : undefined}
+                data-tooltip={item.tooltip}
+                aria-label={item.label}
                 className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap ${
                   active
                     ? 'menu-item-active-3d'
                     : 'menu-item-3d bg-white/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
                 } ${sidebarCollapsed ? 'justify-center px-2' : ''}`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                <span
+                  className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
+                    active ? 'bg-white/20 text-white' : `${item.iconBgClass} ${item.iconColorClass}`
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                </span>
                 {!sidebarCollapsed && <span>{item.label}</span>}
               </button>
             );
@@ -1052,12 +1236,15 @@ export default function App() {
             <button
               type="button"
               onClick={() => setAboutOpen(true)}
-              title="درباره فایلینکس"
+              data-tooltip="درباره نرم‌افزار فایلینکس، توسعه‌دهنده و پشتیبانی"
+              aria-label="درباره فایلینکس"
               className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap menu-item-3d bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 ${
                 sidebarCollapsed ? 'justify-center px-2' : ''
               }`}
             >
-              <Info className="w-4 h-4 accent-text shrink-0" />
+              <span className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 bg-sky-500/15 text-sky-600 dark:text-sky-400">
+                <Info className="w-3.5 h-3.5" />
+              </span>
               {!sidebarCollapsed && <span>درباره فایلینکس</span>}
             </button>
           </div>
@@ -1084,41 +1271,50 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <PWAInstallButton />
+
             {/* Live Clock with Seconds */}
             <div
               dir="ltr"
-              title="ساعت زنده"
+              data-tooltip="ساعت زنده سیستم"
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700 text-[11px] sm:text-xs font-black text-slate-800 dark:text-slate-100 num-3d shadow-inner"
             >
-              <Clock className="w-3.5 h-3.5 accent-text shrink-0" />
+              <Clock className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
               <span>{toFaDigits(liveTime)}</span>
             </div>
 
             <button
               type="button"
               onClick={() => setDarkMode((d) => !d)}
-              title={darkMode ? 'حالت روشن' : 'حالت شب'}
-              className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+              data-tooltip={darkMode ? 'تغییر به حالت روز (روشن)' : 'تغییر به حالت شب (تیره)'}
+              aria-label={darkMode ? 'حالت روشن' : 'حالت شب'}
+              className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800"
             >
-              {darkMode ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5" />}
+              {darkMode ? (
+                <Sun className="w-3.5 h-3.5 text-amber-400" />
+              ) : (
+                <Moon className="w-3.5 h-3.5 text-indigo-600" />
+              )}
             </button>
 
             <button
               type="button"
               onClick={handleCycleTheme}
-              title="تغییر رنگ پوسته"
-              className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+              data-tooltip="تغییر رنگ پوسته برنامه (آبی / کهکشانی / غروب)"
+              aria-label="تغییر رنگ پوسته"
+              className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800"
             >
-              <Palette className="w-3.5 h-3.5 accent-text" />
+              <Palette className="w-3.5 h-3.5 text-fuchsia-600 dark:text-fuchsia-400" />
             </button>
 
             <button
               type="button"
               onClick={() => setAboutOpen(true)}
-              title="درباره فایلینکس"
-              className="md:hidden p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+              data-tooltip="درباره فایلینکس و اطلاعات تماس پشتیبانی"
+              aria-label="درباره فایلینکس"
+              className="md:hidden p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800"
             >
-              <Info className="w-3.5 h-3.5 accent-text" />
+              <Info className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
             </button>
 
             <div className="h-5 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block" />
@@ -1145,7 +1341,8 @@ export default function App() {
             <button
               type="button"
               onClick={handleLogout}
-              title="خروج از سیستم"
+              data-tooltip="خروج از حساب کاربری فعلی"
+              aria-label="خروج از سیستم"
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-b from-rose-500 to-rose-700 hover:from-rose-600 hover:to-rose-800 text-white text-[11px] font-black whitespace-nowrap"
             >
               <LogOut className="w-3.5 h-3.5 shrink-0" />
@@ -1162,10 +1359,9 @@ export default function App() {
               requests={visibleRequests}
               reminders={reminders}
               onOpenNewProperty={handleOpenNewProperty}
-              onOpenNewRequest={() => {
-                setEditingRequest(null);
-                setRequestModalOpen(true);
-              }}
+              onOpenNewRequest={handleOpenNewRequest}
+              onOpenVoiceProperty={() => handleOpenVoiceCapture('property')}
+              onOpenVoiceRequest={() => handleOpenVoiceCapture('request')}
               onOpenNewReminder={() => setReminderModalOpen(true)}
               onToggleReminderDone={handleToggleReminderDone}
               onDeleteReminder={handleDeleteReminder}
@@ -1181,7 +1377,9 @@ export default function App() {
               config={config}
               isPro={isPro}
               onAddProperty={handleOpenNewProperty}
+              onVoiceAddProperty={() => handleOpenVoiceCapture('property')}
               onEditProperty={(p) => {
+                setPropertyVoiceDraft(null);
                 setEditingProperty(p);
                 setPropertyModalOpen(true);
               }}
@@ -1212,11 +1410,11 @@ export default function App() {
             <RequestsView
               requests={visibleRequests}
               config={config}
-              onAddRequest={() => {
-                setEditingRequest(null);
-                setRequestModalOpen(true);
-              }}
+              isPro={isPro}
+              onAddRequest={handleOpenNewRequest}
+              onVoiceAddRequest={() => handleOpenVoiceCapture('request')}
               onEditRequest={(r) => {
+                setRequestVoiceDraft(null);
                 setEditingRequest(r);
                 setRequestModalOpen(true);
               }}
@@ -1273,6 +1471,7 @@ export default function App() {
           {activeView === 'settings' && (
             <SettingsView
               config={config}
+              deviceId={deviceId}
               agents={agents}
               currentUser={currentUser}
               isPro={isPro}
@@ -1290,6 +1489,8 @@ export default function App() {
               onChangeFont={setFont}
               onChangeTheme={setTheme}
               onToggleDarkMode={() => setDarkMode((d) => !d)}
+              onShowPrivacyNotice={() => setPrivacyAccepted(false)}
+              notify={notify}
             />
           )}
         </main>
@@ -1314,7 +1515,19 @@ export default function App() {
             >
               <button
                 type="button"
-                title="ثبت فایل جدید"
+                data-tooltip="ثبت صوتی سریع ملک یا متقاضی"
+                aria-label="ثبت صوتی سریع"
+                onClick={() =>
+                  handleOpenVoiceCapture(activeView === 'requests' ? 'request' : 'property')
+                }
+                className="w-10 h-10 rounded-full bg-gradient-to-b from-rose-500 to-rose-700 text-white shadow-lg flex items-center justify-center"
+              >
+                <Mic className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                data-tooltip="ثبت دستی فایل ملک جدید"
+                aria-label="ثبت فایل جدید"
                 onClick={handleOpenNewProperty}
                 className="w-10 h-10 rounded-full bg-gradient-to-b from-emerald-500 to-emerald-700 text-white shadow-lg flex items-center justify-center"
               >
@@ -1322,19 +1535,17 @@ export default function App() {
               </button>
               <button
                 type="button"
-                title="ثبت متقاضی جدید"
-                onClick={() => {
-                  setEditingRequest(null);
-                  setRequestModalOpen(true);
-                  setFabOpen(false);
-                }}
+                data-tooltip="ثبت دستی متقاضی جدید"
+                aria-label="ثبت متقاضی جدید"
+                onClick={handleOpenNewRequest}
                 className="w-10 h-10 rounded-full bg-gradient-to-b from-blue-500 to-blue-700 text-white shadow-lg flex items-center justify-center"
               >
                 <UserPlus className="w-4 h-4" />
               </button>
               <button
                 type="button"
-                title="ثبت تراکنش مالی"
+                data-tooltip="ثبت تراکنش مالی جدید"
+                aria-label="ثبت تراکنش مالی"
                 onClick={() => {
                   setTransactionPrefill(null);
                   setTransactionModalOpen(true);
@@ -1346,7 +1557,8 @@ export default function App() {
               </button>
               <button
                 type="button"
-                title="ماشین‌حساب کمیسیون"
+                data-tooltip="ماشین‌حساب کمیسیون املاک"
+                aria-label="ماشین‌حساب کمیسیون"
                 onClick={() => {
                   setCommissionCalcOpen(true);
                   setFabOpen(false);
@@ -1364,7 +1576,7 @@ export default function App() {
             onPointerMove={handleFabPointerMove}
             onPointerUp={handleFabPointerUp}
             aria-label="دسترسی سریع (قابل جابجایی)"
-            title="دسترسی سریع (برای جابجایی نگه دارید و بکشید)"
+            data-tooltip="دسترسی سریع (ضربه برای باز کردن، کشیدن برای جابجایی)"
             className="w-12 h-12 rounded-full accent-bg text-white shadow-xl flex items-center justify-center touch-none cursor-grab active:cursor-grabbing ring-2 ring-white/40 dark:ring-slate-900/60"
           >
             {fabOpen ? <X className="w-5 h-5" /> : <Layers className="w-5 h-5" />}
@@ -1382,13 +1594,15 @@ export default function App() {
               key={item.id}
               type="button"
               onClick={() => setActiveView(item.id)}
+              data-tooltip={item.tooltip}
+              aria-label={item.label}
               className={`flex flex-col items-center justify-center gap-0.5 rounded-lg text-[10px] font-extrabold ${
                 active
                   ? 'menu-item-active-3d'
                   : 'text-slate-600 dark:text-slate-400 bg-transparent shadow-none'
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className={`w-4 h-4 ${active ? 'text-white' : item.iconColorClass}`} />
               <span className="truncate max-w-full px-0.5">{item.shortLabel}</span>
             </button>
           );
@@ -1396,31 +1610,77 @@ export default function App() {
       </nav>
 
       {/* Modals */}
+      <VoiceCaptureModal
+        open={voiceModalOpen}
+        initialMode={voiceModalMode}
+        config={config}
+        canCreateProperty={isPro || properties.filter((p) => !p.isArchived).length < 5}
+        canCreateRequest={isPro || requests.length < 5}
+        onClose={() => setVoiceModalOpen(false)}
+        onPropertyDraftReady={(draft) => {
+          setEditingProperty(null);
+          setPropertyVoiceDraft(draft);
+          setPropertyModalOpen(true);
+          notify(
+            'success',
+            'اطلاعات ملک از صوت استخراج شد',
+            'فیلدها را سریع بررسی کنید و دکمه ذخیره فایل را بزنید.'
+          );
+        }}
+        onRequestDraftReady={(draft) => {
+          setEditingRequest(null);
+          setRequestVoiceDraft(draft);
+          setRequestModalOpen(true);
+          notify(
+            'success',
+            'اطلاعات متقاضی از صوت استخراج شد',
+            'فیلدها را سریع بررسی کنید و دکمه ذخیره متقاضی را بزنید.'
+          );
+        }}
+        notify={notify}
+      />
+
       <PropertyModal
         open={propertyModalOpen}
         editingProperty={editingProperty}
+        initialDraft={propertyVoiceDraft}
         config={config}
         currentUsername={currentUser.username}
         onClose={() => {
           setPropertyModalOpen(false);
           setEditingProperty(null);
+          setPropertyVoiceDraft(null);
         }}
         onSave={handleSaveProperty}
         onQuickAddFeature={(f) => handleAddConfigItem('features', f)}
+        onSwitchToVoice={() => {
+          setPropertyModalOpen(false);
+          setEditingProperty(null);
+          setPropertyVoiceDraft(null);
+          handleOpenVoiceCapture('property');
+        }}
         notify={notify}
       />
 
       <RequestModal
         open={requestModalOpen}
         editingRequest={editingRequest}
+        initialDraft={requestVoiceDraft}
         config={config}
         currentUsername={currentUser.username}
         onClose={() => {
           setRequestModalOpen(false);
           setEditingRequest(null);
+          setRequestVoiceDraft(null);
         }}
         onSave={handleSaveRequest}
         onQuickAddFeature={(f) => handleAddConfigItem('features', f)}
+        onSwitchToVoice={() => {
+          setRequestModalOpen(false);
+          setEditingRequest(null);
+          setRequestVoiceDraft(null);
+          handleOpenVoiceCapture('request');
+        }}
         notify={notify}
       />
 
@@ -1484,10 +1744,12 @@ export default function App() {
           setDetailRequest(null);
         }}
         onEditProperty={(p) => {
+          setPropertyVoiceDraft(null);
           setEditingProperty(p);
           setPropertyModalOpen(true);
         }}
         onEditRequest={(r) => {
+          setRequestVoiceDraft(null);
           setEditingRequest(r);
           setRequestModalOpen(true);
         }}
@@ -1568,6 +1830,7 @@ export default function App() {
         }}
       />
 
+      <GlobalTooltipLayer />
       {toastOverlay}
     </div>
   );

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Property } from '../types';
 import { formatMoneyDisplay, isRentDeal, toEnDigits, toFaDigits } from '../utils/format';
+import { VoiceNotePlayer } from './VoiceNotePlayer';
 
 interface ArchiveViewProps {
   properties: Property[];
@@ -57,7 +58,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400 absolute right-2.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
@@ -70,7 +71,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
 
       {archived.length === 0 ? (
         <div className="surface-3d border border-slate-200/80 dark:border-slate-800 rounded-xl py-10 text-center px-4">
-          <Archive className="w-8 h-8 text-slate-300 dark:text-slate-700 mx-auto mb-2" />
+          <Archive className="w-8 h-8 text-orange-500 dark:text-orange-400 mx-auto mb-2" />
           <p className="text-xs font-bold text-slate-600 dark:text-slate-400">
             بایگانی املاک خالی است.
           </p>
@@ -109,14 +110,15 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                         </span>
                       </div>
                       {p.date && (
-                        <span className="inline-flex items-center gap-0.5 text-slate-400 num-3d">
-                          <Calendar className="w-2.5 h-2.5" />
+                        <span className="inline-flex items-center gap-0.5 text-slate-500 dark:text-slate-400 num-3d">
+                          <Calendar className="w-2.5 h-2.5 text-indigo-500 dark:text-indigo-400" />
                           {toFaDigits(p.date)}
                         </span>
                       )}
                     </div>
                     <h3
                       onClick={() => onViewDetail(p)}
+                      data-tooltip={`مشاهده جزئیات فایل بایگانی‌شده: ${p.title || 'بدون عنوان'}`}
                       className="text-xs font-black text-slate-900 dark:text-white cursor-pointer hover:underline truncate"
                     >
                       {p.title || 'بدون عنوان'}
@@ -142,7 +144,8 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenGallery?.(imgs, 0)}
-                        title="مشاهده تمام تصاویر"
+                        data-tooltip="مشاهده گالری تصاویر فایل"
+                        aria-label="مشاهده تمام تصاویر"
                         className="relative w-11 h-11 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 group"
                       >
                         <img
@@ -239,6 +242,9 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                       </p>
                     )}
                   </div>
+
+                  {/* Playable Voice Note inside archived card if attached */}
+                  {p.voiceNote && <VoiceNotePlayer voiceNote={p.voiceNote} compact />}
                 </div>
 
                 {/* Footer Actions */}
@@ -246,7 +252,8 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
-                      title="جزئیات کامل فایل"
+                      data-tooltip="مشاهده جزئیات کامل فایل"
+                      aria-label="جزئیات کامل فایل"
                       onClick={() => onViewDetail(p)}
                       className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50"
                     >
@@ -255,7 +262,8 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                     {imgs.length > 0 && onOpenGallery && (
                       <button
                         type="button"
-                        title="گالری تصاویر"
+                        data-tooltip="گالری تصاویر فایل"
+                        aria-label="گالری تصاویر"
                         onClick={() => onOpenGallery(imgs, 0)}
                         className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50"
                       >
@@ -267,6 +275,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
+                      data-tooltip="بازگردانی فایل به لیست فعال املاک"
                       onClick={() => p.id && onRestoreProperty(p.id)}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold"
                     >
@@ -275,9 +284,10 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
                     </button>
                     <button
                       type="button"
-                      title="حذف دائم"
+                      data-tooltip="حذف دائمی این فایل از سیستم"
+                      aria-label="حذف دائم"
                       onClick={() => p.id && onDeleteProperty(p.id)}
-                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50"
+                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

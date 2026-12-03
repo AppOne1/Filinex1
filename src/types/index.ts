@@ -21,6 +21,24 @@ export interface AlarmItem {
   isTriggered: boolean;
 }
 
+export interface VoiceNote {
+  dataUrl: string; // validated data:audio/...
+  mimeType: string;
+  durationSec: number;
+  transcript?: string;
+  createdAt?: string;
+}
+
+export type VoiceEngineType = 'cloud-ai' | 'offline';
+
+export interface VoiceDraftPayload<T> {
+  fields: Partial<T>;
+  voiceNote?: VoiceNote;
+  extractedCount: number;
+  engine: VoiceEngineType;
+  transcript: string;
+}
+
 export interface Property {
   id?: number;
   ownerName: string;
@@ -47,6 +65,7 @@ export interface Property {
   isArchived: boolean;
   createdBy: string;
   alarms?: AlarmItem[];
+  voiceNote?: VoiceNote;
 }
 
 export interface ClientRequest {
@@ -67,6 +86,7 @@ export interface ClientRequest {
   desc: string;
   createdBy: string;
   alarms?: AlarmItem[];
+  voiceNote?: VoiceNote;
 }
 
 export interface BankCard {
@@ -142,6 +162,8 @@ export interface AppConfig {
   dealTypes: string[];
   features: string[];
   proUnlocked?: boolean;
+  deviceId?: string;
+  proLicenseKey?: string;
 }
 
 export interface ToastItem {

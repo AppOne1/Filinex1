@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Clock,
   Layers,
+  Mic,
   Plus,
   Tags,
   Trash2,
@@ -19,6 +20,8 @@ interface DashboardViewProps {
   reminders: GeneralReminder[];
   onOpenNewProperty: () => void;
   onOpenNewRequest: () => void;
+  onOpenVoiceProperty: () => void;
+  onOpenVoiceRequest: () => void;
   onOpenNewReminder: () => void;
   onToggleReminderDone: (reminder: GeneralReminder) => void;
   onDeleteReminder: (id: number) => void;
@@ -33,6 +36,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   reminders,
   onOpenNewProperty,
   onOpenNewRequest,
+  onOpenVoiceProperty,
+  onOpenVoiceRequest,
   onOpenNewReminder,
   onToggleReminderDone,
   onDeleteReminder,
@@ -198,11 +203,30 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             نمای کلی فایل‌های فعال، متقاضیان، تفکیک معاملات و پیگیری‌ها
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={onOpenVoiceProperty}
+            data-tooltip="ثبت سریع ملک جدید با دیکته صوتی فارسی"
+            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-b from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white text-xs font-extrabold whitespace-nowrap shadow-sm"
+          >
+            <Mic className="w-3.5 h-3.5 text-amber-200" />
+            <span>ثبت صوتی ملک</span>
+          </button>
+          <button
+            type="button"
+            onClick={onOpenVoiceRequest}
+            data-tooltip="ثبت سریع متقاضی جدید با دیکته صوتی فارسی"
+            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-b from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 text-white text-xs font-extrabold whitespace-nowrap shadow-sm"
+          >
+            <Mic className="w-3.5 h-3.5 text-amber-200" />
+            <span>ثبت صوتی متقاضی</span>
+          </button>
           <button
             type="button"
             onClick={onOpenNewProperty}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg accent-bg text-white text-xs font-bold whitespace-nowrap"
+            data-tooltip="باز کردن فرم ثبت دستی فایل ملک"
+            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg accent-bg text-white text-xs font-bold whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>ثبت فایل جدید</span>
@@ -210,7 +234,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={onOpenNewRequest}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold whitespace-nowrap"
+            data-tooltip="باز کردن فرم ثبت دستی متقاضی"
+            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold whitespace-nowrap"
           >
             <Users className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>ثبت متقاضی</span>
@@ -223,6 +248,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <button
           type="button"
           onClick={onNavigateProperties}
+          data-tooltip="مشاهده لیست کل فایل‌های فعال املاک"
           className="surface-3d surface-3d-hover text-right border border-slate-200/90 dark:border-slate-800 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2"
         >
           <div className="min-w-0">
@@ -241,6 +267,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <button
           type="button"
           onClick={onNavigateRequests}
+          data-tooltip="مشاهده لیست مشتریان و متقاضیان ثبت‌شده"
           className="surface-3d surface-3d-hover text-right border border-slate-200/90 dark:border-slate-800 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2"
         >
           <div className="min-w-0">
@@ -256,7 +283,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </button>
 
-        <div className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+        <div
+          data-tooltip="تعداد فایل‌های فعال آماده برای فروش"
+          className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2"
+        >
           <div className="min-w-0">
             <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">
               فایل‌های آماده فروش
@@ -270,7 +300,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        <div className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+        <div
+          data-tooltip="تعداد یادآوری‌ها و آلارم‌های برنامه‌ریزی‌شده برای امروز"
+          className="surface-3d border border-slate-200/90 dark:border-slate-800 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2"
+        >
           <div className="min-w-0">
             <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">
               یادآوری‌های امروز
@@ -304,6 +337,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             return (
               <div
                 key={seg.id}
+                data-tooltip={`سهم معاملات ${seg.label}: ${toFaDigits(seg.count)} فایل (${toFaDigits(pct)}٪)`}
                 className="surface-3d surface-3d-hover border border-slate-200/90 dark:border-slate-800 rounded-xl p-2.5 flex flex-col justify-between gap-2"
               >
                 <div className="flex items-center justify-between gap-1.5">
@@ -350,6 +384,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={onOpenNewReminder}
+            data-tooltip="افزودن یادآوری عمومی جدید در داشبورد"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg accent-bg text-white text-[11px] font-bold"
           >
             <Plus className="w-3 h-3" />
@@ -359,7 +394,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
         {unifiedAlarms.length === 0 ? (
           <div className="py-5 text-center flex items-center justify-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <Clock className="w-4 h-4 text-slate-400" />
+            <Clock className="w-4 h-4 text-sky-500 dark:text-sky-400" />
             <span>هیچ یادآوری یا آلارم فعالی ثبت نشده است.</span>
           </div>
         ) : (
@@ -394,17 +429,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     <>
                       <button
                         type="button"
-                        title="انجام شد"
+                        data-tooltip="علامت زدن این یادآوری به عنوان انجام‌شده"
+                        aria-label="انجام شد"
                         onClick={() => onToggleReminderDone(item.rawReminder!)}
-                        className="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+                        className="p-1.5 rounded-lg text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                       </button>
                       <button
                         type="button"
-                        title="حذف"
+                        data-tooltip="حذف این یادآوری"
+                        aria-label="حذف"
                         onClick={() => onDeleteReminder(item.entityId)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                        className="p-1.5 rounded-lg text-rose-500 dark:text-rose-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -412,7 +449,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   ) : (
                     <button
                       type="button"
-                      title="علامت به عنوان انجام‌شده"
+                      data-tooltip="علامت زدن این آلارم به عنوان انجام‌شده"
+                      aria-label="انجام شد"
                       onClick={() =>
                         onDismissEntityAlarm(
                           item.sourceType as 'property' | 'request',
@@ -420,7 +458,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                           item.alarmId!
                         )
                       }
-                      className="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+                      className="p-1.5 rounded-lg text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
                     </button>

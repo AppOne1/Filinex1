@@ -1,6 +1,6 @@
 {
   "name": "فایلینکس - سیستم مدیریت املاک حرفه‌ای",
   "description": "سیستم جامع مدیریت فایل‌های املاک، متقاضیان، تطبیق هوشمند، کمیسیون، امور مالی و یادآوری‌های آژانس املاک",
-  "requestFramePermissions": [],
+  "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -1,0 +1,39 @@
+// Drop-in Gradle signing & Cafe Bazaar release config for android/app/build.gradle
+// Package Name (Application ID): ir.filelinx.app
+// Usage: apply from: '../../android-release/signing-config.gradle' inside android/app/build.gradle
+
+def keystorePropsFile = rootProject.file("../android-release/keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+}
+
+android {
+    namespace "ir.filelinx.app"
+
+    defaultConfig {
+        applicationId "ir.filelinx.app"
+        minSdkVersion 24
+        targetSdkVersion 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(keystoreProps.getProperty("storeFile", "../../android-release/filinex-release.keystore"))
+            storePassword keystoreProps.getProperty("storePassword", System.getenv("FILELINX_KEYSTORE_PASSWORD") ?: "")
+            keyAlias keystoreProps.getProperty("keyAlias", "filinex")
+            keyPassword keystoreProps.getProperty("keyPassword", System.getenv("FILELINX_KEY_PASSWORD") ?: System.getenv("FILELINX_KEYSTORE_PASSWORD") ?: "")
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}

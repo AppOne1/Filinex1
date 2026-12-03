@@ -37,6 +37,7 @@ import {
   toFaDigits,
 } from '../../utils/format';
 import { MatchResult } from '../../utils/matching';
+import { VoiceNotePlayer } from '../VoiceNotePlayer';
 import { ModalShell } from './ModalShell';
 
 const inputClass =
@@ -371,6 +372,10 @@ export const DetailModal: React.FC<{
       }
     >
       <div className="space-y-4">
+        {(property?.voiceNote || request?.voiceNote) && (
+          <VoiceNotePlayer voiceNote={property?.voiceNote || request?.voiceNote} />
+        )}
+
         <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
           {rows.map((r, i) => (
             <div key={i} className="grid grid-cols-3">

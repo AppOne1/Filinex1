@@ -3,6 +3,7 @@ import {
   Bell,
   Eye,
   History,
+  Mic,
   Pencil,
   Phone,
   Plus,
@@ -14,11 +15,14 @@ import {
 } from 'lucide-react';
 import { AppConfig, ClientRequest } from '../types';
 import { formatMoneyDisplay, isRentDeal, toEnDigits, toFaDigits } from '../utils/format';
+import { VoiceNotePlayer } from './VoiceNotePlayer';
 
 interface RequestsViewProps {
   requests: ClientRequest[];
   config: AppConfig;
+  isPro?: boolean;
   onAddRequest: () => void;
+  onVoiceAddRequest: () => void;
   onEditRequest: (req: ClientRequest) => void;
   onDeleteRequest: (id: number) => void;
   onViewDetail: (req: ClientRequest) => void;
@@ -30,7 +34,9 @@ interface RequestsViewProps {
 export const RequestsView: React.FC<RequestsViewProps> = ({
   requests,
   config,
+  isPro = false,
   onAddRequest,
+  onVoiceAddRequest,
   onEditRequest,
   onDeleteRequest,
   onViewDetail,
@@ -66,23 +72,38 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
           </h2>
           <p className="text-[11px] text-slate-500 dark:text-slate-400 num-3d">
             مجموع {toFaDigits(filtered.length)} متقاضی ثبت‌شده
+            {!isPro && ' · محدودیت نسخه رایگان: حداکثر ۵ متقاضی'}
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onAddRequest}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg accent-bg text-white text-xs font-bold whitespace-nowrap"
-        >
-          <UserPlus className="w-3.5 h-3.5" />
-          <span>ثبت متقاضی جدید</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onVoiceAddRequest}
+            data-tooltip="ثبت هوشمند متقاضی با دیکته صوتی فارسی"
+            aria-label="ثبت صوتی متقاضی"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-b from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 text-white text-xs font-extrabold whitespace-nowrap shadow-sm"
+          >
+            <Mic className="w-3.5 h-3.5 text-amber-200" />
+            <span>ثبت صوتی متقاضی</span>
+          </button>
+          <button
+            type="button"
+            onClick={onAddRequest}
+            data-tooltip="باز کردن فرم ثبت مشتری و متقاضی جدید"
+            aria-label="ثبت متقاضی جدید"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg accent-bg text-white text-xs font-bold whitespace-nowrap"
+          >
+            <UserPlus className="w-3.5 h-3.5" />
+            <span>ثبت متقاضی جدید</span>
+          </button>
+        </div>
       </div>
 
       {/* Filters */}
       <div className="surface-3d border border-slate-200/80 dark:border-slate-800 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
         <div className="relative">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400 absolute right-2.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
@@ -120,18 +141,28 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
       {/* Grid */}
       {filtered.length === 0 ? (
         <div className="surface-3d border border-slate-200/80 dark:border-slate-800 rounded-xl py-10 text-center px-4">
-          <Users className="w-8 h-8 text-slate-300 dark:text-slate-700 mx-auto mb-2" />
+          <Users className="w-8 h-8 text-emerald-500 dark:text-emerald-400 mx-auto mb-2" />
           <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
             متقاضی یافت نشد.
           </p>
-          <button
-            type="button"
-            onClick={onAddRequest}
-            className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg accent-bg text-white text-xs font-bold"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>ثبت اولین متقاضی</span>
-          </button>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={onVoiceAddRequest}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-violet-500 to-violet-600 text-white text-xs font-extrabold"
+            >
+              <Mic className="w-3.5 h-3.5" />
+              <span>ثبت صوتی اولین متقاضی</span>
+            </button>
+            <button
+              type="button"
+              onClick={onAddRequest}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg accent-bg text-white text-xs font-bold"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>ثبت دستی اولین متقاضی</span>
+            </button>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
@@ -156,6 +187,7 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                     </div>
                     <h3
                       onClick={() => onViewDetail(r)}
+                      data-tooltip={`مشاهده پرونده کامل متقاضی: ${r.name}`}
                       className="text-xs font-black text-slate-900 dark:text-white cursor-pointer hover:underline truncate"
                     >
                       {r.name}
@@ -198,13 +230,17 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                       {r.desc}
                     </p>
                   )}
+
+                  {/* Playable Voice Note inside card if attached */}
+                  {r.voiceNote && <VoiceNotePlayer voiceNote={r.voiceNote} compact />}
                 </div>
 
                 <div className="px-2.5 py-2 bg-slate-100/70 dark:bg-slate-800/60 border-t border-slate-200/70 dark:border-slate-800 rounded-b-xl flex items-center justify-between">
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
-                      title="جزئیات متقاضی"
+                      data-tooltip="مشاهده جزئیات کامل متقاضی"
+                      aria-label="جزئیات متقاضی"
                       onClick={() => onViewDetail(r)}
                       className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50"
                     >
@@ -212,7 +248,8 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                     </button>
                     <button
                       type="button"
-                      title="جستجوی فایل‌های منطبق"
+                      data-tooltip="جستجوی هوشمند فایل‌های ملک منطبق"
+                      aria-label="فایل‌های منطبق"
                       onClick={() => onOpenMatch(r)}
                       className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-pink-600 dark:text-pink-400 hover:bg-pink-50 dark:hover:bg-pink-950/50"
                     >
@@ -220,13 +257,10 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                     </button>
                     <button
                       type="button"
-                      title={`آلارم (${activeAlarms})`}
+                      data-tooltip={`تنظیم و مشاهده آلارم و یادآور (${toFaDigits(activeAlarms)})`}
+                      aria-label="آلارم"
                       onClick={() => onOpenAlarm(r)}
-                      className={`relative p-1.5 rounded-lg bg-white dark:bg-slate-900 ${
-                        activeAlarms > 0
-                          ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
-                      }`}
+                      className="relative p-1.5 rounded-lg bg-white dark:bg-slate-900 text-amber-500 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40"
                     >
                       <Bell className="w-3.5 h-3.5" />
                       {activeAlarms > 0 && (
@@ -240,25 +274,28 @@ export const RequestsView: React.FC<RequestsViewProps> = ({
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
-                      title="پرونده پیگیری (CRM)"
+                      data-tooltip="پرونده پیگیری و تماس‌ها (CRM)"
+                      aria-label="پرونده پیگیری"
                       onClick={() => onOpenCrm(r)}
-                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700"
+                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50"
                     >
                       <History className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
-                      title="ویرایش"
+                      data-tooltip="ویرایش مشخصات متقاضی"
+                      aria-label="ویرایش"
                       onClick={() => onEditRequest(r)}
-                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700"
+                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-orange-500 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/50"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
-                      title="حذف"
+                      data-tooltip="حذف متقاضی"
+                      aria-label="حذف"
                       onClick={() => r.id && onDeleteRequest(r.id)}
-                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                      className="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

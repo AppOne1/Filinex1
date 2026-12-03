@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, UserPlus } from 'lucide-react';
-import { AppConfig, ClientRequest } from '../../types';
+import { Mic, Plus, Sparkles, UserPlus } from 'lucide-react';
+import { AppConfig, ClientRequest, VoiceDraftPayload, VoiceNote } from '../../types';
 import {
   formatMoney,
   formatMoneyInput,
@@ -8,28 +8,34 @@ import {
   isRentDeal,
   parseMoney,
   toEnDigits,
+  toFaDigits,
 } from '../../utils/format';
+import { VoiceNotePlayer } from '../VoiceNotePlayer';
 import { ModalShell } from './ModalShell';
 
 interface RequestModalProps {
   open: boolean;
   editingRequest: ClientRequest | null;
+  initialDraft?: VoiceDraftPayload<ClientRequest> | null;
   config: AppConfig;
   currentUsername: string;
   onClose: () => void;
   onSave: (data: Omit<ClientRequest, 'id'> & { id?: number }) => Promise<void>;
   onQuickAddFeature: (feature: string) => void;
+  onSwitchToVoice?: () => void;
   notify: (type: 'success' | 'error' | 'warning' | 'info', title: string, message?: string) => void;
 }
 
 export const RequestModal: React.FC<RequestModalProps> = ({
   open,
   editingRequest,
+  initialDraft,
   config,
   currentUsername,
   onClose,
   onSave,
   onQuickAddFeature,
+  onSwitchToVoice,
   notify,
 }) => {
   const [name, setName] = useState('');
@@ -47,6 +53,7 @@ export const RequestModal: React.FC<RequestModalProps> = ({
   const [quickFeature, setQuickFeature] = useState('');
   const [featuresCustom, setFeaturesCustom] = useState('');
   const [desc, setDesc] = useState('');
+  const [voiceNote, setVoiceNote] = useState<VoiceNote | undefined>(undefined);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -66,6 +73,24 @@ export const RequestModal: React.FC<RequestModalProps> = ({
       setSelectedFeatures(editingRequest.features || []);
       setFeaturesCustom(editingRequest.featuresCustom || '');
       setDesc(editingRequest.desc || '');
+      setVoiceNote(editingRequest.voiceNote);
+    } else if (initialDraft) {
+      const f = initialDraft.fields;
+      setName(f.name || '');
+      setPhone(f.phone || '');
+      setType(f.type || config.propertyTypes[0] || '');
+      setDeal(f.deal || config.dealTypes[0] || '');
+      setBudgetStr(f.budget ? formatMoney(f.budget) : '');
+      setRentStr(f.rent ? formatMoney(f.rent) : '');
+      setArea(f.area ? String(f.area) : '');
+      setBuildYear(f.buildYear || '');
+      setDate(getPersianDateTime().date);
+      setMargin(f.margin || '');
+      setStreetWidth(f.streetWidth || '');
+      setSelectedFeatures(f.features || []);
+      setFeaturesCustom(f.featuresCustom || '');
+      setDesc(f.desc || '');
+      setVoiceNote(initialDraft.voiceNote);
     } else {
       setName('');
       setPhone('');
@@ -81,9 +106,10 @@ export const RequestModal: React.FC<RequestModalProps> = ({
       setSelectedFeatures([]);
       setFeaturesCustom('');
       setDesc('');
+      setVoiceNote(undefined);
     }
     setQuickFeature('');
-  }, [open, editingRequest, config.propertyTypes, config.dealTypes]);
+  }, [open, editingRequest, initialDraft, config.propertyTypes, config.dealTypes]);
 
   const showRent = isRentDeal(deal);
   const allFeatureOptions = Array.from(new Set([...config.features, ...selectedFeatures]));
@@ -130,6 +156,7 @@ export const RequestModal: React.FC<RequestModalProps> = ({
         desc: desc.trim(),
         createdBy: editingRequest?.createdBy ?? currentUsername,
         alarms: editingRequest?.alarms ?? [],
+        ...(voiceNote ? { voiceNote } : {}),
       });
       onClose();
     } catch (err) {
@@ -174,6 +201,55 @@ export const RequestModal: React.FC<RequestModalProps> = ({
       }
     >
       <form id="filelinx-request-form" onSubmit={handleSubmit} className="space-y-4">
+        {/* Voice Draft Summary Banner & Quick Switch */}
+        {!editingRequest && initialDraft ? (
+          <div className="p-3 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/30 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
+                <Sparkles className="w-4 h-4 shrink-0" />
+                <span>
+                  {toFaDigits(initialDraft.extractedCount)} فیلد از صوت استخراج شد (
+                  {initialDraft.engine === 'cloud-ai' ? 'هوش مصنوعی ابری' : 'موتور آفلاین'}) — بررسی و ذخیره تک‌لمسی
+                </span>
+              </div>
+              {onSwitchToVoice && (
+                <button
+                  type="button"
+                  onClick={onSwitchToVoice}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 text-[11px] font-bold text-emerald-700 dark:text-emerald-300"
+                >
+                  <Mic className="w-3 h-3" />
+                  <span>ضبط مجدد</span>
+                </button>
+              )}
+            </div>
+            {voiceNote && (
+              <VoiceNotePlayer voiceNote={voiceNote} onRemove={() => setVoiceNote(undefined)} />
+            )}
+          </div>
+        ) : (
+          <>
+            {!editingRequest && onSwitchToVoice && (
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/60 dark:bg-blue-950/25">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+                  <Mic className="w-4 h-4 accent-text shrink-0" />
+                  <span>فرصت تایپ ندارید؟ تقاضای مشتری را صوتی بگویید تا فرم خودکار پر شود.</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={onSwitchToVoice}
+                  className="px-3 py-1.5 rounded-lg accent-bg text-white text-[11px] font-extrabold whitespace-nowrap shrink-0"
+                >
+                  تکمیل صوتی
+                </button>
+              </div>
+            )}
+            {voiceNote && (
+              <VoiceNotePlayer voiceNote={voiceNote} onRemove={() => setVoiceNote(undefined)} />
+            )}
+          </>
+        )}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className={labelClass}>نام مشتری *</label>

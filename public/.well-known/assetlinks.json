@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ir.filelinx.app",
+      "sha256_cert_fingerprints": [
+        "17:77:FA:B9:9A:D4:0B:B1:27:4B:47:21:99:8F:51:15:23:88:E5:20:51:21:58:40:5D:6F:F1:FB:65:1C:F1:BE"
+      ]
+    }
+  }
+]
